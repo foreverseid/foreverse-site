@@ -36,7 +36,8 @@ Ide sekali uji: "Dari garis jadi hati" (garis berubah jadi sketsa, warna, gerak,
 
 ## 3. Suara dan bunyi
 
-- **Narasi tidak wajib.** Video tanpa narasi memakai bunyi yang cocok dengan konsepnya: bunyi asli tema (`SUARA=1`), efek buatan sendiri (`video/bunyi.py`), musik `video/musik.py`. Bunyi milik aplikasi lain tidak dipakai.
+- **Narasi tidak wajib.** Video tanpa narasi memakai bunyi yang cocok dengan konsepnya: bunyi asli tema (`SUARA=1`), efek buatan sendiri (`video/bunyi.py`), lagu `video/lagu.js` atau musik `video/musik.py`. Bunyi milik aplikasi chat mana pun tidak dipakai.
+- **Musik bervariasi.** Dua video berurutan tidak memakai lagu yang sama. Lagu dipilih sesuai suasana tema (daftarnya di `video/lagu.js`).
 - **Tagline selalu tertulis di penutup.** Diucapkan hanya di video bernarasi. Kata "Foreverse" tidak diucapkan.
 
 ## 4. Gaya A: chat pasangan
@@ -46,6 +47,8 @@ Ide sekali uji: "Dari garis jadi hati" (garis berubah jadi sketsa, warna, gerak,
 - **Bukan testimoni.** Caption, komentar, dan balasan tidak menyebutnya chat pembeli. Konten testimoni dibuat terpisah, hanya dari pembeli sungguhan dengan izin tertulis.
 - QR berbentuk hati boleh dikirim di chat, lalu dibuka dengan menahan gambarnya (pengalaman Morfhi di iPhone dan Samsung). Gambarnya dibuat kode `selesai.html` yang asli, menuju contoh `foreverse.id/tema/<id>?ref=video`, jadi penonton yang memindai sampai di contoh sungguhan.
 - Reaksi di chat hanya menyebut hal yang terlihat di rekaman.
+- **Ketikan harus manusiawi:** 5–7 huruf per detik (penyusun menolak di atas 8), jeda tidak rata, sesekali salah ketik lalu dihapus (`salah`). Kalau waktunya sempit, pendekkan pesannya, bukan mempercepat ketikan.
+- Bunyi ketikan memakai bunyi tombol asli Android open source (`video/bunyi-hp`, Apache 2.0).
 
 ## 5. Gaya bernarasi (G dan I)
 
@@ -132,7 +135,7 @@ Perintah gaya G:
 
 Perintah gaya A:
 1. `LAYAR=540x760 SUARA=1 node rekam/rekam.mjs <tema>` (rekaman ukuran peramban HP, bunyi tema ikut)
-2. `video/konten/<id>.json`: `kontak`, `jam`, `judul`, `riwayat`, `pesan` (detik terkirim `t`; `ketik [mulai, selesai]` untuk pesan pemilik HP, `mengetik` untuk lawan bicara, `qr` berisi tautan), `bukaQr`, `klip` (`t`, `lama`, `dari`, opsional `zoom`, `sambung`), `musik`, `tutup`, `selesai`
+2. `video/konten/<id>.json`: `kontak`, `jam`, `judul`, `riwayat`, `pesan` (detik terkirim `t`; `ketik [mulai, selesai]` untuk pesan pemilik HP, `mengetik` untuk lawan bicara, `qr` berisi tautan, `salah` untuk salah ketik), `bukaQr`, `klip` (`t`, `lama`, `dari`, opsional `zoom`, `sambung`), `musik` (`mulai`, `lagu`), `tutup`, `selesai`
 3. `SAMPEL=0,3,12 node video/obrolan.mjs video/konten/<id>.json` → periksa `lembar.jpg`
 4. `node video/obrolan.mjs video/konten/<id>.json` → `rekaman/video/<id>.mp4` + sampul (`SUARA_SAJA=1` untuk mencampur ulang suara)
 

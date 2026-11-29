@@ -136,7 +136,8 @@ window.siapkan = async (konten, qrData) => {
   const titik = document.createElement("div"); titik.className = "balon dia titik"; titik.innerHTML = "<i></i><i></i><i></i>"; d.appendChild(titik);
   $("#papan").innerHTML = BARIS.map(r => '<div class="baris">' + [...r].map(h =>
     h === " " ? '<div class="tuts spasi" data-h=" ">spasi</div>' :
-    "⇧⌫↵".includes(h) || h === "1" || h === "2" || h === "3" ? (h === "2" || h === "3" ? "" : `<div class="tuts lebar">${h === "1" ? "123" : h}</div>`) :
+    h === "⌫" ? '<div class="tuts lebar" data-h="⌫">⌫</div>' :
+    "⇧↵".includes(h) || h === "1" || h === "2" || h === "3" ? (h === "2" || h === "3" ? "" : `<div class="tuts lebar">${h === "1" ? "123" : h}</div>`) :
     `<div class="tuts" data-h="${h}">${h}</div>`).join("") + "</div>").join("");
   await document.fonts.ready;
 };
@@ -168,12 +169,12 @@ window.gambar = async (t, frame) => {
   $("#papan").style.top = atasPapan + "px"; $("#masukan").style.top = atasMasukan + "px";
   $("#daftar").style.bottom = (1920 - atasMasukan) + "px";
   const kini = K.pesan.find(p => p.ketik && t >= p.ketik[0] && t < p.t);
-  const n = kini ? Math.round(kini.teks.length * jepit((t - kini.ketik[0]) / (kini.ketik[1] - kini.ketik[0]))) : 0;
+  const ketukan = kini ? [...kini.tuts].reverse().find(x => x.t <= t) : null, isian = ketukan ? ketukan.isi : "", n = isian.length;
   const kolom = $("#kolom");
   kolom.innerHTML = n ? '<span class="isian"><span></span><i class="kursor"></i></span>' : '<span class="kosong">Tulis pesan</span>';
-  if (n){ const isi = kolom.querySelector(".isian"); isi.firstChild.textContent = kini.teks.slice(0, n); isi.firstChild.style.whiteSpace = "pre"; isi.firstChild.style.flex = "none";
+  if (n){ const isi = kolom.querySelector(".isian"); isi.firstChild.textContent = isian; isi.firstChild.style.whiteSpace = "pre"; isi.firstChild.style.flex = "none";
     if (isi.scrollWidth > isi.clientWidth) isi.classList.add("panjang"); }
-  const huruf = kini && n && t < kini.ketik[1] ? kini.teks[n - 1].toLowerCase() : "";
+  const huruf = ketukan && t - ketukan.t < .11 ? ketukan.h.toLowerCase() : "";
   const besar = kini && kini.teks === kini.teks.toUpperCase() && /[A-Z]/.test(kini.teks);
   document.querySelectorAll(".tuts[data-h]").forEach(k => {
     k.classList.toggle("ditekan", k.dataset.h === huruf);

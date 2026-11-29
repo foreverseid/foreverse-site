@@ -1,6 +1,6 @@
 /* Penyusun video gaya obrolan pasangan (tanpa narasi).
    Bunyinya: ketikan & notifikasi dari video/bunyi.py, bunyi asli tema yang disadap perekam,
-   dan musik pelan dari video/musik.py di bagian akhir. Isi layar tema selalu rekaman asli.
+   dan lagu dari video/lagu.js di bagian akhir (tiap konten memilih lagunya: "musik": { "lagu": … }). Isi layar tema selalu rekaman asli.
    Pakai:
      LAYAR=540x760 SUARA=1 node rekam/rekam.mjs <tema>
      node video/obrolan.mjs video/konten/<id>.json     → rekaman/video/<id>.mp4 + <id>-sampul.jpg
@@ -12,6 +12,7 @@ import { readFile, mkdir, rm, readdir, rename, writeFile } from "node:fs/promise
 import { existsSync } from "node:fs";
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { extname, join, resolve } from "node:path";
+import { renderLagu } from "./lagu.mjs";
 
 const AKAR = resolve(new URL("..", import.meta.url).pathname);
 const FPS = 30;
@@ -35,6 +36,34 @@ for (const [i, k] of K.klip.entries()){
   ff("-ss", String(k.dari), "-t", String(k.lama + .4), "-i", rekamanTema, "-vf", `fps=${FPS}`, "-q:v", "3", join(k.dir, "%05d.jpg"));
   k.frame = (await readdir(k.dir)).sort();
 }
+
+/* jadwal ketukan tiap pesan "aku": jeda tidak rata seperti jempol sungguhan (lebih lama di awal kata
+   dan sesudah tanda baca), boleh salah ketik lalu dihapus. Dipakai layar DAN bunyinya.
+   "salah": { "di": <jumlah huruf benar sebelumnya>, "huruf": "<yang keliru>" } */
+const LAJU_MAKS = 8;   // huruf per detik; di atas ini terlihat seperti diketik mesin
+function jadwalKetik(p, benih){
+  let s = benih * 7919 + 17;
+  const acak = () => (s = (s * 48271) % 2147483647) / 2147483647;
+  const aksi = [];
+  for (let i = 0; i < p.teks.length; i++){
+    if (p.salah && p.salah.di === i){
+      [...p.salah.huruf].forEach((h, j) => aksi.push({ h, isi: p.teks.slice(0, i) + p.salah.huruf.slice(0, j + 1) }));
+      for (let j = p.salah.huruf.length - 1; j >= 0; j--)
+        aksi.push({ h:"⌫", isi: p.teks.slice(0, i) + p.salah.huruf.slice(0, j), jeda: j === p.salah.huruf.length - 1 ? 3 : .8 });
+    }
+    aksi.push({ h:p.teks[i], isi:p.teks.slice(0, i + 1) });
+  }
+  let jumlah = 0;
+  aksi.forEach((a, i) => {
+    const lalu = i ? aksi[i - 1].h : "";
+    const bobot = a.jeda || (/[.,?!]/.test(lalu) ? 2.2 : lalu === " " ? 1.5 : a.h === lalu ? .7 : a.h === " " ? .85 : 1);
+    jumlah += i ? bobot * (.65 + .7 * acak()) : 0; a.titik = jumlah;
+  });
+  const [a, b] = p.ketik, laju = aksi.length / (b - a);
+  if (laju > LAJU_MAKS) throw new Error(`"${p.teks}" diketik ${laju.toFixed(1)} huruf/detik (maks. ${LAJU_MAKS}): lebarkan "ketik" atau pendekkan teksnya`);
+  return aksi.map(x => ({ t: a + (b - a) * x.titik / jumlah, h:x.h, isi:x.isi }));
+}
+K.pesan.forEach((p, i) => { if (p.ketik) p.tuts = jadwalKetik(p, i + 1); });
 
 /* 2. panggung */
 const srv = await new Promise(ok => { const s = createServer(async (q, r) => {
@@ -100,13 +129,14 @@ if (!process.env.SUARA_SAJA){
   p.stdin.end(); await new Promise((ok, no) => p.on("close", c => c ? no(new Error("ffmpeg " + c)) : ok()));
   await rename(sementara, bisu);
 }
+const musik = join(KERJA, "musik.wav");
+await renderLagu(browser, K.musik.lagu, K.selesai - K.musik.mulai, musik);
 await browser.close(); srv.close();
 
 /* 3. suara */
 const kejadian = [];
 for (const p of K.pesan){
-  if (p.ketik){ const [a, b] = p.ketik, n = p.teks.length;
-    for (let i = 1; i <= n; i++) kejadian.push({ t: a + (b - a) * (i - .5) / n, jenis:"ketik" }); }
+  for (const x of p.tuts || []) kejadian.push({ t:x.t, jenis: x.h === " " ? "spasi" : x.h === "⌫" ? "hapus" : "ketik" });
   kejadian.push({ t: Math.max(.05, p.t), jenis: p.dari === "aku" ? "kirim" : "masuk" });
 }
 const q = K.bukaQr;
@@ -117,10 +147,8 @@ for (const [i, k] of K.klip.entries()){
 }
 kejadian.push({ t:K.tutup + .15, jenis:"penutup" });
 await writeFile(join(KERJA, "kejadian.json"), JSON.stringify(kejadian));
-const bunyi = join(KERJA, "bunyi.wav"), musik = join(KERJA, "musik.wav");
+const bunyi = join(KERJA, "bunyi.wav");
 execFileSync("python3", [join(AKAR, "video/bunyi.py"), join(KERJA, "kejadian.json"), bunyi, String(K.selesai)]);
-const lamaMusik = K.selesai - K.musik.mulai;
-execFileSync("python3", [join(AKAR, "video/musik.py"), String(lamaMusik), musik, String(K.musik.bpm)]);
 
 const masuk = ["-i", bunyi, "-i", musik], saring = [], campur = ["[b]", "[m]"];
 const msMusik = Math.round(K.musik.mulai * 1000);

@@ -14,28 +14,25 @@
   "pesan": [
     { "t": -0.3, "dari": "dia", "teks": "yang" },
     { "t": 0.55, "dari": "dia", "teks": "lagi apa" },
-    { "ketik": [0.95, 2.75], "t": 2.9, "dari": "aku", "teks": "rebahan. kangen. jauh banget sih kamu" },
-    { "mengetik": 3.15, "t": 3.8, "dari": "dia", "teks": "yaudah packing gih" },
-    { "ketik": [4.3, 4.75], "t": 4.9, "dari": "aku", "teks": "hah??" },
-    { "t": 5.5, "dari": "dia", "qr": "https://foreverse.id/tema/koper?ref=video" },
-    { "mengetik": 5.65, "t": 6.25, "dari": "dia", "teks": "nih. tahan aja gambarnya" },
-    { "ketik": [13.95, 15.4], "t": 15.55, "dari": "aku", "teks": "KOK RAGU-RAGU DISURUH TINGGAL DI RUMAH WKWKWK" },
-    { "mengetik": 15.75, "t": 16.15, "dari": "dia", "teks": "wkwk lanjutin" },
-    { "ketik": [24.75, 25.0], "t": 25.1, "dari": "aku", "teks": "yang." },
-    { "ketik": [25.35, 26.5], "t": 26.65, "dari": "aku", "teks": "aku baca yang di balik tiketnya" },
-    { "mengetik": 26.85, "t": 27.4, "dari": "dia", "teks": "udah sampe mana" },
-    { "ketik": [27.8, 28.85], "t": 29.0, "dari": "aku", "teks": "sampe pengen beneran berangkat" },
-    { "ketik": [29.4, 30.8], "t": 30.95, "dari": "aku", "teks": "lucu banget. aku ngerasa disayang, makasih ya" }
+    { "ketik": [1.05, 4.75], "t": 5.0, "dari": "aku", "teks": "rebahan. kangen kamu", "salah": { "di": 9, "huruf": "kn" } },
+    { "mengetik": 5.25, "t": 5.9, "dari": "dia", "teks": "yaudah packing gih" },
+    { "ketik": [6.5, 6.95], "t": 7.15, "dari": "aku", "teks": "hah" },
+    { "t": 7.65, "dari": "dia", "qr": "https://foreverse.id/tema/koper?ref=video" },
+    { "mengetik": 7.8, "t": 8.4, "dari": "dia", "teks": "nih. tahan aja gambarnya" },
+    { "ketik": [15.75, 19.35], "t": 19.55, "dari": "aku", "teks": "ragu ragunya mental wkwk" },
+    { "mengetik": 19.75, "t": 20.15, "dari": "dia", "teks": "wkwk lanjutin" },
+    { "ketik": [27.7, 29.55], "t": 29.75, "dari": "aku", "teks": "makasih ya" },
+    { "ketik": [30.15, 32.15], "t": 32.3, "dari": "aku", "teks": "pengen nyusul" }
   ],
-  "bukaQr": { "ketuk": 7.0, "tahan": [7.55, 8.55], "pilih": 9.05 },
+  "bukaQr": { "ketuk": 9.05, "tahan": [9.6, 10.6], "pilih": 11.05 },
   "klip": [
-    { "t": 9.4, "lama": 4.3, "dari": 1.7, "zoom": { "x": 0.45, "y": 0.74, "s": 1.16, "mulai": 2.4, "lama": 0.8 } },
-    { "t": 16.7, "lama": 2.7, "dari": 22.9 },
-    { "t": 19.4, "lama": 1.35, "dari": 44.0, "sambung": true },
-    { "t": 20.75, "lama": 3.75, "dari": 56.1, "sambung": true, "zoom": { "x": 0.5, "y": 0.42, "s": 1.34, "mulai": 1.0, "lama": 0.9 } }
+    { "t": 11.4, "lama": 4.0, "dari": 1.7, "zoom": { "x": 0.45, "y": 0.74, "s": 1.16, "mulai": 2.2, "lama": 0.8 } },
+    { "t": 20.55, "lama": 2.4, "dari": 22.9 },
+    { "t": 22.95, "lama": 1.25, "dari": 44.0, "sambung": true },
+    { "t": 24.2, "lama": 3.15, "dari": 56.1, "sambung": true, "zoom": { "x": 0.5, "y": 0.42, "s": 1.34, "mulai": 0.8, "lama": 0.8 } }
   ],
-  "musik": { "mulai": 24.5, "bpm": 84 },
-  "tutup": 32.3,
+  "musik": { "mulai": 27.1, "lagu": "koper" },
+  "tutup": 32.75,
   "selesai": 35.0,
   "slogan": "Surat digital yang bisa dimainkan."
 }
