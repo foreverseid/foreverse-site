@@ -19,7 +19,7 @@
       "sub": "Oke, oke. Mulai dari meja langgananmu.",
       "naskah": "Oke, oke. Hari ini... kamu yang jadi detektifnya.",
       "rekaman": {
-        "dari": 4.6,
+        "dari": 4.7,
         "laju": 2
       }
     },
@@ -28,7 +28,7 @@
       "sub": "Tanya barista. Cek foto di papan.",
       "naskah": "Tanya barista! Cek foto di papan! Kumpulin semua buktinya!",
       "rekaman": {
-        "dari": 22,
+        "dari": 23.7,
         "laju": 3
       }
     },
@@ -37,7 +37,7 @@
       "sub": "Sampai tinggal satu nama.",
       "naskah": "Terus... satu per satu, tersangkanya gugur. Sampai tinggal... satu nama.",
       "rekaman": {
-        "dari": 51,
+        "dari": 61.5,
         "laju": 2
       }
     },
@@ -46,7 +46,7 @@
       "sub": "Yang tahu kebiasaan kecilmu.",
       "naskah": "<gasp> Ternyata... <short pause> dia.",
       "rekaman": {
-        "dari": 64.5,
+        "dari": 75.0,
         "laju": 1
       },
       "zoom": {
@@ -62,7 +62,7 @@
       "sub": "Cara dia bilang suka sama kamu.",
       "naskah": "Yang barusan kamu mainin itu bukan game, lho. <short pause> Itu surat. <short pause> Cara dia bilang suka sama kamu.",
       "rekaman": {
-        "dari": 69.5,
+        "dari": 80.0,
         "laju": 1
       },
       "zoom": {

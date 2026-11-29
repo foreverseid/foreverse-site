@@ -8,33 +8,129 @@
   "bpm": 88,
   "suaraDari": "Google AI Studio, Gemini Flash TTS, suara Achernar; dipotong per kalimat dengan video/rapikan_vo.py",
   "adegan": [
-    { "alis": "Anniversary · Mesin Capit", "judul": "Ini *surat*. Serius.", "sub": "Kamu percaya nggak?",
+    {
+      "alis": "Anniversary · Mesin Capit",
+      "judul": "Ini *surat*. Serius.",
+      "sub": "Kamu percaya nggak?",
       "naskah": "Kalau aku bilang ini surat... kamu percaya nggak?",
-      "rekaman": { "tema": "mesin-capit", "dari": 8, "laju": 2.5 }, "kunci": 1.4 },
-    { "alis": "Ask Out · Payung Berdua", "judul": "Diusap, *tulisanmu* muncul.", "sub": "Ini juga surat.",
+      "rekaman": {
+        "tema": "mesin-capit",
+        "dari": 8,
+        "laju": 2.5
+      },
+      "kunci": 1.4
+    },
+    {
+      "alis": "Ask Out · Payung Berdua",
+      "judul": "Diusap, *tulisanmu* muncul.",
+      "sub": "Ini juga surat.",
       "naskah": "Ini juga surat. Dia ngusap embunnya, tulisan kamu muncul.",
-      "rekaman": { "tema": "payung", "dari": 14, "laju": 3.5 }, "masuk": "jatuh", "kunci": 2.15 },
-    { "alis": "Ask Out · Makan Malam Pertama", "judul": "Nyalain *lilinnya* dulu.", "sub": "Baru dia baca.",
+      "rekaman": {
+        "tema": "payung",
+        "dari": 15.9,
+        "laju": 3.5
+      },
+      "masuk": "jatuh",
+      "kunci": 2.15
+    },
+    {
+      "alis": "Ask Out · Makan Malam Pertama",
+      "judul": "Nyalain *lilinnya* dulu.",
+      "sub": "Baru dia baca.",
       "naskah": "Yang ini, dia nyalain lilin dulu sebelum baca.",
-      "rekaman": { "tema": "meja-dua", "dari": 15, "laju": 1.5 }, "masuk": "naik", "kunci": 1.7 },
-    { "alis": "LDR · Sampai Ketemu", "judul": "Geser sampai *ketemu*.", "sub": "Buat yang lagi LDR.",
+      "rekaman": {
+        "tema": "meja-dua",
+        "dari": 15.2,
+        "laju": 1.5
+      },
+      "masuk": "naik",
+      "kunci": 1.7
+    },
+    {
+      "alis": "LDR · Sampai Ketemu",
+      "judul": "Geser sampai *ketemu*.",
+      "sub": "Buat yang lagi LDR.",
       "naskah": "Lagi LDR? Dia geser jaraknya sampai ketemu kamu.",
-      "rekaman": { "tema": "sampai-ketemu", "dari": 10, "laju": 3.4 }, "masuk": "geser", "kunci": 2.1 },
-    { "alis": "Love Note · Selamanya", "judul": "Foto kalian, *kalimatmu*.", "sub": "Kamu yang isi semuanya.",
+      "rekaman": {
+        "tema": "sampai-ketemu",
+        "dari": 10.2,
+        "laju": 3.4
+      },
+      "masuk": "geser",
+      "kunci": 2.1
+    },
+    {
+      "alis": "Love Note · Selamanya",
+      "judul": "Foto kalian, *kalimatmu*.",
+      "sub": "Kamu yang isi semuanya.",
       "naskah": "Fotonya foto kalian. Kalimatnya, kamu yang nulis.",
-      "rekaman": { "tema": "selamanya", "dari": 30, "laju": 2.5 }, "masuk": "miring", "kunci": 1.4 },
-    { "alis": "Love Note · Selamanya", "judul": "Tetap *surat darimu*.", "sub": "Buat dia.",
+      "rekaman": {
+        "tema": "selamanya",
+        "dari": 31.6,
+        "laju": 2.5
+      },
+      "masuk": "miring",
+      "kunci": 1.4
+    },
+    {
+      "alis": "Love Note · Selamanya",
+      "judul": "Tetap *surat darimu*.",
+      "sub": "Buat dia.",
       "naskah": "Ujung-ujungnya... <short pause> tetap surat dari kamu, buat dia.",
-      "rekaman": { "tema": "selamanya", "dari": 44, "laju": 2 }, "masuk": "putar", "kunci": 1.9,
-      "zoom": { "x": 0.5, "y": 0.42, "s": 1.2, "mulai": 1.9, "lama": 1.2 } },
-    { "alis": "foreverse.id · Setelah pesan", "judul": "Kirim lewat *link atau QR*.", "sub": "QR-nya bisa kamu cetak.",
+      "rekaman": {
+        "tema": "selamanya",
+        "dari": 45.6,
+        "laju": 2
+      },
+      "masuk": "putar",
+      "kunci": 1.9,
+      "zoom": {
+        "x": 0.5,
+        "y": 0.42,
+        "s": 1.2,
+        "mulai": 1.9,
+        "lama": 1.2
+      }
+    },
+    {
+      "alis": "foreverse.id · Setelah pesan",
+      "judul": "Kirim lewat *QR berbentuk hati*.",
+      "sub": "Bisa dicetak. Link-nya juga ada.",
       "naskah": "Kirimnya bisa lewat link, atau QR yang bisa kamu cetak.",
-      "rekaman": { "tema": "situs-qr", "dari": 2.5, "laju": 2.5 }, "masuk": "zoom", "kunci": 1.6,
-      "zoom": { "x": 0.5, "y": 0.68, "s": 1.15, "mulai": 1.6, "lama": 0.9 } },
-    { "alis": "foreverse.id · Semua tema", "judul": "Coba *mainin sendiri*.", "sub": "Link-nya ada di bio.",
+      "rekaman": {
+        "tema": "situs-qr",
+        "dari": 2.8,
+        "laju": 2.5
+      },
+      "masuk": "zoom",
+      "kunci": 1.6,
+      "zoom": {
+        "x": 0.5,
+        "y": 0.68,
+        "s": 1.15,
+        "mulai": 1.6,
+        "lama": 0.9
+      }
+    },
+    {
+      "alis": "foreverse.id · Semua tema",
+      "judul": "Coba *mainin sendiri*.",
+      "sub": "Link-nya ada di bio.",
       "naskah": "Penasaran? Coba mainin sendiri contohnya. Link-nya ada di bio.",
-      "rekaman": { "tema": "situs-katalog", "dari": 2, "laju": 2 }, "masuk": "naik", "kunci": 1.2 },
-    { "penutup": true, "naskah": "Surat digital yang bisa dimainkan." }
+      "rekaman": {
+        "tema": "situs-katalog",
+        "dari": 1.5,
+        "laju": 2
+      },
+      "masuk": "naik",
+      "kunci": 1.2
+    },
+    {
+      "penutup": true,
+      "naskah": "Surat digital yang bisa dimainkan."
+    }
   ],
-  "penutup": { "slogan": "Surat digital yang bisa dimainkan." }
+  "penutup": {
+    "slogan": "Surat digital yang bisa dimainkan."
+  }
 }

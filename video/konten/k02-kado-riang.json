@@ -13,8 +13,8 @@
       "sub": "Terus kamu beneran nggak beliin apa-apa?",
       "naskah": "Pacar kamu bilang, \"udah, nggak usah kado-kadoan.\" Terus kamu beneran nggak beliin apa-apa?",
       "rekaman": {
-        "dari": 6,
-        "laju": 1.3
+        "dari": 0,
+        "laju": 0.55
       }
     },
     {
@@ -22,7 +22,7 @@
       "sub": "Tenang, masih keburu.",
       "naskah": "Padahal besok dia ulang tahun, lho. Tenang... masih keburu.",
       "rekaman": {
-        "dari": 17,
+        "dari": 3.6,
         "laju": 1.2
       }
     },
@@ -31,7 +31,7 @@
       "sub": "Foto-foto kalian berdua.",
       "naskah": "Kirimin dia ini. Pertama, dia main tebak-tebakan foto kalian dulu.",
       "rekaman": {
-        "dari": 26,
+        "dari": 13.2,
         "laju": 3
       }
     },
@@ -40,7 +40,7 @@
       "sub": "Martabak. Jalan seharian. Isinya kamu yang tulis.",
       "naskah": "Abis itu, ada kupon yang bisa dia tagih ke kamu. Martabak, jalan seharian... atau apa pun yang berani kamu janjiin. <short pause> Isinya kamu yang tulis.",
       "rekaman": {
-        "dari": 43,
+        "dari": 29.5,
         "laju": 1.25
       },
       "zoom": {
@@ -56,7 +56,7 @@
       "sub": "Awas, jangan sampai dapet kado zonk.",
       "naskah": "Terus dia nangkepin kadonya. Awas, jangan sampai dapet kado zonk!",
       "rekaman": {
-        "dari": 63,
+        "dari": 50.0,
         "laju": 2.2
       }
     },
@@ -65,7 +65,7 @@
       "sub": "Bagian yang paling dia tunggu.",
       "naskah": "Paling akhir, baru deh surat dari kamu kebuka.",
       "rekaman": {
-        "dari": 81,
+        "dari": 65.8,
         "laju": 1
       },
       "zoom": {
@@ -81,7 +81,7 @@
       "sub": "Tuh kan.",
       "naskah": "Tuh kan. <soft laugh> Katanya nggak usah kado.",
       "rekaman": {
-        "dari": 104,
+        "dari": 88.9,
         "laju": 1.5
       }
     },
