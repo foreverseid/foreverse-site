@@ -2783,6 +2783,27 @@ await uji("Header keamanan juga terpasang di berkas statis (_headers sama dengan
   harus(h.startsWith("#") && /\n\/\*\n/.test(h), "aturan untuk semua jalur");
   harus(!/(^|\n)_headers/.test(await readFile(".assetsignore", "utf8")), "_headers ikut terunggah");
 });
+await uji("Isian pembeli sepanjang batas tidak terpotong atau membuat tema buntu (temuan uji varian 29 Nov)", async () => {
+  for (const f of ["stasiun-terakhir.html", "stasiun-terakhir-demo.html"]) {
+    const h = await readFile(f, "utf8");
+    harus(h.includes("function pasLabel(") && h.includes("pasLabel(lbl,"), f + ": nama stasiun dipas ke peta");
+    harus(/berhenti=Math\.max\(3\.4,1\.6\+\(ST\[k\]\.nama\+ST\[k\]\.kenangan\)\.length\/15\)/.test(h), f + ": kartu kenangan tampil sesuai panjang teks");
+    harus(/\.pengumuman\{[^}]*overflow-y:auto/.test(h) && h.includes("#s3 .papan{max-height:100%"), f + ": pengumuman panjang bisa digulir, pengeras suara terjangkau");
+  }
+  for (const f of ["malam-takbiran.html", "malam-takbiran-demo.html"])
+    harus((await readFile(f, "utf8")).includes("function pesanTinggi()"), f + ": kartu surat memesan tinggi, bedug tidak bergeser");
+  for (const f of ["pasar-malam.html", "pasar-malam-demo.html"]) {
+    const h = await readFile(f, "utf8");
+    harus(!/-webkit-line-clamp/.test(h) && h.includes("kabinCap[atas]"), f + ": keterangan foto ditulis utuh, tidak dipotong di kabin");
+  }
+  for (const f of ["selamanya.html", "selamanya-demo.html"])
+    harus((await readFile(f, "utf8")).includes("W.length<2?'Suratnya untukmu'"), f + ": judul lipatan mengikuti jumlah paragraf");
+  for (const f of ["kotak-musik.html", "kotak-musik-demo.html"])
+    harus((await readFile(f, "utf8")).includes("function bisaDibacaUlang()"), f + ": catatan servis bisa digulir ulang setelah tercetak");
+  for (const f of ["hitung-mundur.html", "hitung-mundur-demo.html"])
+    harus(/\.surat\{[^}]*max-height:100%;overflow-y:auto/.test(await readFile(f, "utf8")), f + ": surat panjang bisa digulir di layar mendatar");
+  harus((await readFile("rekam/varian.mjs", "utf8")).includes("rapikanIsi"), "data uji pembeli dibuat lewat aturan API yang sama");
+});
 await uji("Nama pembeli tidak bisa menyisipkan HTML ke halaman surat", async () => {
   const api = await import("./functions/api/[[jalur]].js");
   harus(api.namaAman("<img src=x onerror=1>Amira") === "img src=x onerror=1Amira", "API membuang < >");

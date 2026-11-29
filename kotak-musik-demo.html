@@ -689,11 +689,14 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
     '<div class="ttd">'+teks(PENGIRIM)+'</div><hr><div class="kp">TERIMA KASIH SUDAH MEMBACA</div>';
   function maks(){ return $('#printerWrap').offsetHeight-$('.printer').offsetHeight-U()*2; }
   function atur(){ var H=Math.min(p,maks()); st.style.height=H+'px'; isi.style.transform='translateY('+(-Math.max(0,p-maks()))+'px)'; }
+  /* setelah tercetak semua, catatan panjang bisa digulir untuk dibaca ulang dari atas
+     (di layar mendatar jendela kertasnya pendek, bagian awal sudah lewat ke atas) */
+  function bisaDibacaUlang(){ var geser=Math.max(0,p-maks()); isi.style.transform='none'; isi.style.position='relative'; st.style.overflowY='auto'; st.style.touchAction='pan-y'; st.style.cursor='auto'; st.scrollTop=geser; }
   MASUK[4]=function(){ p=U()*6; atur(); petunjuk('Catatan servisnya keluar dari printer. <b>Tarik kertasnya ke atas</b> pelan-pelan.'); };
   seret(st,{
     down:function(){ p0=p; },
     move:function(e,dx,dy){ if(beres) return; var akhir=isi.offsetHeight; p=klem(p0-dy*1.8,p0,akhir); if(p-cetakA>14){ SFX.cetak(); cetakA=p; } atur();
-      if(p>=akhir-2 && !beres){ beres=true; buzz(20); setTimeout(function(){ lanjut(berikut,'Tentukan statusnya'); },1600); petunjuk('Sudah tercetak semua.'); } },
+      if(p>=akhir-2 && !beres){ beres=true; buzz(20); bisaDibacaUlang(); setTimeout(function(){ lanjut(berikut,'Tentukan statusnya'); },1600); petunjuk('Sudah tercetak semua.'); } },
     up:function(){ if(!beres && p<U()*10) kedip(); }
   });
 })();

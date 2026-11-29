@@ -299,13 +299,6 @@ body.masuk #soundBtn{display:grid}
 .kabin.tegak{width:19%}
 .kabin.rebah{width:25%}
 .kabin.rebah img{aspect-ratio:4/3}
-/* Caption kabin boleh turun ke baris kedua - dipotong jadi "entah ken…"
-   bukan caption, itu cuma teks rusak. */
-.kabin .cap{
-  font-family:var(--tulis);font-size:.74rem;line-height:1.06;
-  padding:2px 4px 3px;text-align:center;color:#241C2E;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden
-}
 .kabin.lampion .badan{background:var(--amber);border-radius:50% 50% 40% 40%;height:0;padding-bottom:86%;box-shadow:0 0 14px 3px rgba(255,194,74,.5)}
 
 /* kabin puncak: pemandangan & surat */
@@ -1279,17 +1272,16 @@ var gelangSelesai = false;
     '</svg>';
 
   var jeruji = $('#jeruji', st);
-  var kabinNode = [];
+  var kabinNode = [], kabinCap = [];
   var fotoIdx = 0;
   for(var i=0;i<KABIN;i++){
     var adaFoto = (i % 2 === 0) && fotoIdx < FOTO.length;
     var k = el('div', 'kabin' + (adaFoto ? (FOTO[fotoIdx].bentuk === 'R' ? ' rebah' : ' tegak') : ' lampion'));
     if(adaFoto){
       var f = FOTO[fotoIdx++];
-      k.innerHTML = '<div class="badan"><img alt=""><div class="cap"></div></div>';
+      k.innerHTML = '<div class="badan"><img alt=""></div>';
       var im = k.querySelector('img'); im.src = f.src; im.style.objectPosition = (f.fx == null ? 50 : f.fx) + '% ' + (f.fy == null ? 50 : f.fy) + '%';
-      var cap = k.querySelector('.cap');
-      if(f.caption) cap.textContent = f.caption; else cap.remove();
+      kabinCap[i] = f.caption || '';
     } else {
       k.innerHTML = '<div class="badan"></div>';
     }
@@ -1316,6 +1308,13 @@ var gelangSelesai = false;
       g += '<line x1="150" y1="104" x2="' + jx.toFixed(1) + '" y2="' + jy.toFixed(1) + '" stroke="#FFF4E2" stroke-width="2.5" opacity=".75"/>';
     }
     jeruji.innerHTML = g;
+    /* keterangan foto ditulis utuh di samping roda saat kabinnya lewat di atas
+       (kabinnya terlalu kecil untuk keterangan 40 huruf) */
+    if(!pasangPuncak){
+      var atas = -1, nilai = .55;
+      for(var j=0;j<KABIN;j++){ var d = 1 - Math.abs(bungkus360(putar + j*(360/KABIN)))/150; if(kabinCap[j] && d > nilai){ nilai = d; atas = j; } }
+      $('#rodaKet').textContent = atas >= 0 ? '\u201C' + kabinCap[atas] + '\u201D' : 'terus turun, rodanya ikut berputar \u2193';
+    }
   }
   function bungkus360(d){
     d = d % 360; if(d > 180) d -= 360; if(d < -180) d += 360; return d;

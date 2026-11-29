@@ -44,7 +44,7 @@ export async function main(a){
 
   a.bagian("minimarket-sore");
   await a.jalan({ x:29.5, y:4.5 }, padat); await a.ketuk("#aksi", { tunggu:900 });
-  const s = await page.evaluate(() => ({ rak: window.__fv().rak, benar: JSON.parse(document.getElementById("foreverse-data").textContent).barang }));
+  const s = await page.evaluate(() => ({ rak: window.__fv().rak, benar: JSON.parse(document.getElementById("foreverse-data").textContent).barang.map(n => n.trim()) }));
   const posisi = [{ x:30.5, y:3.5 }, { x:33.5, y:3.5 }, { x:36.0, y:3.5 }];
   for (let i = 0; i < 3; i++){
     if (await page.locator("#tirai:not([hidden]) .struk").count()) break;

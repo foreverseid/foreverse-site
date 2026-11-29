@@ -173,7 +173,10 @@ img{-webkit-user-drag:none;pointer-events:none}
 .flap{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);justify-content:center;margin-bottom:calc(var(--u)*4)}
 .flap i{font-style:normal;width:calc(var(--u)*5);height:calc(var(--u)*7.4);display:grid;place-items:center;background:linear-gradient(180deg,#25262c 49%,#0d0e11 50%);color:#f1e7c9;font:600 calc(var(--u)*4.6) var(--papan);border-radius:3px}
 .flap i.spasi{background:none;width:calc(var(--u)*2.4)}
-.pengumuman{background:var(--krem);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*5);min-height:calc(var(--u)*46)}
+/* papan tidak boleh lebih tinggi dari layar: pengumuman panjang digulir di dalam kotaknya, pengeras suara selalu terjangkau */
+#s3 .papan{max-height:100%;display:flex;flex-direction:column}
+#s3 .flap,#s3 .speaker{flex:none}
+.pengumuman{background:var(--krem);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*5);min-height:calc(var(--u)*46);flex:0 1 auto;overflow-y:auto;overscroll-behavior:contain}
 .pengumuman p{margin:0 0 calc(var(--u)*3);font:500 calc(var(--u)*4.8)/1.5 var(--serif);white-space:pre-wrap;word-break:break-word;opacity:0;transform:translateY(6px);transition:.6s}
 .pengumuman p.tampil{opacity:1;transform:none}
 .pengumuman .ttd{margin-top:calc(var(--u)*3);text-align:right;font:500 calc(var(--u)*3.4) var(--papan);letter-spacing:.16em;color:var(--marun);text-transform:uppercase;opacity:0;transition:opacity .5s}
@@ -490,6 +493,21 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
   svg.setAttribute('viewBox',lebar?'0 0 150 92':'0 0 92 150');
   function jalur(d,warna,lb){ var e=document.createElementNS(NS,'path'); e.setAttribute('d',d); e.setAttribute('fill','none'); e.setAttribute('stroke',warna); e.setAttribute('stroke-width',lb); e.setAttribute('stroke-linecap','round'); svg.appendChild(e); return e; }
   function teks(p,q,t,uk,warna,anchor){ var e=document.createElementNS(NS,'text'); var a=pt(p,q); e.setAttribute('x',a[0]); e.setAttribute('y',a[1]); e.setAttribute('font-size',uk); e.setAttribute('fill',warna); e.setAttribute('text-anchor',anchor||'middle'); e.setAttribute('font-family','Oswald, sans-serif'); e.setAttribute('letter-spacing','.4'); e.textContent=t; svg.appendChild(e); return e; }
+  /* nama stasiun dari pembeli (maks. 24 huruf) harus muat di peta: dipecah dua baris kalau panjang,
+     dikecilkan kalau masih terlalu lebar, dan digeser supaya tidak keluar dari tepi peta */
+  function pasLabel(lbl, maks, diAtas){
+    var t=lbl.textContent, fs=4.2, VW=lebar?150:92, baris=[t];
+    if(t.length>12 && t.indexOf(' ')>0){ var tengah=t.length/2, pot=-1;
+      for(var i=0;i<t.length;i++) if(t[i]===' ' && (pot<0 || Math.abs(i-tengah)<Math.abs(pot-tengah))) pot=i;
+      baris=[t.slice(0,pot), t.slice(pot+1)]; }
+    var lebarTeks=function(b,u){ return b.length*(u*.52+.4); };
+    var w=Math.max.apply(null,baris.map(function(b){ return lebarTeks(b,fs); }));
+    if(w>maks){ fs=Math.max(2.4,fs*maks/w); w=Math.max.apply(null,baris.map(function(b){ return lebarTeks(b,fs); })); }
+    var x=+lbl.getAttribute('x'); x=Math.max(3+w/2, Math.min(VW-3-w/2, x));
+    lbl.setAttribute('x',x); lbl.setAttribute('font-size',fs.toFixed(2));
+    if(baris.length>1){ lbl.textContent='';
+      baris.forEach(function(b,i){ var sp=document.createElementNS(NS,'tspan'); sp.setAttribute('x',x); sp.setAttribute('dy', i ? '1.1em' : (diAtas ? '-1.1em' : (lbl.getAttribute('dy') || '0'))); sp.textContent=b; lbl.appendChild(sp); }); }
+  }
   var awal=jalur('M'+M(0,0)+' L'+M(P0,0),'#c9c3ba',2.2);
   var J=[], SISI=Math.random()<.5?1:-1;
   for(var k=0;k<n;k++){
@@ -502,8 +520,10 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
     var stasiunPos=pt(p+W*.5,Q*s); var kot=document.createElementNS(NS,'rect'); kot.setAttribute('x',stasiunPos[0]-5); kot.setAttribute('y',stasiunPos[1]-5); kot.setAttribute('width',10); kot.setAttribute('height',10); kot.setAttribute('rx',2); kot.setAttribute('fill','#F2C14E'); svg.appendChild(kot);
     var lbl=teks(p+W*.5,Q*s+(lebar?(s>0?13:-9):0),ST[k].nama.toUpperCase(),4.2,'#F2E7C9','middle');
     if(!lebar) lbl.setAttribute('dy',11);
+    pasLabel(lbl, lebar ? Math.min(LANG*138/(AKHIR+4)*.95, 40) : 84, lebar && s<0);
     lbl.setAttribute('stroke','#232640'); lbl.setAttribute('stroke-width',2.4); lbl.setAttribute('paint-order','stroke'); lbl.setAttribute('stroke-linejoin','round');
-    var tu=el('button','tuas'); tu.type='button'; var tp=pt(p-5,11); tu.style.left=(tp[0]/(lebar?150:92)*100)+'%'; tu.style.top=(tp[1]/(lebar?92:150)*100)+'%'; peta.appendChild(tu); noMenu(tu);
+    /* di HP, tuas yang tepat di bawah stasiun sisi kanan dipindah ke kiri supaya tidak menutupi nama stasiun itu */
+    var tu=el('button','tuas'); tu.type='button'; var tp=pt(p-5,(!lebar && k>0 && J[k-1].s>0)?-11:11); tu.style.left=(tp[0]/(lebar?150:92)*100)+'%'; tu.style.top=(tp[1]/(lebar?92:150)*100)+'%'; peta.appendChild(tu); noMenu(tu);
     var j={p:p,s:s,st:eSt,bu:eBu,tuas:tu,arah:'bu',kunci:false,lewat:false};
     (function(j){ tu.addEventListener('click',function(){ if(j.kunci) return; j.arah=j.arah==='st'?'bu':'st'; SFX.klik(); gambar(j); }); })(j);
     J.push(j); gambar(j);
@@ -527,7 +547,7 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
       pos+=V*dt*arahJalan;
       if(mode==='jalan' && arahJalan>0 && pos>=len){ pos=len; ujungSeg(); }
       else if(mode==='mundur' && pos<=0){ pos=0; mode='tunggu'; berhenti=2.6; petunjuk('Keretanya mundur lagi. <b>Ketuk tuasnya</b> sampai tulisannya <b>ke stasiun</b>.'); J[k].kunci=false; J[k].tuas.classList.remove('kunci'); }
-      else if(mode==='jalan' && seg===(J[k]&&J[k].st) && !diSinggah && pos>=len*.5){ diSinggah=true; berhenti=3.4; kenang(k); mode='singgah'; }
+      else if(mode==='jalan' && seg===(J[k]&&J[k].st) && !diSinggah && pos>=len*.5){ diSinggah=true; berhenti=Math.max(3.4,1.6+(ST[k].nama+ST[k].kenangan).length/15); kenang(k); mode='singgah'; }
       if(seg) taruh(seg,Math.max(0,Math.min(len,pos)));
     }
     requestAnimationFrame(loop);
@@ -577,9 +597,9 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
   MASUK[3]=function(){ setTimeout(balik,500); petunjuk('Ada pengumuman buat kamu. <b>Ketuk pengeras suaranya.</b>'); };
   sp.addEventListener('click',function(){
     if(sp.disabled) return; sp.disabled=true; sp.classList.add('bunyi'); SFX.dingdong(); duck(true);
-    setTimeout(function(){ duck(false); sp.classList.remove('bunyi'); $$('p',peng)[i].classList.add('tampil'); i++;
+    setTimeout(function(){ duck(false); sp.classList.remove('bunyi'); $$('p',peng)[i].classList.add('tampil'); fvIkuti(peng); i++;
       if(i<daftar.length){ sp.disabled=false; $('#speakerTeks').textContent='Pengumuman berikutnya'; petunjuk('<b>Ketuk lagi</b> untuk pengumuman berikutnya.'); }
-      else { ttd.classList.add('tampil'); $('#speakerTeks').textContent='Selesai'; petunjuk('Itu pengumuman terakhirnya.'); setTimeout(function(){ lanjut(berikut,'Ke peron'); },1800); }
+      else { ttd.classList.add('tampil'); fvIkuti(peng); $('#speakerTeks').textContent='Selesai'; petunjuk('Itu pengumuman terakhirnya.'); setTimeout(function(){ lanjut(berikut,'Ke peron'); },1800); }
     },1300);
   });
   noMenu(sp);

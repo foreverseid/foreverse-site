@@ -29,8 +29,16 @@ function server(){
       try {
         const p = join(AKAR, decodeURIComponent(new URL(q.url, "http://x").pathname));
         if (!p.startsWith(AKAR)) throw 0;
+        let isi = await readFile(p);
+        /* VARIAN=<nama> → data demo diganti data uji pembeli dari rekam/varian.mjs */
+        const varian = process.env.VARIAN && p.endsWith("-demo.html") ? join(KELUAR, "varian", process.env.VARIAN, p.split("/").pop().replace(".html", ".json")) : "";
+        const ada = varian && await readFile(varian, "utf8").catch(() => "");
+        if (ada){
+          const data = JSON.stringify(JSON.parse(ada)).replace(/</g, "\\u003c");
+          isi = String(isi).replace(/(<script id="foreverse-data" type="application\/json">)\n?[\s\S]*?\n?(<\/script>)/, (_, a, b) => a + "\n" + data + "\n" + b);
+        }
         r.writeHead(200, { "content-type": JENIS[extname(p)] || "application/octet-stream" });
-        r.end(await readFile(p));
+        r.end(isi);
       } catch { r.writeHead(404); r.end(); }
     }).listen(0, () => ok(s));
   });
@@ -87,6 +95,11 @@ export function alat(page, t0, bagian, stat = { aksi:0, huruf:0 }){
     /* waktu baca untuk teks yang memang harus dibaca penerima */
     async baca(sel){
       const el = typeof sel === "string" ? page.locator(sel).first() : sel;
+      /* VARIAN=kosong: teks opsional yang dikosongkan pembeli memang tidak tampil - lewati bacanya */
+      if (process.env.VARIAN === "kosong"){
+        const ada = await el.waitFor({ state:"visible", timeout:4000 }).then(() => true, () => false);
+        if (!ada || !(await el.innerText()).trim()){ stat.lewat = (stat.lewat || 0) + 1; return; }
+      }
       await el.waitFor({ state:"visible", timeout:15000 });
       const n = (await el.innerText()).replace(/\s+/g, " ").trim().length;
       stat.huruf += n; await jeda(Math.max(1200, n / BACA * 1000));
@@ -242,7 +255,7 @@ async function rekam(tema, ukur = false){
   /* PERIKSA=1 → catat adegan/kotak yang baru muncul tetapi tidak mulai dari atas
      (halaman sudah tergulir ke bawah, atau kotak gulirnya tidak di posisi 0) */
   if (process.env.PERIKSA) await page.addInitScript(() => {
-    window.__gulir = []; let lalu = new Set();
+    window.__gulir = []; window.__potong = {}; let lalu = new Set();
     const nama = e => (e.id ? "#" + e.id : e.tagName.toLowerCase() + (e.classList[0] ? "." + e.classList[0] : ""));
     setInterval(() => {
       const kini = new Set();
@@ -258,6 +271,37 @@ async function rekam(tema, ukur = false){
         else if (besar && r.top < -20 && cs.position !== "fixed") window.__gulir.push(nama(e) + " muncul " + Math.round(-r.top) + "px di atas layar (halaman tergulir " + Math.round(scrollY) + ")");
       }
       lalu = kini;
+      /* teks pembeli: tidak boleh tampil "undefined"/"NaN"/"null", tidak boleh membuat
+         halaman bergeser ke samping, dan ujung teksnya ("titikakhir") tidak boleh terpotong */
+      if (!document.body) return;
+      const t = document.body.innerText;
+      const buruk = t.match(/\b(undefined|NaN|null)\b|\[object Object\]/);
+      if (buruk) window.__gulir.push("teks \"" + buruk[0] + "\" tampil");
+      if (document.documentElement.scrollWidth > innerWidth + 2) window.__gulir.push("halaman melebar ke samping " + (document.documentElement.scrollWidth - innerWidth) + "px");
+      const jalan = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n; (n = jalan.nextNode()); ){
+        const i = n.data.indexOf("titikakhir"); if (i < 0) continue;
+        const rg = document.createRange(); rg.setStart(n, i); rg.setEnd(n, i + 10);
+        const kt = rg.getBoundingClientRect(); if (!kt.width) continue;
+        const el = n.parentElement, cs = getComputedStyle(el);
+        if (cs.visibility === "hidden" || +cs.opacity === 0) continue;
+        for (let a = el; a && a !== document.body; a = a.parentElement){
+          const ca = getComputedStyle(a);
+          if (/(auto|scroll)/.test(ca.overflowX + ca.overflowY)) break;     // bisa digulir: teksnya bisa dibaca sampai habis
+          if (!/(hidden|clip)/.test(ca.overflowX + ca.overflowY)) continue;
+          const ra = a.getBoundingClientRect();
+          const luar = k => k.right > ra.right + 2 || k.bottom > ra.bottom + 2 || k.left < ra.left - 2 || k.top < ra.top - 2;
+          const r0 = document.createRange(); r0.setStart(n, 0); r0.setEnd(n, 1);
+          /* hanya kalau awal teksnya kelihatan tapi ujungnya terpotong, dan bertahan ≥1 detik
+             (lipatan yang sengaja tertutup atau animasi buka tidak dihitung) */
+          const kunci = nama(a) + "|" + n.data.slice(0, 20);
+          if (ra.height > 30 && luar(kt) && !luar(r0.getBoundingClientRect())){
+            const c = (window.__potong[kunci] || 0) + 1; window.__potong[kunci] = c;
+            if (c === 9) window.__gulir.push("teks terpotong di " + nama(a) + ": \u2026" + n.data.slice(Math.max(0, i - 24), i).replace(/\s+/g, " "));
+          } else window.__potong[kunci] = 0;
+          break;
+        }
+      }
     }, 120);
   });
   await page.goto(`http://localhost:${srv.address().port}/${modul.berkas}`, { waitUntil:"networkidle" });
@@ -281,8 +325,8 @@ async function rekam(tema, ukur = false){
   if (ukur){
     await ctx.close(); await browser.close(); srv.close();
     if (galat.length) throw new Error("galat di halaman: " + galat.join(" | "));
-    if (process.env.PERIKSA && gulirSalah.length) console.log("  ⚠ " + tema + " gulir: " + [...new Set(gulirSalah)].join(" · "));
-    return { tema, detik: Math.round(bagian.at(-1).selesai), bagian: bagian.length, aksi: stat.aksi, huruf: stat.huruf };
+    if (process.env.PERIKSA && gulirSalah.length) console.log("  ⚠ " + tema + (process.env.VARIAN ? " [" + process.env.VARIAN + "]" : "") + " periksa: " + [...new Set(gulirSalah)].join(" · "));
+    return { tema, detik: Math.round(bagian.at(-1).selesai), bagian: bagian.length, aksi: stat.aksi, huruf: stat.huruf, lewat: stat.lewat || 0 };
   }
   await cdp.send("Page.stopScreencast");
   const bunyi = pakaiSuara ? await ambilSuara(page) : null;
@@ -330,7 +374,7 @@ if (!minta) { console.log("pakai: node rekam/rekam.mjs [ukur] <tema>|semua"); pr
 if (ukur){
   const hasil = [];
   for (const t of daftar){
-    try { const h = await rekam(t, true); hasil.push(h); console.log(`✓ ${t}: ${Math.floor(h.detik/60)}m${String(h.detik%60).padStart(2,"0")}s · ${h.bagian} bagian · ${h.aksi} aksi · ${h.huruf} huruf dibaca`); }
+    try { const h = await rekam(t, true); hasil.push(h); console.log(`✓ ${t}: ${Math.floor(h.detik/60)}m${String(h.detik%60).padStart(2,"0")}s · ${h.bagian} bagian · ${h.aksi} aksi · ${h.huruf} huruf dibaca${h.lewat ? " · " + h.lewat + " teks kosong dilewati" : ""}`); }
     catch (e) { console.log(`✗ ${t}: ${e.message.split("\n")[0]}`); console.log((e.stack || "").split("\n").find(l => l.includes("rekam/tema")) || ""); }
   }
   await writeFile(join(KELUAR, "ukur.json"), JSON.stringify(hasil, null, 2));

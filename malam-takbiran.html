@@ -651,7 +651,9 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
   $('#ksJudul').textContent=UCAPAN[UC]+', '+PENERIMA; $('#ksTtd').textContent=''+PENGIRIM;
   for(var i=0;i<daftar.length*3;i++) ut.appendChild(el('i','pelita'));
   var pl=$$('.pelita',ut);
-  MASUK[3]=function(){ petunjuk('Malam takbiran. <b>Pukul bedugnya tiga kali</b> untuk menyalakan pelita dan membuka tiap bagian surat.'); };
+  /* kartu surat memesan tinggi paragraf terpanjang, supaya bedug tidak bergeser di bawah jari saat paragraf berganti */
+  function pesanTinggi(){ var asli=par.textContent, m=0; par.style.minHeight=''; daftar.forEach(function(t){ par.textContent=t; m=Math.max(m,par.offsetHeight); }); par.textContent=asli; par.style.minHeight=m+'px'; }
+  MASUK[3]=function(){ pesanTinggi(); petunjuk('Malam takbiran. <b>Pukul bedugnya tiga kali</b> untuk menyalakan pelita dan membuka tiap bagian surat.'); };
   bd.addEventListener('pointerdown',function(e){
     e.preventDefault(); ac(); if(beres) return; var t=performance.now(); if(t-akhir<160) return; akhir=t;
     SFX.dung(); buzz(12); bd.classList.remove('dung'); void bd.offsetWidth; bd.classList.add('dung');

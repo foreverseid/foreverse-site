@@ -523,7 +523,7 @@ URUT=[0,1,2,3,4].filter(function(n){ return !(n===1&&!BAIT.length) && !(n===2&&!
         tone(150,.15,{type:'square',vol:.12}); buzz([20,40,20]); label('tersegel'); judul('#judulSurat','Disegel lagi','untuk dibaca kapan saja'); petunjuk('Suratnya aman. Bisa kamu buka lagi kapan saja.');
         setTimeout(function(){ lanjut(berikut,'Satu lagi'); },1800); },300+W.length*450+500); } });
   noMenu(bk);
-  MASUK[3]=function(){ wd.scrollTop=0; judul('#judulSurat','Suratnya dilipat tiga','buka pelan-pelan'); label('1 / '+W.length+' lipatan');
+  MASUK[3]=function(){ wd.scrollTop=0; judul('#judulSurat',W.length<2?'Suratnya untukmu':'Suratnya dilipat '+(W.length===2?'dua':'tiga'),W.length<2?'baca pelan-pelan':'buka pelan-pelan'); label('1 / '+W.length+' lipatan');
     if(W.length<2){ setTimeout(function(){ var t=$('.ttd',lp); if(t) t.classList.add('tampil'); lanjut(berikut,'Satu lagi'); },baca(0)); return; }
     siapkan('Buka lipatan',baca(0)); setTimeout(function(){ petunjuk('<b>Ketuk "Buka lipatan"</b> untuk membaca bagian berikutnya.'); },baca(0)); petunjuk('Baca bagian pertamanya dulu.'); };
 })();
