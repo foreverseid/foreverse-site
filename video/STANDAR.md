@@ -1,47 +1,59 @@
-# Standar Konten Video Foreverse v3
+# Standar Konten Video Foreverse v4
 
-Berlaku untuk semua video TikTok & Instagram @foreverse.id (diperbarui 28 Nov 2026).
-Tujuannya: setiap video terasa dibuat oleh merek yang sama, dan penonton paham dalam 30 detik apa yang dijual.
+Berlaku untuk semua video TikTok & Instagram @foreverse.id (disetujui 29 Nov 2026).
+Tujuannya: tiap video terasa dari merek yang sama, bentuknya bervariasi, dan penonton paham dalam 30 detik apa yang dijual.
 
 ---
 
-## 1. Prinsip utama
+## 1. Aturan semua gaya
 
-1. **Suara dulu, baru storyboard dan animasi.** Naskah disetujui, suara dibuat, baru detik tiap adegan, storyboard, dan animasinya disusun mengikuti suara itu. Urutan ini tidak pernah dibalik; sebelum suara ada, jangan menetapkan detik.
-2. **Tampilan produk selalu rekaman tema asli** (`rekam/rekam.mjs`). Boleh dipercepat (laju ≤3,5×) dan diperbesar; isi layarnya tidak pernah diubah. Narasi tidak boleh menyebut sesuatu yang tidak ada di tema.
-3. **Satu kalimat, satu adegan, satu gagasan.** Tidak ada adegan yang memuat dua hal berbeda.
-4. **Tanpa harga, promo, tanggal, atau ajakan membeli ("pesan sekarang") di dalam video.** Semua itu di caption. **Ajakan ringan untuk melihat atau mencoba boleh** (misalnya "Coba mainin sendiri contohnya, link-nya ada di bio"), sebagai kalimat sebelum tagline.
-5. Naskah harus wajar diucapkan, jelas maksudnya, tidak ambigu, dan konsepnya tidak ganjil.
-6. Konten yang bukan demo produk (tips kado, cerita relatable) tetap memakai susunan layar ini; bingkai HP boleh diganti kartu teks atau b-roll suasana, tapi tampilan produk yang muncul selalu rekaman asli.
+1. **Tampilan produk selalu rekaman tema asli** (`rekam/rekam.mjs`). Boleh dipercepat (laju ≤3,5×) dan diperbesar; isi layarnya tidak pernah diubah. Narasi, teks layar, dan chat tidak menyebut sesuatu yang tidak ada di tema.
+2. **Tanpa harga, promo, tanggal, atau ajakan membeli ("pesan sekarang") di dalam video.** Semua itu di caption. Ajakan ringan untuk melihat atau mencoba boleh.
+3. Tidak menyebut AI, tanpa tanda pisah panjang, tanpa klaim berlebihan ("dijamin nangis", "termurah", "nomor 1"). Nama contoh selalu Amira & Adriel.
+4. 1080×1920, 30 fps, H.264 + AAC, kenyaringan sekitar -14 LUFS dengan puncak di bawah -1 dBTP. **Durasi 25–35 detik.**
+5. **Hook 0–3 detik** yang bikin berhenti scroll. Frame pertama sudah berisi hook utuh (jadi sampul). Puncaknya di sekitar 60–75% durasi.
+6. **Penutup:** logo + **foreverse** + tagline "Surat digital yang bisa dimainkan." + foreverse.id.
+7. Warna dan huruf merek (Fraunces, Plus Jakarta Sans). 230 px terbawah dan 150 px kanan tidak memuat teks penting.
+8. **Gerak menarik dan bervariasi**, diturunkan dari isi adegan, tanpa menutupi layar produk.
+9. **Bergiliran:** dua video berurutan tidak boleh sama gaya, pendekatan, atau temanya. Pendekatan: romantis-sinematik, komedi relatable, tebak/interaktif, ide kado/edukatif, satu tema banyak video, di balik layar.
 
-## 2. Ukuran & durasi
+## 2. Daftar gaya
 
-- 1080×1920, 30 fps, H.264 + AAC, kenyaringan sekitar -14 LUFS.
-- **Durasi 25–35 detik**, ditentukan panjang narasi. Kalau narasi lebih dari 35 detik, **naskahnya yang dipersingkat**; percepatan suara maksimal 8% (`tempoSuara` ≤1,08).
-- 5–7 adegan isi + adegan tagline penutup.
+| Kode | Gaya | Bentuk | Narasi | Butuh |
+|---|---|---|---|---|
+| A | Chat pasangan | chat buatan sendiri + rekaman tema + bunyi ketik | tidak | `video/obrolan.mjs` (sudah ada) |
+| B | POV | teks layar pendek + rekaman + musik | tidak | templat teks |
+| C | Kado dunia nyata | QR hati dicetak, diselipkan di buket, dipindai kamera | tidak | Morfhi mencetak dan merekam tangannya (tanpa wajah); tampilan di kamera harus asli |
+| D | Tebak / pilih akhirnya | video berhenti, penonton memilih di komentar | tidak | templat jeda |
+| E | Foto geser | 5–7 slide | tidak | templat slide |
+| F | Main tanpa kata | gerakan close-up yang memuaskan + bunyi asli tema | tidak | rekaman dengan `SUARA=1` |
+| G | Narasi sahabat | label, judul, bingkai HP, suara Achernar | ya | `video/susun.mjs` (sudah ada) |
+| H | Sebelum vs sesudah | layar belah: chat panjang vs surat dimainkan | tidak | templat belah |
+| I | Mini drama dua suara | Amira & Adriel bersambung | ya | suara kedua di AI Studio (belum dicoba) |
+| J | Balas komentar | komentar sungguhan dijawab dengan video | bebas | menunggu ada komentar; komentar tidak dikarang |
 
-### Montase (beberapa tema dalam satu video)
+Ide sekali uji: "Dari garis jadi hati" (garis berubah jadi sketsa, warna, gerak, lalu tema asli). Video tutorial atau pamer kode tidak dibuat.
 
-Montase = satu video yang menyambung potongan pendek dari beberapa tema.
+## 3. Suara dan bunyi
 
-- 3–5 tema, tiap potongan minimal 3 detik.
-- Label di atas judul berganti mengikuti tema yang sedang tampil.
-- Narasi tidak boleh menyiratkan satu cara main berlaku di semua tema.
-- Video sesudah montase tidak memakai tema yang ada di montase.
+- **Narasi tidak wajib.** Video tanpa narasi memakai bunyi yang cocok dengan konsepnya: bunyi asli tema (`SUARA=1`), efek buatan sendiri (`video/bunyi.py`), musik `video/musik.py`. Bunyi milik aplikasi lain tidak dipakai.
+- **Tagline selalu tertulis di penutup.** Diucapkan hanya di video bernarasi. Kata "Foreverse" tidak diucapkan.
 
-## 3. Struktur cerita (sama di semua video)
+## 4. Gaya A: chat pasangan
 
-| Bagian | Waktu | Isi |
-|---|---|---|
-| Hook | 0–3 dtk | Satu kalimat yang bikin berhenti scroll: situasi relate, pertanyaan, atau misteri. Teks + suara + produk muncul di frame pertama. |
-| Alur | 3–25 dtk | 4–5 adegan, tiap adegan memperlihatkan satu interaksi tema (ketuk, seret, game, surat). Ada perubahan visual tiap 2–4 detik. |
-| Puncak | sekitar 60–75% durasi | Momen paling lucu, menyentuh, atau mengejutkan; diperbesar pas kata kuncinya diucapkan. |
-| Penutup cerita | 2–3 dtk | Kalimat yang menyambung ke hook (supaya penonton memutar ulang), atau ajakan ringan untuk melihat/mencoba; masih dengan rekaman produk atau situs. |
-| Tagline | 2–3 dtk | Logo + tagline. Hanya tagline yang diucapkan. |
+- Desain chat buatan sendiri, tanpa nama, logo, warna, atau bunyi aplikasi chat mana pun.
+- Percakapan natural pasangan Indonesia: pendek, huruf kecil, saling balas cepat. Tanpa label "cerita contoh". Emoji di dalam gelembung belum dipakai.
+- **Bukan testimoni.** Caption, komentar, dan balasan tidak menyebutnya chat pembeli. Konten testimoni dibuat terpisah, hanya dari pembeli sungguhan dengan izin tertulis.
+- QR berbentuk hati boleh dikirim di chat, lalu dibuka dengan menahan gambarnya (pengalaman Morfhi di iPhone dan Samsung). Gambarnya dibuat kode `selesai.html` yang asli, menuju contoh `foreverse.id/tema/<id>?ref=video`, jadi penonton yang memindai sampai di contoh sungguhan.
+- Reaksi di chat hanya menyebut hal yang terlihat di rekaman.
 
-Pendekatan dipakai bergiliran; dua video berturut-turut tidak boleh sama pendekatan atau temanya: romantis-sinematik, komedi relatable, tebak/interaktif, ide kado/edukatif, satu tema banyak video, di balik layar (proses membuat surat, bukan alat pembuatnya).
+## 5. Gaya bernarasi (G dan I)
 
-## 4. Sinkronisasi suara dan gambar (wajib)
+**Suara dulu, baru storyboard dan animasi.** Naskah disetujui, suara dibuat, baru detik tiap adegan, storyboard, dan animasinya disusun mengikuti suara itu. Urutan ini tidak pernah dibalik; sebelum suara ada, jangan menetapkan detik.
+
+Satu kalimat, satu adegan, satu gagasan. 5–7 adegan isi + adegan tagline. Kalau narasi lebih dari 35 detik, naskahnya yang dipersingkat; percepatan suara maksimal 8% (`tempoSuara` ≤1,08).
+
+### 5.1 Sinkronisasi suara dan gambar (wajib)
 
 - Pergantian adegan jatuh **tepat saat kalimat berikutnya mulai diucapkan** (selisih ≤0,1 detik).
 - Judul dan subjudul di layar adalah **ringkasan kalimat yang sedang diucapkan**: tidak mendahului, tidak tertinggal.
@@ -50,13 +62,7 @@ Pendekatan dipakai bergiliran; dua video berturut-turut tidak boleh sama pendeka
 - Video selesai paling lambat 0,8 detik setelah kata terakhir.
 - Narasi dari AI Studio dipotong per kalimat dengan `rapikan_vo.py` di jeda antar kalimat; satu potongan = satu adegan.
 
-## 5. Tagline & tanda merek
-
-- **Tagline: "Surat digital yang bisa dimainkan."** Diucapkan di akhir setiap video dan tertulis di bawah logo.
-- **Kata "Foreverse" tidak diucapkan** (pengucapan TTS-nya tidak bisa diandalkan). Merek muncul lewat logo, kata **foreverse**, dan **foreverse.id** di layar penutup.
-- Label kecil di atas judul selalu menyebut momen dan nama tema, misalnya `Birthday · Kado Riang`.
-
-## 6. Gaya bahasa
+### 5.2 Gaya bahasa
 
 **Narasi (suara):**
 - Persona tetap: **perempuan muda Jakarta yang cerita ke sahabatnya.** Bukan penyiar, bukan iklan.
@@ -68,9 +74,8 @@ Pendekatan dipakai bergiliran; dua video berturut-turut tidak boleh sama pendeka
 **Teks di layar:**
 - Judul maksimal 7 kata, satu frasa disorot (miring, coral) dengan `*…*`.
 - Subjudul satu kalimat pendek; boleh bahasa lisan seperti narasinya.
-- Nama contoh selalu Amira & Adriel.
 
-## 7. Suara (Google AI Studio)
+### 5.3 Suara (Google AI Studio)
 
 - Model Gemini Flash TTS, satu blok, **suara Achernar**.
 - Kolom gaya diisi dengan pola: persona + alur emosi per kalimat + "big pitch variation, never flat, never like an announcer".
@@ -82,23 +87,19 @@ Pola teks gaya:
 Playful young woman from Jakarta telling her best friend <jenis cerita>, everyday Indonesian slang, close to the mic, natural timing like a TikTok storyteller. <emosi kalimat 1>. <emosi kalimat 2>. ... End warm and sincere on "Surat digital yang bisa dimainkan". Big pitch variation, never flat, never like an announcer.
 ```
 
-## 8. Tampilan
+### 5.4 Tampilan gaya G
 
-- Label kecil violet + titik coral di y≈236, titik adegan di kanan.
+- Label kecil violet `<Momen> · <Nama tema>` + titik coral di y≈236, titik adegan di kanan.
 - Judul Fraunces 78 px; subjudul Plus Jakarta Sans 34 px.
-- Bingkai HP di tengah berisi rekaman tema; 230 px terbawah dan 150 px kanan dibiarkan kosong untuk tombol aplikasi.
-- Frame pertama sudah berisi judul utuh + produk (jadi sampul).
-- Penutup: logo + **foreverse** + tagline + foreverse.id.
-- Musik latar dari `musik.py` (bebas hak cipta), otomatis mengecil saat narasi; bunyi "wus" halus tiap pergantian adegan. Tempo 84 untuk romantis/misteri, 92 untuk komedi.
+- Bingkai HP di tengah berisi rekaman tema.
+- Musik latar `musik.py`, mengecil saat narasi; bunyi "wus" halus tiap pergantian adegan. Tempo 84 untuk romantis/misteri, 92 untuk komedi.
+- Transisi bervariasi dan diturunkan dari isi adegan; satu video tidak mengulang satu transisi dari awal sampai akhir.
 
-### Gerak & transisi (wajib di setiap video)
+## 6. Montase
 
-- Animasinya harus sangat menarik, bukan sekadar bingkai HP yang berganti isi.
-- Transisi bervariasi dan diturunkan dari isi adegannya (misalnya capit, adukan, jepretan, garis yang tersambung, lipatan kertas). Satu video tidak mengulang satu transisi yang sama dari awal sampai akhir.
-- Bingkai HP, judul, dan label ikut bergerak (masuk, keluar, zoom, miring halus) tepat pada kata kuncinya.
-- Gerak tidak boleh menutupi isi layar produk atau membuat teks sulit dibaca. Isi rekaman tetap tidak diubah.
+Satu video yang menyambung potongan pendek dari 3–5 tema, tiap potongan minimal 3 detik. Label mengikuti tema yang tampil; narasi tidak menyiratkan satu cara main berlaku di semua tema; video sesudah montase tidak memakai tema yang ada di montase.
 
-## 9. Caption & unggahan
+## 7. Caption & unggahan
 
 - **Susunan tetap:** `Untuk: yang …` → satu kalimat tentang suratnya + 💌 → `Coba contohnya di foreverse.id.` → `P.S.` berisi satu pertanyaan → tagar.
 - Komentar sematan dibuka `P.P.S.`
@@ -109,16 +110,18 @@ Playful young woman from Jakarta telling her best friend <jenis cerita>, everyda
 - Catat metrik hari ke-1 dan ke-7 di spreadsheet "Kalender & Metrik Konten".
 - Sistem komunikasi lengkap: dokumen `claude/sistem-komunikasi-sosmed.md`; berkas induk di Google Drive.
 
-## 10. Alur kerja satu konten
+## 8. Alur kerja satu konten
 
 | Langkah | Siapa | Waktu Morfhi |
 |---|---|---|
-| Konsep, naskah, teks gaya | Claude | 2 menit membaca dan menyetujui |
-| Suara di AI Studio, kirim WAV | Morfhi | 5 menit |
-| Rekam tema, potong narasi, storyboard, animasi, render, periksa | Claude | — |
+| Konsep dan naskah atau chat (+ teks gaya kalau bernarasi) | Claude | 2 menit membaca dan menyetujui |
+| Hanya gaya bernarasi: suara di AI Studio, kirim WAV | Morfhi | 5 menit |
+| Rekam tema, susun, animasi, render, periksa | Claude | — |
 | Dengarkan hasil, unggah + caption | Morfhi | 5 menit |
 
-Perintah teknis:
+Di TikTok, nyalakan pengungkapan konten komersial saat mengunggah. Untuk video bernarasi suara buatan, nyalakan juga label AI.
+
+Perintah gaya G:
 1. `node rekam/rekam.mjs <tema>`
 2. `video/konten/<id>.json`: tiap adegan `judul`, `sub`, `naskah`, `rekaman {dari, laju}`, opsional `zoom {x, y, s, mulai, lama}`; adegan terakhir `penutup: true` hanya berisi tagline.
    - Montase: tiap adegan boleh punya `rekaman.tema` dan `alis` sendiri. Halaman situs direkam dengan `rekam/tema/situs-qr.mjs` dan `situs-katalog.mjs` (butuh `node sim.mjs` berjalan).
@@ -127,12 +130,19 @@ Perintah teknis:
 4. `SAMPEL=1 node video/susun.mjs video/konten/<id>.json` → periksa `lembar.jpg`
 5. `node video/susun.mjs video/konten/<id>.json` → `rekaman/video/<id>.mp4` + sampul
 
-## 11. Periksa sebelum dikirim
+Perintah gaya A:
+1. `LAYAR=540x760 SUARA=1 node rekam/rekam.mjs <tema>` (rekaman ukuran peramban HP, bunyi tema ikut)
+2. `video/konten/<id>.json`: `kontak`, `jam`, `judul`, `riwayat`, `pesan` (detik terkirim `t`; `ketik [mulai, selesai]` untuk pesan pemilik HP, `mengetik` untuk lawan bicara, `qr` berisi tautan), `bukaQr`, `klip` (`t`, `lama`, `dari`, opsional `zoom`, `sambung`), `musik`, `tutup`, `selesai`
+3. `SAMPEL=0,3,12 node video/obrolan.mjs video/konten/<id>.json` → periksa `lembar.jpg`
+4. `node video/obrolan.mjs video/konten/<id>.json` → `rekaman/video/<id>.mp4` + sampul (`SUARA_SAJA=1` untuk mencampur ulang suara)
+
+## 9. Periksa sebelum dikirim
 
 - [ ] Durasi 25–35 detik, gambar dan suara sama panjang.
-- [ ] Tiap pergantian adegan pas dengan awal kalimat; logo muncul pas tagline diucapkan.
-- [ ] Teks di layar sama maksudnya dengan yang diucapkan.
-- [ ] Tidak ada tampilan tema yang bertentangan dengan narasi.
-- [ ] Transkrip ulang narasi terbaca utuh.
-- [ ] Kenyaringan sekitar -14 LUFS.
-- [ ] Gerak dan transisi bervariasi, halus, dan tidak menutupi isi layar.
+- [ ] Kenyaringan sekitar -14 LUFS, puncak di bawah -1 dBTP.
+- [ ] Frame pertama memuat hook utuh; penutup memuat tagline.
+- [ ] Teks, chat, atau narasi cocok dengan yang terlihat di tema.
+- [ ] Teks penting terbaca dan tidak tertutup tombol aplikasi.
+- [ ] Gerak halus dan tidak menutupi isi layar.
+- [ ] QR yang tampil terbaca pemindai dan menuju alamat yang benar.
+- [ ] Gaya bernarasi: pergantian adegan pas awal kalimat, logo muncul pas tagline diucapkan, transkrip ulang utuh.

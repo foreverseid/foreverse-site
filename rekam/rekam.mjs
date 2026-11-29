@@ -1,6 +1,6 @@
 /* Perekam konten 9:16 — memainkan demo tema ASLI (data Amira & Adriel)
    dengan sentuhan sungguhan, lalu menyimpan:
-     rekaman/<tema>.mp4          satu video utuh 1080×1920
+     rekaman/<tema>.mp4          satu video utuh 1080×1920 (LAYAR=lebarxtinggi mengubah ukurannya, hasil 2× ukuran itu)
      rekaman/<tema>-<bagian>.mp4 potongan per bagian, siap disusun di CapCut
      rekaman/<tema>.json         daftar bagian + detik mulai/selesai
    Pakai:  node rekam/rekam.mjs kasus-pengirim   (atau: semua)
@@ -8,7 +8,9 @@
      Semua skrip memakai tempo yang sama: jeda reaksi tetap sesudah tiap aksi
      dan waktu baca BACA huruf per detik untuk teks yang harus dibaca, jadi
      durasi antar tema bisa dibandingkan dengan adil.
-   Isi layar tidak pernah diubah — skrip hanya menyentuh, seperti jari. */
+   Isi layar tidak pernah diubah — skrip hanya menyentuh, seperti jari.
+   SUARA=1 → bunyi asli tema (WebAudio) ikut direkam ke rekaman/<tema>.webm;
+     detik mulainya terhadap video ada di kolom suara pada rekaman/<tema>.json. */
 import { chromium } from "playwright";
 import { createServer } from "node:http";
 import { readFile, mkdir, rename, writeFile, readdir, rm } from "node:fs/promises";
@@ -32,6 +34,34 @@ function server(){
       } catch { r.writeHead(404); r.end(); }
     }).listen(0, () => ok(s));
   });
+}
+
+/* dijalankan di halaman sebelum skrip tema: semua yang tersambung ke pengeras suara
+   disalin juga ke perekam. Hanya menyadap, bunyinya tidak diubah. */
+function sadapSuara(){
+  const asli = AudioNode.prototype.connect;
+  AudioNode.prototype.connect = function(tujuan, ...sisa){
+    if (tujuan instanceof AudioDestinationNode){
+      if (!window.__suara){
+        const sadap = tujuan.context.createMediaStreamDestination();
+        const perekam = new MediaRecorder(sadap.stream, { mimeType:"audio/webm;codecs=opus", audioBitsPerSecond:192000 });
+        const s = window.__suara = { sadap, perekam, potong:[], mulai:null };
+        perekam.ondataavailable = e => s.potong.push(e.data);
+        perekam.onstart = () => { s.mulai = Date.now(); };
+        perekam.start(500);
+      }
+      if (window.__suara.sadap.context === tujuan.context) asli.call(this, window.__suara.sadap);
+    }
+    return asli.call(this, tujuan, ...sisa);
+  };
+}
+function ambilSuara(page){
+  return page.evaluate(() => new Promise(ok => {
+    const s = window.__suara; if (!s) return ok(null);
+    s.perekam.onstop = () => { const f = new FileReader();
+      f.onload = () => ok({ mulai:s.mulai, data:f.result.split(",")[1] }); f.readAsDataURL(new Blob(s.potong)); };
+    s.perekam.stop();
+  }));
 }
 
 /* alat bantu yang dipakai skrip tiap tema */
@@ -190,7 +220,8 @@ async function rekam(tema, ukur = false){
   const srv = await server();
   const sementara = join(KELUAR, ".mentah-" + tema);
   await rm(sementara, { recursive:true, force:true });
-  const browser = await chromium.launch();
+  const pakaiSuara = !ukur && !!process.env.SUARA;
+  const browser = await chromium.launch(pakaiSuara ? { args:["--autoplay-policy=no-user-gesture-required"] } : {});
   const ctx = await browser.newContext({
     viewport:{ width:LEBAR, height:TINGGI }, deviceScaleFactor:2, hasTouch:false, isMobile:false,
     locale:"id-ID", timezoneId:"Asia/Jakarta",
@@ -205,6 +236,7 @@ async function rekam(tema, ukur = false){
     writeFile(n, Buffer.from(f.data, "base64"));
     cdp.send("Page.screencastFrameAck", { sessionId:f.sessionId }).catch(() => {});
   });
+  if (pakaiSuara) await page.addInitScript(sadapSuara);
   const galat = [];
   page.on("pageerror", e => galat.push(e.message));
   /* PERIKSA=1 → catat adegan/kotak yang baru muncul tetapi tidak mulai dari atas
@@ -253,6 +285,8 @@ async function rekam(tema, ukur = false){
     return { tema, detik: Math.round(bagian.at(-1).selesai), bagian: bagian.length, aksi: stat.aksi, huruf: stat.huruf };
   }
   await cdp.send("Page.stopScreencast");
+  const bunyi = pakaiSuara ? await ambilSuara(page) : null;
+  if (pakaiSuara && !bunyi) throw new Error("tema ini tidak mengeluarkan bunyi WebAudio, tidak ada yang direkam");
   await page.waitForTimeout(500);
   await ctx.close(); await browser.close(); srv.close();
   if (galat.length) throw new Error("galat di halaman: " + galat.join(" | "));
@@ -270,13 +304,18 @@ async function rekam(tema, ukur = false){
   const utuh = join(KELUAR, tema + ".mp4");
   const kode = ["-c:v","libx264","-preset","veryfast","-crf","18","-pix_fmt","yuv420p","-r","30","-an"];
   execFileSync("ffmpeg", ["-y","-v","error","-f","concat","-safe","0","-i",join(sementara,"daftar.txt"),
-    "-vf","scale=1080:1920:flags=lanczos", ...kode, utuh]);
+    "-vf",`scale=${LEBAR*2}:${TINGGI*2}:flags=lanczos`, ...kode, utuh]);
   for (const [i, b] of bagian.entries()){
     const nama = `${tema}-${String(i+1).padStart(2,"0")}-${b.nama}.mp4`;
     execFileSync("ffmpeg", ["-y","-v","error","-ss",String(b.mulai),"-to",String(b.selesai),"-i",utuh, ...kode, join(KELUAR, nama)]);
     b.berkas = nama;
   }
-  await writeFile(join(KELUAR, tema + ".json"), JSON.stringify({ tema, bagian }, null, 2));
+  let suara;
+  if (bunyi){
+    await writeFile(join(KELUAR, tema + ".webm"), Buffer.from(bunyi.data, "base64"));
+    suara = { berkas: tema + ".webm", mulai: (bunyi.mulai - t0) / 1000 };
+  }
+  await writeFile(join(KELUAR, tema + ".json"), JSON.stringify({ tema, bagian, suara }, null, 2));
   await rm(sementara, { recursive:true, force:true });
   console.log(`✓ ${tema}: ${bagian.length} bagian, ${bagian.at(-1).selesai.toFixed(1)} detik`);
 }
