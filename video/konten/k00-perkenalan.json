@@ -99,15 +99,15 @@
       "naskah": "Kirimnya bisa lewat link, atau QR yang bisa kamu cetak.",
       "rekaman": {
         "tema": "situs-qr",
-        "dari": 2.8,
+        "dari": 1.2,
         "laju": 2.5
       },
       "masuk": "zoom",
       "kunci": 1.6,
       "zoom": {
         "x": 0.5,
-        "y": 0.68,
-        "s": 1.15,
+        "y": 0.5,
+        "s": 1.12,
         "mulai": 1.6,
         "lama": 0.9
       }
