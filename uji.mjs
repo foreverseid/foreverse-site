@@ -4,7 +4,7 @@
    ══════════════════════════════════════════════════════════════════ */
 
 import { buatLingkungan, KUNCI, rangkaiBebas, tandaBebas, digestBebas } from "./sim.mjs";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 
 let lulus = 0, gagal = 0;
 const kegagalan = [];
@@ -2803,6 +2803,17 @@ await uji("Isian pembeli sepanjang batas tidak terpotong atau membuat tema buntu
   for (const f of ["hitung-mundur.html", "hitung-mundur-demo.html"])
     harus(/\.surat\{[^}]*max-height:100%;overflow-y:auto/.test(await readFile(f, "utf8")), f + ": surat panjang bisa digulir di layar mendatar");
   harus((await readFile("rekam/varian.mjs", "utf8")).includes("rapikanIsi"), "data uji pembeli dibuat lewat aturan API yang sama");
+});
+await uji("Video konten: musik latar ada dan tidak sama dengan video sebelumnya", async () => {
+  const W = {}; new Function("window", await readFile("video/lagu.js", "utf8"))(W);
+  const daftar = (await readdir("video/konten")).filter(f => f.endsWith(".json")).sort();
+  let lalu = null;
+  for (const f of daftar){
+    const k = JSON.parse(await readFile("video/konten/" + f, "utf8")), lagu = k.lagu || (k.musik && k.musik.lagu);
+    harus(W.FvLagu.daftar[lagu], f + ": lagu tidak dikenal: " + lagu);
+    harus(lagu !== lalu, f + ": lagunya sama dengan video sebelumnya (" + lagu + ")");
+    lalu = lagu;
+  }
 });
 await uji("Nama pembeli tidak bisa menyisipkan HTML ke halaman surat", async () => {
   const api = await import("./functions/api/[[jalur]].js");

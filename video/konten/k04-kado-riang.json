@@ -5,7 +5,7 @@
   "tempoSuara": 1.08,
   "suaraMulai": 0.1,
   "sisa": 0.1,
-  "bpm": 92,
+  "lagu": "arcade",
   "suaraDari": "Google AI Studio, Gemini 3.8 Flash TTS, suara Achernar; dirapikan dengan video/rapikan_vo.py",
   "adegan": [
     {

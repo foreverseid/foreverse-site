@@ -6,13 +6,14 @@
      node video/susun.mjs video/konten/<id>.json       → rekaman/video/<id>.mp4 + <id>-sampul.jpg
      SAMPEL=1 node video/susun.mjs …                   → hanya lembar frame untuk diperiksa
      SUARA_SAJA=1 node video/susun.mjs …               → gambar tetap, hanya suara dicampur ulang
-   Narasi: berkas rekaman/video/<id>/baris-NN.wav (dibuat video/suara.py), musik: video/musik.py. */
+   Narasi: berkas rekaman/video/<id>/baris-NN.wav (dibuat video/suara.py), lagu: video/lagu.js (pilih lewat "lagu"). */
 import { chromium } from "playwright";
 import { createServer } from "node:http";
 import { readFile, mkdir, rm, readdir, rename, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { execFileSync, spawn } from "node:child_process";
 import { extname, join, resolve } from "node:path";
+import { renderLagu } from "./lagu.mjs";
 
 const AKAR = resolve(new URL("..", import.meta.url).pathname);
 const FPS = 30;
@@ -105,7 +106,7 @@ if (!process.env.SUARA_SAJA) ff("-f","concat","-safe","0","-i",join(KERJA,"dafta
 
 /* 4. suara: musik (diredam saat narasi) + narasi + efek pindah adegan */
 const musik = join(KERJA, "musik.wav");
-execFileSync("python3", [join(AKAR, "video/musik.py"), String(TOTAL + .5), musik, String(K.bpm || 84)]);
+{ const b = await chromium.launch(); await renderLagu(b, K.lagu, TOTAL + .5, musik); await b.close(); }
 const masuk = ["-i", musik], saring = [], suara = [];
 let n = 2;                                   /* [0] video, [1] musik, [2…] narasi */
 for (const A of K.adegan){

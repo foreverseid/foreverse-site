@@ -1,6 +1,6 @@
 /* Lagu latar Foreverse, dibuat dari kode (bebas hak cipta). Tiap lagu punya alat musik,
    irama, tempo, dan melodi sendiri, berputar 16 birama (bukan potongan pendek yang diulang).
-   Dipakai di peramban: FvLagu.buat(konteksAudio, "koper", tujuan) → { isi(sampaiDetik), gain }.
+   Dipakai di peramban: FvLagu.buat(konteksAudio, "bossa", tujuan) → { isi(sampaiDetik), gain }.
    Setiap nada disintesis sekali ke penampung lalu diputar ulang, jadi ringan di HP. */
 (function(W){
 'use strict';
@@ -85,7 +85,7 @@ var SLENDRO = { '1':0, '2':2.4, '3':4.8, '5':7.2, '6':9.6 };
 function sl(x){ return 62 + SLENDRO[x[0]] + (x[1] === "'" ? 12 : 0); }
 
 var LAGU = {
-  koper: { judul:'Bossa jalan-jalan', bpm:104, ketuk:4, gema:.16,
+  bossa: { judul:'Bossa jalan-jalan', bpm:104, ketuk:4, gema:.16,
     akor:'Dmaj7 B7 Em7 A7 F#m7 B7 Em7 A7 Gmaj7 Gm6 F#m7 B7 Em7 A7 Dmaj7 A7',
     melodi:['F#5:1.5 A5:.5 C#6:1 A5:1','B5:2 -:.5 A5:.5 F#5:1','G5:1.5 B5:.5 D6:1 B5:1','C#6:2.5 -:1.5','A5:1.5 C#6:.5 E6:1 C#6:1','D#6:1.5 B5:.5 A5:2','G5:1 F#5:.5 G5:.5 B5:2','A5:3 -:1',
       'B5:1 D6:.5 B5:.5 F#5:2','A#5:1 D6:.5 A#5:.5 E5:2','A5:1.5 F#5:.5 E5:1 F#5:1','D#5:1 F#5:1 A5:2','G5:.5 A5:.5 B5:1 D6:1 E6:1','C#6:1.5 B5:.5 G5:2','F#5:3 -:1','-:2 E5:1 C#5:1'],
@@ -96,7 +96,7 @@ var LAGU = {
       for (var e = 0; e < 8; e++) t('kocok', 60, e / 2, .2, e % 2 ? .13 : .07, .25);
       melodi(t, 'suling', m, .2, .12);
     } },
-  capit: { judul:'Arcade neon', bpm:132, ketuk:4, gema:.07,
+  arcade: { judul:'Arcade neon', bpm:132, ketuk:4, gema:.07,
     akor:'C Am F G C Am F G Dm G Em Am Dm G C G',
     melodi:['E5:.5 G5:.5 C6:1 B5:.5 G5:.5 E5:1','A5:.5 C6:.5 E6:1 C6:.5 A5:.5 E5:1','F5:.5 A5:.5 C6:.5 A5:.5 F6:1 E6:1','D6:.5 B5:.5 G5:1 -:.5 G5:.5 B5:.5 D6:.5','C6:1 E6:.5 G6:.5 E6:1 C6:1','A5:.5 B5:.5 C6:1 E6:2','F6:.5 E6:.5 D6:.5 C6:.5 A5:1 C6:1','D6:1.5 G5:.5 B5:1 -:1',
       'D5:.5 F5:.5 A5:.5 D6:.5 C6:1 A5:1','B5:.5 G5:.5 D5:.5 G5:.5 B5:2','E5:.5 G5:.5 B5:.5 E6:.5 D6:1 B5:1','C6:1 A5:1 E5:2','F5:.5 A5:.5 D6:1 F6:.5 E6:.5 D6:1','G6:1 F6:.5 D6:.5 B5:1 D6:1','C6:.5 G5:.5 E5:.5 G5:.5 C6:2','-:1 G5:.5 A5:.5 B5:.5 C6:.5 D6:1'],
@@ -106,7 +106,7 @@ var LAGU = {
       if (i >= 8){ var s = susun(a, 60); for (var j = 0; j < 16; j++) t('kotak8', s[j % s.length], j / 4, .2, .035, -.45); }
       melodi(t, 'kotak8', m, .12, .15);
     } },
-  radio: { judul:'Siaran larut malam', bpm:76, ketuk:4, ayun:.64, gema:.2,
+  jazz: { judul:'Jazz larut malam', bpm:76, ketuk:4, ayun:.64, gema:.2,
     akor:'Fmaj9 D7 Gm9 C7 Am7 D7 Gm9 C7 Bbmaj7 Bbm6 Am7 D7 Gm9 C7 Fmaj9 C7',
     melodi:['A5:1.5 C6:.5 E6:2','-:1 D6:.5 C6:.5 A5:2','Bb5:1.5 D6:.5 F6:1 A6:1','G6:2 -:2','E6:1 C6:.5 E6:.5 G6:2','F#6:1.5 D6:.5 C6:2','Bb5:1 A5:.5 Bb5:.5 D6:2','-:4',
       'D6:1.5 F6:.5 A6:2','G6:1 F6:1 Db6:2','C6:1.5 E6:.5 G6:1 E6:1','D6:2 -:1 F#5:1','A5:1 Bb5:.5 D6:.5 F6:2','E6:1.5 D6:.5 Bb5:2','A5:3 -:1','-:4'],
@@ -117,7 +117,7 @@ var LAGU = {
       [1, 3].forEach(function(k){ t('sapu', 60, k, .8, .3, .2); }); [0, 1, 1.5, 2, 3, 3.5].forEach(function(k){ t('kocok', 60, k, .2, .06, .35); });
       melodi(t, 'vibra', m, .17, .25);
     } },
-  tumpeng: { judul:'Syukuran bergaya gamelan', bpm:100, ketuk:4, gema:.26,
+  gamelan: { judul:'Syukuran bergaya gamelan', bpm:100, ketuk:4, gema:.26,
     /* balungan slendro, dua kali putar: kedua kalinya ditambah suling */
     akor:'2321 2321 3532 5653 6561\' 2\'1\'65 3565 3212 2321 2321 3532 5653 6561\' 2\'1\'65 3565 3212',
     melodi:null,
@@ -132,7 +132,7 @@ var LAGU = {
       if (i % 4 === 3) t('gong', sl(not[3]) - 24, 3, 5, .5); else if (i % 2 === 1) t('gong', sl(not[3]) - 12, 3, 2, .16);
       [[0,'dum',.28],[1,'tak',.14],[1.5,'tak',.09],[2,'dum',.18],[2.75,'tak',.1],[3.5,'tak',.14]].forEach(function(p){ t(p[1], 60, p[0], .4, p[2], .1); });
     } },
-  selamanya: { judul:'Waltz piano', bpm:92, ketuk:3, gema:.26,
+  waltz: { judul:'Waltz piano', bpm:92, ketuk:3, gema:.26,
     akor:'Fmaj7 Dm7 Bbmaj7 C7 Am7 Dm7 Gm7 C7 Bbmaj7 C Am7 Dm Gm7 C7 F F',
     melodi:['A5:2 C6:1','F5:3','D5:1 F5:1 A5:1','G5:2 E5:1','C6:2 E6:1','D6:1.5 C6:.5 A5:1','Bb5:1 D6:1 F6:1','E6:2 -:1','D6:2 F6:1','E6:1.5 D6:.5 C6:1','C6:2 G5:1','A5:2 F5:1','Bb5:1 A5:1 G5:1','E5:1 G5:1 C6:1','A5:3','-:1 C5:1 E5:1'],
     birama:function(t, a, i, m){
@@ -141,7 +141,7 @@ var LAGU = {
       if (i >= 4) susun(a, 60).slice(0, 2).forEach(function(n, j){ t('senar', n, 0, 3.1, .045, j ? .5 : -.5); });
       melodi(t, 'piano', m, .26, .15);
     } },
-  bubur: { judul:'Pagi pelan (marimba)', bpm:168, ketuk:6, gema:.18,
+  marimba: { judul:'Marimba pagi', bpm:168, ketuk:6, gema:.18,
     akor:'G C G D Em C D D C Bm Am D G Em D G',
     melodi:['B5:2 D6:1 G6:3','E6:2 G6:1 C6:3','D6:2 B5:1 G5:3','A5:2 B5:1 A5:3','G5:2 B5:1 E6:3','C6:2 D6:1 E6:3','F#6:2 E6:1 D6:3','A5:3 -:3','G6:2 E6:1 C6:3','D6:2 B5:1 F#5:3','C6:2 B5:1 A5:3','D6:2 E6:1 F#6:3','G6:3 D6:3','E6:2 D6:1 B5:3','A5:2 B5:1 C6:2 A5:1','G5:3 -:3'],
     birama:function(t, a, i, m){

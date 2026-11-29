@@ -36,8 +36,8 @@ Ide sekali uji: "Dari garis jadi hati" (garis berubah jadi sketsa, warna, gerak,
 
 ## 3. Suara dan bunyi
 
-- **Narasi tidak wajib.** Video tanpa narasi memakai bunyi yang cocok dengan konsepnya: bunyi asli tema (`SUARA=1`), efek buatan sendiri (`video/bunyi.py`), lagu `video/lagu.js` atau musik `video/musik.py`. Bunyi milik aplikasi chat mana pun tidak dipakai.
-- **Musik bervariasi.** Dua video berurutan tidak memakai lagu yang sama. Lagu dipilih sesuai suasana tema (daftarnya di `video/lagu.js`).
+- **Narasi tidak wajib.** Video tanpa narasi memakai bunyi yang cocok dengan konsepnya: bunyi asli tema (`SUARA=1`), efek buatan sendiri (`video/bunyi.py`), lagu dari `video/lagu.js`. Bunyi milik aplikasi chat mana pun tidak dipakai.
+- **Musik latar bervariasi.** Tiap konten memilih lagunya (`"lagu"` di berkas konten) sesuai suasananya; dua video berurutan tidak memakai lagu yang sama (dijaga `uji.mjs`). Pilihan sekarang: bossa, arcade, jazz, gamelan, waltz, marimba. Kalau semua sudah terpakai berdekatan, tambah lagu baru di `video/lagu.js`.
 - **Tagline selalu tertulis di penutup.** Diucapkan hanya di video bernarasi. Kata "Foreverse" tidak diucapkan.
 
 ## 4. Gaya A: chat pasangan
@@ -95,7 +95,7 @@ Playful young woman from Jakarta telling her best friend <jenis cerita>, everyda
 - Label kecil violet `<Momen> · <Nama tema>` + titik coral di y≈236, titik adegan di kanan.
 - Judul Fraunces 78 px; subjudul Plus Jakarta Sans 34 px.
 - Bingkai HP di tengah berisi rekaman tema.
-- Musik latar `musik.py`, mengecil saat narasi; bunyi "wus" halus tiap pergantian adegan. Tempo 84 untuk romantis/misteri, 92 untuk komedi.
+- Musik latar dari `video/lagu.js` (kolom `"lagu"`), mengecil saat narasi; bunyi "wus" halus tiap pergantian adegan.
 - Transisi bervariasi dan diturunkan dari isi adegan; satu video tidak mengulang satu transisi dari awal sampai akhir.
 
 ## 6. Montase
@@ -126,7 +126,7 @@ Di TikTok, nyalakan pengungkapan konten komersial saat mengunggah. Untuk video b
 
 Perintah gaya G:
 1. `node rekam/rekam.mjs <tema>`
-2. `video/konten/<id>.json`: tiap adegan `judul`, `sub`, `naskah`, `rekaman {dari, laju}`, opsional `zoom {x, y, s, mulai, lama}`; adegan terakhir `penutup: true` hanya berisi tagline.
+2. `video/konten/<id>.json`: tiap adegan `judul`, `sub`, `naskah`, `rekaman {dari, laju}`, opsional `zoom {x, y, s, mulai, lama}`; adegan terakhir `penutup: true` hanya berisi tagline; `lagu` untuk musik latar.
    - Montase: tiap adegan boleh punya `rekaman.tema` dan `alis` sendiri. Halaman situs direkam dengan `rekam/tema/situs-qr.mjs` dan `situs-katalog.mjs` (butuh `node sim.mjs` berjalan).
    - Gerak: `masuk` = transisi bingkai HP (`geser`, `naik`, `miring`, `zoom`, `putar`, `jatuh`; kalau kosong bergiliran otomatis), `kunci` = detik kata kunci di adegan itu (bingkai berdenyut, frasa sorotan berganti warna). Detik kata kunci diambil dari transkrip potongan narasi.
 3. `python3 video/rapikan_vo.py vo.wav rekaman/video/<id> <titik potong antar kalimat> 0.3`

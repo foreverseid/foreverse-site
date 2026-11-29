@@ -5,7 +5,7 @@
   "tempoSuara": 1,
   "suaraMulai": 0.1,
   "sisa": 0.1,
-  "bpm": 88,
+  "lagu": "marimba",
   "suaraDari": "Google AI Studio, Gemini Flash TTS, suara Achernar; dipotong per kalimat dengan video/rapikan_vo.py",
   "adegan": [
     {

@@ -22,11 +22,12 @@ export async function renderLagu(browser, nama, detik, keluar){
   await page.close();
   const mentah = keluar + ".f32";
   await writeFile(mentah, Buffer.from(b64, "base64"));
-  execFileSync("ffmpeg", ["-y","-v","error","-f","f32le","-ar","44100","-ac","2","-i",mentah, ...(keluar.endsWith(".mp3") ? ["-af",`loudnorm=I=-16:TP=-1.5:LRA=9,afade=t=out:st=${detik - 1.5}:d=1.5`,"-ar","44100","-b:a","192k"] : []), keluar]);
+  execFileSync("ffmpeg", ["-y","-v","error","-f","f32le","-ar","44100","-ac","2","-i",mentah, "-af", (keluar.endsWith(".mp3") ? "loudnorm=I=-16:TP=-1.5:LRA=9," : "") + `afade=t=out:st=${Math.max(0, detik - 1.5)}:d=1.5`,
+    ...(keluar.endsWith(".mp3") ? ["-ar","44100","-b:a","192k"] : []), keluar]);
   await rm(mentah);
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href){
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href){
   const [nama, detik, keluar] = process.argv.slice(2);
   const browser = await chromium.launch();
   await renderLagu(browser, nama, +detik, keluar);
