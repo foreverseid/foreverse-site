@@ -12,7 +12,9 @@ export async function onRequestGet({ params, env, request }) {
   if (!/^[a-z0-9]{4,16}\/[a-z0-9-]{1,40}\.(jpg|png|webp|mp3|m4a|aac)$/i.test(kunci))
     return new Response("Tidak ditemukan", { status: 404 });
 
-  const simpanLama = { "cache-control": "public, max-age=31536000, immutable" };
+  /* berkas pembeli tidak pernah boleh dibaca peramban sebagai halaman/skrip */
+  const simpanLama = { "cache-control": "public, max-age=31536000, immutable",
+    "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; sandbox" };
 
   /* R2 dulu */
   if (env.FOTO) {

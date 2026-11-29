@@ -2706,6 +2706,75 @@ await uji("halaman momen tanpa tema aktif menampilkan Segera hadir", async () =>
   harus(!sebagian.includes("Segera hadir") && sebagian.includes("tema=rekonstruksi") && !sebagian.includes("tema=kapal-botol"), "sebagian mati");
 });
 
+/* ═══════════ audit pra-publik 29 Nov 2026: feedback A1–A7 + XSS nama ═══════════ */
+judul("Audit pra-publik");
+const { readdir: bacaDir } = await import("node:fs/promises");
+const semuaTemaHtml = (await bacaDir(".")).filter(f => /-demo\.html$/.test(f)).map(f => f.replace("-demo.html", ""));
+const mesinDari = t => t === "bait" ? "surat.html" : t + ".html";
+await uji("A1 contoh tema dikosongkan saat halamannya ditinggal (musik berhenti)", async () => {
+  const idx = await readFile("index.html", "utf8"), ps = await readFile("pesan.html", "utf8");
+  harus(/hal!=="tema" && temaAktif\)\{ \$\("tmFrame"\)\.src="about:blank"/.test(idx), "iframe halaman tema dikosongkan");
+  harus(/hal!=="beranda" && current\)\{[^}]*\$\("pvFrame"\)\.src="about:blank"/.test(idx), "iframe contoh beranda dikosongkan");
+  harus(ps.includes('$("pvFrame").src = "about:blank"'), "pratinjau formulir dikosongkan saat langkah 5 ditinggal");
+  const td = await readFile("tema-dasar.js", "utf8");
+  harus(td.includes("visibilitychange"), "suara berhenti saat tab/layar ditinggal");
+});
+await uji("A2 segel penutup Kado Riang terlihat sebelum ditarik, layar penutup bisa digulir", async () => {
+  for (const f of ["kado-riang.html", "kado-riang-demo.html"]){
+    const h = await readFile(f, "utf8");
+    harus(h.includes('class="wax-cap"'), f + ": tutup segel ada");
+    harus(!/\n\.wax-cap\{[^}]*opacity:0/.test(h), f + ": tutup segel tidak transparan");
+    harus(/\.cr-end\{[^}]*overflow-y:auto/.test(h), f + ": layar penutup bisa digulir");
+  }
+});
+await uji("A3 kotak surat tidak pernah melompat ke paling bawah; adegan baru mulai dari atas", async () => {
+  const td = await readFile("tema-dasar.js", "utf8");
+  harus(td.includes("W.fvIkuti") && td.includes("function baruMuncul"), "pembantu gulir ada di tema-dasar.js");
+  for (const t of semuaTemaHtml) for (const f of [mesinDari(t), t + "-demo.html"]){
+    const h = await readFile(f, "utf8");
+    const lompat = (h.match(/\b(\w+)\.scrollTop\s*=\s*\1\.scrollHeight/g) || []).filter(x => !/^ns\./.test(x));
+    harus(!lompat.length, f + ": masih melompat ke bawah: " + lompat[0]);
+    harus(h.includes("tema-dasar.js?v=2"), f + ": memuat tema-dasar.js versi terbaru");
+  }
+});
+await uji("A4 ukuran ponsel contoh tidak ikut bilah alamat peramban", async () => {
+  const idx = await readFile("index.html", "utf8");
+  const aturan = idx.match(/\.hal-tema \.phone\{[^}]*\}/g) || [];
+  harus(aturan.length >= 2 && aturan.every(a => a.includes("var(--vh-tetap") && !/100vh/.test(a)), "semua aturan ukuran memakai tinggi terkunci");
+  harus(/innerWidth===lebarAcuan\) return/.test(idx), "tinggi acuan hanya diperbarui kalau lebar layar berubah");
+});
+await uji("A5 Dua Jendela menuliskan selisih jam dengan contoh", async () => {
+  const h = await readFile("zona-waktu.html", "utf8");
+  harus(h.includes("jam lebih ' + (d > 0 ? 'cepat' : 'lambat')") && h.includes("Contoh: kalau di"), "selisih + contoh");
+  harus(h.includes("kali lagi."), "petunjuk arah saat belum pas");
+});
+await uji("A6 teks contoh tidak menggambarkan pria bergantung pada uang pasangan", async () => {
+  for (const t of semuaTemaHtml){
+    const h = await readFile(t + "-demo.html", "utf8"), m = h.match(/<script id="foreverse-data"[^>]*>([\s\S]*?)\n<\/script>/);
+    const d = m ? m[1] : "";
+    harus(!/gaji|gajian|kamu yang traktir|dibayarin|bayarin aku|uangmu/i.test(d), t + ": teks contoh bermasalah");
+  }
+});
+await uji("A7 Garis Finis: pilihan pelari tanpa kata jenis kelamin, nama hanya dari data", async () => {
+  const h = await readFile("garis-finis.html", "utf8"), d = await readFile("garis-finis-demo.html", "utf8");
+  harus(!/>Perempuan<|>Laki-laki<|Amira|Adriel/.test(h.replace(/<script id="foreverse-data"[\s\S]*?\n<\/script>/, "")), "mesin tanpa label jenis kelamin/nama tertulis mati");
+  harus(h.includes("'Pilih pelarimu, '+PENERIMA"), "judul memakai nama penerima");
+  harus(d.includes('"labelPelari"'), "nama contoh hanya di data demo");
+  const { TEMA_SKEMA } = await import("./functions/api/[[jalur]].js").catch(() => ({}));
+  harus(!/labelPelari/.test(await readFile("functions/api/[[jalur]].js", "utf8")), "API tidak pernah menerima labelPelari dari pembeli");
+});
+await uji("Nama pembeli tidak bisa menyisipkan HTML ke halaman surat", async () => {
+  const api = await import("./functions/api/[[jalur]].js");
+  harus(api.namaAman("<img src=x onerror=1>Amira") === "img src=x onerror=1Amira", "API membuang < >");
+  const s = api.isiUntukPenerima({ penerima: "<b>Adriel</b>", pengirim: "Amira<svg>", kunci: { pin: "1234" } });
+  harus(!/[<>]/.test(s.penerima + s.pengirim) && !s.kunci, "surat lama dibersihkan saat ditayangkan");
+  for (const t of semuaTemaHtml) for (const f of [mesinDari(t), t + "-demo.html"]){
+    const h = await readFile(f, "utf8");
+    const mentah = h.match(/petunjuk\([^;]*'\s*\+\s*(PENGIRIM|PENERIMA|NAMA_A|NAMA_B)\s*\+/g) || [];
+    harus(!mentah.length, f + ": nama masuk petunjuk tanpa fvEsc: " + (mentah[0] || "").slice(0, 80));
+  }
+});
+
 /* ═══════════ hasil ═══════════ */
 console.log("\n" + "─".repeat(58));
 console.log(gagal === 0

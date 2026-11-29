@@ -207,6 +207,27 @@ async function rekam(tema, ukur = false){
   });
   const galat = [];
   page.on("pageerror", e => galat.push(e.message));
+  /* PERIKSA=1 → catat adegan/kotak yang baru muncul tetapi tidak mulai dari atas
+     (halaman sudah tergulir ke bawah, atau kotak gulirnya tidak di posisi 0) */
+  if (process.env.PERIKSA) await page.addInitScript(() => {
+    window.__gulir = []; let lalu = new Set();
+    const nama = e => (e.id ? "#" + e.id : e.tagName.toLowerCase() + (e.classList[0] ? "." + e.classList[0] : ""));
+    setInterval(() => {
+      const kini = new Set();
+      for (const e of document.querySelectorAll("body *")){
+        const r = e.getBoundingClientRect(); if (r.width < 40 || r.height < 40) continue;
+        const cs = getComputedStyle(e); if (cs.visibility === "hidden" || +cs.opacity === 0) continue;
+        const gulir = /(auto|scroll)/.test(cs.overflowY) && e.scrollHeight > e.clientHeight + 20;
+        const besar = r.height > innerHeight * .5;
+        if (!gulir && !besar) continue;
+        kini.add(e);
+        if (lalu.has(e)) continue;
+        if (gulir && e.scrollTop > 8) window.__gulir.push(nama(e) + " muncul dengan scrollTop " + Math.round(e.scrollTop));
+        else if (besar && r.top < -20 && cs.position !== "fixed") window.__gulir.push(nama(e) + " muncul " + Math.round(-r.top) + "px di atas layar (halaman tergulir " + Math.round(scrollY) + ")");
+      }
+      lalu = kini;
+    }, 120);
+  });
   await page.goto(`http://localhost:${srv.address().port}/${modul.berkas}`, { waitUntil:"networkidle" });
   await page.evaluate(() => document.fonts.ready);
   if (!ukur) await cdp.send("Page.startScreencast", { format:"jpeg", quality:92, maxWidth:LEBAR*2, maxHeight:TINGGI*2, everyNthFrame:1 });
@@ -222,11 +243,13 @@ async function rekam(tema, ukur = false){
     throw e;
   }
   await page.waitForTimeout(1500);
+  const gulirSalah = process.env.PERIKSA ? await page.evaluate(() => window.__gulir || []).catch(() => []) : [];
   bagian.at(-1).selesai = (Date.now() - t0) / 1000;
   if (process.env.JEPRET) await page.screenshot({ path: join(KELUAR, "jepret", `${tema}-${process.env.LAYAR || "hp"}-${String(bagian.length).padStart(2,"0")}-${bagian.at(-1).nama}.png`) });
   if (ukur){
     await ctx.close(); await browser.close(); srv.close();
     if (galat.length) throw new Error("galat di halaman: " + galat.join(" | "));
+    if (process.env.PERIKSA && gulirSalah.length) console.log("  ⚠ " + tema + " gulir: " + [...new Set(gulirSalah)].join(" · "));
     return { tema, detik: Math.round(bagian.at(-1).selesai), bagian: bagian.length, aksi: stat.aksi, huruf: stat.huruf };
   }
   await cdp.send("Page.stopScreencast");

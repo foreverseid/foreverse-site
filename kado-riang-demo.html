@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=1"></script>
+<script src="/tema-dasar.js?v=2"></script>
 <script src="/balas-contoh.js?v=1"></script>
 <meta name="theme-color" content="#F0714B">
 <meta name="robots" content="noindex, nofollow">
@@ -381,7 +381,10 @@ h2{font-weight:800}
 .cr-row small{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#FFE08A;font-weight:900}
 .cr-row b{display:block;font-family:var(--hand);font-size:1.6rem;font-weight:700;line-height:1.2}
 .cr-skip{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));z-index:2;color:#fff;font-size:.82rem;font-weight:800;background:rgba(255,255,255,.14);border-radius:99px;padding:7px 14px}
-.cr-end{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px}
+/* bisa digulir: di layar pendek (landscape) segel & tombol balasan tidak boleh terpotong.
+   Anak pertama & terakhir margin auto = tetap di tengah kalau muat, mulai dari atas kalau tidak. */
+.cr-end{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:26px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.cr-end>*{flex-shrink:0}.cr-end>:first-child{margin-top:auto}.cr-end>:last-child{margin-bottom:auto}
 .cr-end.show{display:flex;animation:pop .8s both}
 .cr-end h3{font-family:var(--disp);font-weight:800;font-size:2.6rem;letter-spacing:.06em;color:#fff}
 .cr-end p{font-family:var(--hand);font-size:1.5rem;margin:4px 0 6px;max-width:300px;line-height:1.2}
@@ -408,6 +411,14 @@ h2{font-weight:800}
 .wax-mark{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(1.35);transition:opacity .4s,transform .4s}
 .wax.sealed .wax-mark{opacity:1;transform:scale(1)}
 .wax-mark svg{width:46px;height:46px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.2))}
+/* tutup segel: satu-satunya bagian yang terlihat sebelum ditarik; ini yang diseret ke bawah */
+.wax-cap{position:absolute;left:50%;top:4px;width:70px;height:70px;margin-left:-35px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#fff,var(--soft) 58%,#E8B99C);box-shadow:0 6px 14px rgba(0,0,0,.25),inset 0 -4px 0 rgba(0,0,0,.08);display:grid;place-items:center;color:var(--p-dk);font-size:26px;font-weight:900;transition:opacity .25s;animation:ajakSegel 1.3s ease-in-out infinite}
+.wax-cap::before{content:"";position:absolute;left:50%;top:-14px;width:22px;height:18px;margin-left:-11px;border-radius:8px 8px 4px 4px;background:#fff;opacity:.85}
+@keyframes ajakSegel{50%{transform:translateY(7px)}}
+.wax.grabbing .wax-cap,.wax.drip .wax-cap{animation:none}
+.wax.drip .wax-cap{opacity:0}
+.wax.nudge{animation:nudgeSegel .45s}
+@keyframes nudgeSegel{30%{transform:translateY(10px)}60%{transform:translateY(-3px)}}
 .wax-hint{text-align:center;font-size:.8rem;font-weight:800;color:#fff;opacity:.9;margin:12px 0 0;min-height:1.3em}
 .sealed-note{display:none;text-align:center;font-family:var(--hand);font-size:1.25rem;color:#fff;margin-top:10px;line-height:1.4}
 .sealed-note.show{display:block;animation:fin .8s}
@@ -558,6 +569,7 @@ h2{font-weight:800}
     <h3>KADO DITERIMA 🎁</h3>
     <p id="crEndTxt"></p>
     <div class="wax grab" id="wax" role="button" tabindex="0" aria-label="Tarik segel ke bawah">
+      <div class="wax-cap" aria-hidden="true">↓</div>
       <div class="wax-drop"></div>
       <div class="wax-pool"></div>
       <div class="wax-mark">
@@ -1435,7 +1447,7 @@ function credits(){
   rows.forEach(([a,b]) => { const d = el('div','cr-row'); d.append(el('small', null, a), el('b', null, b)); r.appendChild(d); });
   return rows.length;
 }
-function endMenu(){ $('#crRoll').classList.remove('go'); $('#crRoll').style.display = 'none'; $('#crSkip').hidden = true; $('#crEnd').classList.add('show'); F.fx.shower(90); F.sfx.win(); }
+function endMenu(){ $('#crRoll').classList.remove('go'); $('#crRoll').style.display = 'none'; $('#crSkip').hidden = true; $('#crEnd').classList.add('show'); $('#crEnd').scrollTop = 0; F.fx.shower(90); F.sfx.win(); }
 $('#toCredits').onclick = () => {
   const n = credits();
   $('#letter').classList.remove('show'); $('#credits').classList.add('show');
@@ -1513,7 +1525,7 @@ function drag(node, o){
         $('#sealedNote').textContent = `Kadonya tersegel lagi, ${D.penerima}. Supaya tidak ke mana-mana.`;
         $('#sealedNote').classList.add('show');
       }, 1320);
-      setTimeout(() => $('#crBtns').classList.add('show'), 2100);
+      setTimeout(() => { $('#crBtns').classList.add('show'); const b = $('#crBtns'); if(b.scrollIntoView) b.scrollIntoView({block:'nearest', behavior:'smooth'}); }, 2100);
     }
   });
 })();

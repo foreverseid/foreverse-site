@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=1"></script>
+<script src="/tema-dasar.js?v=2"></script>
 <script src="/balas-contoh.js?v=1"></script>
 <meta name="robots" content="noindex, nofollow">
 <title>Ada sulaman yang belum selesai</title>
@@ -646,8 +646,8 @@ function label(t){ $('#labelK').textContent=t; }
   });
   lp.addEventListener('click',function(){ if(!beres||lp.classList.contains('buka')) return; lp.classList.remove('ajak'); lp.classList.add('buka'); SFX.kertas&&SFX.kertas(); buzz(10);
     setTimeout(function(){ sk.classList.add('tampil'); var ps=$$('p',sk), n=0;
-      (function satu(){ if(n<ps.length){ ps[n].classList.add('tampil'); sk.scrollTop=sk.scrollHeight; var lama=Math.max(1400,ps[n].textContent.length*22); n++; return setTimeout(satu,lama); }
-        var t=$('#ttd'); t.textContent='– '+PENGIRIM; sk.scrollTop=sk.scrollHeight; SFX.dentang(); setTimeout(function(){ lanjut(berikut,'Gunting benangnya'); },1600); })(); },500); });
+      (function satu(){ if(n<ps.length){ ps[n].classList.add('tampil'); fvIkuti(sk); var lama=Math.max(1400,ps[n].textContent.length*22); n++; return setTimeout(satu,lama); }
+        var t=$('#ttd'); t.textContent='– '+PENGIRIM; fvIkuti(sk); SFX.dentang(); setTimeout(function(){ lanjut(berikut,'Gunting benangnya'); },1600); })(); },500); });
   noMenu(lp);
   MASUK[2]=function(){ label('sisi belakang'); petunjuk('Setiap sulaman punya sisi belakang. <b>Geser pamidangannya ke kanan ⟶</b> untuk membalik.'); };
 })();

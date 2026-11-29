@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=1"></script>
+<script src="/tema-dasar.js?v=2"></script>
 <script src="/balas-contoh.js?v=1"></script>
 <meta name="robots" content="noindex, nofollow">
 <title>Ada siaran khusus malam ini</title>
@@ -554,10 +554,10 @@ function lcd(frek,ket,siar){ $('#lcdFrek').textContent=frek; $('#lcdKet').textCo
     var p=el('p','ketik'), teks=PAR[n++], k=0; ns.insertBefore(p,ttd);
     (function ketik(){ k+=2; p.textContent=teks.slice(0,k); ns.scrollTop=ns.scrollHeight; if(k<teks.length) return setTimeout(ketik,26);
       p.classList.remove('ketik'); sibuk=false; duck(false);
-      if(n>=PAR.length){ $('#onAir').classList.remove('nyala'); ttd.textContent='– '+PENGIRIM; ttd.classList.add('tampil'); ns.scrollTop=ns.scrollHeight; SFX.dentang(); petunjuk('Itu siaran utamanya.'); setTimeout(function(){ lanjut(berikut,'Tutup siaran'); },2200); }
+      if(n>=PAR.length){ $('#onAir').classList.remove('nyala'); ttd.textContent='– '+PENGIRIM; ttd.classList.add('tampil'); fvIkuti(ns); SFX.dentang(); petunjuk('Itu siaran utamanya.'); setTimeout(function(){ lanjut(berikut,'Tutup siaran'); },2200); }
       else { mk.classList.add('ajak'); petunjuk('<b>Ketuk mikrofonnya lagi</b> untuk bagian berikutnya.'); } })(); });
   noMenu(mk);
-  MASUK[3]=function(){ lcd('FM '+FREK_T,'on air',true); petunjuk('Ini bagian yang paling ditunggu. <b>Ketuk mikrofonnya</b> supaya '+PENGIRIM+' mulai bicara.'); };
+  MASUK[3]=function(){ lcd('FM '+FREK_T,'on air',true); petunjuk('Ini bagian yang paling ditunggu. <b>Ketuk mikrofonnya</b> supaya '+fvEsc(PENGIRIM)+' mulai bicara.'); };
 })();
 
 /* ═ 6 · tutup siaran + balasan ═ */

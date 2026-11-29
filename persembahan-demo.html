@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=1"></script>
+<script src="/tema-dasar.js?v=2"></script>
 <script src="/balas-contoh.js?v=1"></script>
 <meta name="robots" content="noindex, nofollow">
 <title>Ada skripsi yang menunggu disahkan</title>
@@ -501,7 +501,7 @@ function label(t){ $('#labelK').textContent=t; }
     });
     function selesai(){ if(beres) return; beres=true; SFX.coret(); buzz(10); r.classList.remove('ajak');
       setTimeout(function(){ r.classList.add('beres'); SFX.benar(); sel++; label(sel+' / '+SAKSI.length+' revisi');
-        if(sel>=SAKSI.length){ petunjuk('Semua revisi beres. Di-ACC '+PENGIRIM+'.'); setTimeout(function(){ lanjut(berikut,'Lembar pengesahan'); },2400); return; }
+        if(sel>=SAKSI.length){ petunjuk('Semua revisi beres. Di-ACC '+fvEsc(PENGIRIM)+'.'); setTimeout(function(){ lanjut(berikut,'Lembar pengesahan'); },2400); return; }
         $$('.revisi',wd)[sel].classList.add('ajak'); petunjuk('<b>'+(SAKSI.length-sel)+' revisi lagi.</b> Coret ke kanan →'); },350); }
   });
   MASUK[1]=function(){ label('0 / '+SAKSI.length+' revisi'); petunjuk('Masih ada coretan merah dari pembimbing. <b>Coret bagian yang dilingkari, dari kiri ke kanan →</b>'); };
@@ -546,8 +546,8 @@ function label(t){ $('#labelK').textContent=t; }
   $('#subP').textContent='untuk '+PENERIMA;
   PAR.forEach(function(p){ ip.appendChild(el('p',null,p)); });
   MASUK[4]=function(){ label('persembahan'); petunjuk('Halaman ini selalu ditulis paling akhir.'); var ps=$$('p',ip), n=0;
-    setTimeout(function satu(){ if(n<ps.length){ ps[n].classList.add('tampil'); hp.scrollTop=hp.scrollHeight; var lama=Math.max(1500,ps[n].textContent.length*24); n++; return setTimeout(satu,lama); }
-      var t=$('#ttdP'); t.textContent='– '+PENGIRIM; t.classList.add('tampil'); hp.scrollTop=hp.scrollHeight; SFX.dentang(); setTimeout(function(){ lanjut(berikut,'Tutup bukunya'); },1600); },700); };
+    setTimeout(function satu(){ if(n<ps.length){ ps[n].classList.add('tampil'); fvIkuti(hp); var lama=Math.max(1500,ps[n].textContent.length*24); n++; return setTimeout(satu,lama); }
+      var t=$('#ttdP'); t.textContent='– '+PENGIRIM; t.classList.add('tampil'); fvIkuti(hp); SFX.dentang(); setTimeout(function(){ lanjut(berikut,'Tutup bukunya'); },1600); },700); };
 })();
 
 /* ═ 6 · stempel LULUS + balasan ═ */

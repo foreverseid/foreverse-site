@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=1"></script>
+<script src="/tema-dasar.js?v=2"></script>
 <script src="/balas-contoh.js?v=1"></script>
 <meta name="robots" content="noindex, nofollow">
 <title>Hujannya belum reda, tapi ada yang mau ngajak kamu jalan</title>
@@ -492,8 +492,8 @@ function label(t){ $('#labelK').textContent=t; }
   });
   function ambil(){ if(angkat) return; angkat=true; noise(.3,2200,.12); SFX.kertas(); buzz(12); sl.parentNode.style.display='none'; sp.classList.add('tampil'); label('perahu kertas');
     petunjuk('Perahunya dilipat dari surat.'); var ps=$$('p',isi), n=0;
-    setTimeout(function satu(){ if(n<ps.length){ ps[n].classList.add('tampil'); sp.scrollTop=sp.scrollHeight; var lama=Math.max(1500,ps[n].textContent.length*24); n++; return setTimeout(satu,lama); }
-      var t=$('#ttdS'); t.textContent='– '+PENGIRIM; t.classList.add('tampil'); sp.scrollTop=sp.scrollHeight; SFX.dentang(); setTimeout(function(){ lanjut(berikut,'Hujannya reda'); },1800); },900); }
+    setTimeout(function satu(){ if(n<ps.length){ ps[n].classList.add('tampil'); fvIkuti(sp); var lama=Math.max(1500,ps[n].textContent.length*24); n++; return setTimeout(satu,lama); }
+      var t=$('#ttdS'); t.textContent='– '+PENGIRIM; t.classList.add('tampil'); fvIkuti(sp); SFX.dentang(); setTimeout(function(){ lanjut(berikut,'Hujannya reda'); },1800); },900); }
   MASUK[3]=function(){ label('selokan'); petunjuk('Ada perahu kertas hanyut di selokan. <b>Angkat perahunya ke atas ↑</b>'); };
 })();
 

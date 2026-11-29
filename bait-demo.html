@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=1"></script>
+<script src="/tema-dasar.js?v=2"></script>
 <script src="/balas-contoh.js?v=1"></script>
 <title>Ada surat untukmu</title>
 <meta property="og:title" content="Ada surat untukmu">
@@ -1051,7 +1051,7 @@ function berikut(){ var pos=URUT.indexOf(kini); ke(URUT[pos+1]); }
     document.body.appendChild(pk);
     setTimeout(function(){ var d=pusat($('#kp7 .kp-dalam')); pk.style.top=(d.y-U()*7)+'px'; pk.style.transform='scale(.8)'; pk.style.opacity='0'; },350);
     setTimeout(function(){ pk.remove(); pintu.style.transition='transform .5s cubic-bezier(.5,0,.3,1.4)'; pintu.style.setProperty('--buka','0deg'); SFX.tutup(); buzz(20);
-      petunjuk('Biar '+PENGIRIM.replace(/</g,'&lt;')+' tahu ada balasan, <b>naikkan benderanya</b> ke atas.'); },1500);
+      petunjuk('Biar '+fvEsc(PENGIRIM)+' tahu ada balasan, <b>naikkan benderanya</b> ke atas.'); },1500);
   };
   seret(lengan,{
     boleh:function(){ return !naik; },

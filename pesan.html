@@ -2461,6 +2461,9 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
       b.classList.toggle("aktif", k === n); b.classList.toggle("lewat", k < n);
       if(k === n) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current"); });
     if(n !== 3) hentikanMusikCoba();
+    /* layar sempit: pratinjau hanya di langkah 5; begitu ditinggal, bingkainya dikosongkan
+       supaya musik dan animasinya tidak terus berbunyi di balik layar */
+    if(n !== 5 && !layarLebar.matches && !$("pvFrame").hidden){ $("pvFrame").src = "about:blank"; $("pvFrame").hidden = true; pvBasi = true; }
     if(n === 5 && pvBasi) muatPratinjauLive();
     /* selalu mulai dari atas langkah yang baru: bilah langkah menempel di atas,
        jadi isi langkah digulirkan tepat ke bawahnya */

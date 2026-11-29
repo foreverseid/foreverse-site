@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=1"></script>
+<script src="/tema-dasar.js?v=2"></script>
 <script src="/balas-contoh.js?v=1"></script>
 <meta name="robots" content="noindex, nofollow">
 <title>Film kita tayang malam ini</title>
@@ -492,7 +492,7 @@ $('#mqJudul').textContent='STUDIO 1 · '+JUDUL.toUpperCase();
       petunjuk('Tiketnya sah. Kursimu <b>E7</b>. Lampu studio sudah dimatikan.');
       setTimeout(function(){ lanjut(berikut,'Masuk studio'); },1100);
     } });
-  MASUK[0]=function(){ petunjuk('Satu tiket atas namamu, '+PENERIMA+'. <b>Tarik sobekan kanannya ke bawah</b> untuk masuk.'); };
+  MASUK[0]=function(){ petunjuk('Satu tiket atas namamu, '+fvEsc(PENERIMA)+'. <b>Tarik sobekan kanannya ke bawah</b> untuk masuk.'); };
 })();
 
 /* ═ 2 · studio gelap: senter petugas mencari kursi E7 ═ */
@@ -509,7 +509,7 @@ $('#mqJudul').textContent='STUDIO 1 · '+JUDUL.toUpperCase();
     if(!kena&&tahan){ clearTimeout(tahan); tahan=null; sen.classList.remove('tahan'); } }
   function ketemu(){ if(beres) return; beres=true; sen.classList.remove('tahan'); st.classList.add('terang'); target.classList.add('ketemu');
     $$('.kursi.pas').forEach(function(k){ k.classList.add('ketemu'); });
-    SFX.benar(); buzz(20); petunjuk('Ketemu. Kursi E7, tepat di sebelah <b>'+PENGIRIM+'</b>. Filmnya mau mulai.');
+    SFX.benar(); buzz(20); petunjuk('Ketemu. Kursi E7, tepat di sebelah <b>'+fvEsc(PENGIRIM)+'</b>. Filmnya mau mulai.');
     setTimeout(function(){ lanjut(berikut,'Mulai filmnya'); },1300); }
   seret(st,{ boleh:function(){ return !beres; }, down:arah, move:function(e){ arah(e); },
     up:function(){ if(tahan){ clearTimeout(tahan); tahan=null; sen.classList.remove('tahan'); } if(!beres) kedip(); } });
@@ -545,7 +545,7 @@ $('#mqJudul').textContent='STUDIO 1 · '+JUDUL.toUpperCase();
   function habis(){ $('#babakKetuk').style.visibility='hidden'; var t=$('#babakTtd'); t.textContent=PENGIRIM; t.classList.add('tampil'); setTimeout(function(){ lanjut(berikut,DIALOG.length?'Di balik layar':'Lihat kreditnya'); },1800); }
   ls.addEventListener('click',function(){ if(!penuh){ return; } if(i>=daftar.length-1) return; SFX.kertas(); tampil(i+1); });
   noMenu(ls);
-  MASUK[3]=function(){ tampil(0); petunjuk('Ini naskah dari '+PENGIRIM+'. <b>Ketuk layarnya</b> untuk babak berikutnya.'); };
+  MASUK[3]=function(){ tampil(0); petunjuk('Ini naskah dari '+fvEsc(PENGIRIM)+'. <b>Ketuk layarnya</b> untuk babak berikutnya.'); };
 })();
 
 /* ═ 4b · di balik layar: tongkat papan klep ditarik ke bawah sampai

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=1"></script>
+<script src="/tema-dasar.js?v=2"></script>
 <script src="/balas-contoh.js?v=1"></script>
 <meta name="robots" content="noindex, nofollow">
 <title>Ada syukuran kecil untukmu</title>
@@ -469,8 +469,8 @@ function gamelan(){ [392,440,523,587,523].forEach(function(f,i){ tone(f,.5,{type
     setTimeout(function(){ SFX.menang(); var r=pr.getBoundingClientRect(); konfeti(r.left+r.width/2,r.top,70,['#3F7A3A','#EDB83A','#C7372F','#FFF8EA']); },900);
     judul('#judulPotong','Pucuknya untukmu','yang paling berhak'); label('pucuk tumpeng'); petunjuk('Di bawah piringnya ada kartu.');
     setTimeout(function(){ $('#s3').classList.add('baca'); st.classList.add('tampil'); var p=$$('p',isi), k=0;
-      (function satu(){ if(k<p.length){ p[k].classList.add('tampil'); st.scrollTop=st.scrollHeight; var lama=Math.max(1600,p[k].textContent.length*30); k++; return setTimeout(satu,lama); }
-        var t=$('#ttdT'); t.textContent='– '+PENGIRIM; t.classList.add('tampil'); st.scrollTop=st.scrollHeight; SFX.dentang(); setTimeout(function(){ lanjut(berikut,'Tutup syukurannya'); },1800); })(); },2400); }
+      (function satu(){ if(k<p.length){ p[k].classList.add('tampil'); fvIkuti(st); var lama=Math.max(1600,p[k].textContent.length*30); k++; return setTimeout(satu,lama); }
+        var t=$('#ttdT'); t.textContent='– '+PENGIRIM; t.classList.add('tampil'); fvIkuti(st); SFX.dentang(); setTimeout(function(){ lanjut(berikut,'Tutup syukurannya'); },1800); })(); },2400); }
   MASUK[3]=function(){ judul('#judulPotong','Potong pucuknya','tradisinya buat yang dirayakan'); tm.classList.add('siap'); label('potong tumpeng');
     petunjuk('Pucuk tumpeng buat orang yang dirayakan. <b>Geser pisaunya ke kanan →</b> di garis merah.'); };
 })();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=1"></script>
+<script src="/tema-dasar.js?v=2"></script>
 <script src="/balas-contoh.js?v=1"></script>
 <meta name="theme-color" content="#FFF8EE">
 <meta name="robots" content="noindex, nofollow">
@@ -620,7 +620,9 @@ function bukaJadwal(ronde){
   var dua = el('div', 'duaJam'); dua.appendChild(kA); dua.appendChild(el('span', '', '→')); dua.appendChild(kB);
   var putar = el('div', 'putar');
   var ok = tombol('Cocokkan', function(){
-    if(nilai !== target){ SFX.salah(); toast('Belum pas. Di ' + KB.nama + ' sekarang jam ' + tulis(waktuDi(KB.tz)) + ', di ' + KA.nama + ' jam ' + tulis(waktuDi(KA.tz)) + '.', 3200); return; }
+    if(nilai !== target){ SFX.salah();
+      var sisa = target - nilai; while(sisa <= -720) sisa += 1440; while(sisa > 720) sisa -= 1440;
+      toast('Belum pas. ' + (sisa > 0 ? 'Tekan +1 jam ' + (sisa/60) + ' kali lagi.' : 'Tekan −1 jam ' + (-sisa/60) + ' kali lagi.'), 3200); return; }
     SFX.benar(); buzz(30);
     var hari = hariGeser(asal, d);
     toast('Pas. Saat dia ' + r.kegiatan + ', di tempatmu jam ' + tulis(target) + (hari ? ' (' + hari + ')' : '') + '.', 3200);
@@ -633,12 +635,14 @@ function bukaJadwal(ronde){
     b.addEventListener('click', function(){ if(!siap()) return; nilai = ((nilai + x[1]) % 1440 + 1440) % 1440; segar(); SFX.klik(); $('#jamMejaB').textContent = tulis(nilai); });
     putar.appendChild(b);
   });
+  /* tidak perlu tahu soal zona waktu: selisihnya ditulis, lengkap dengan contoh */
+  var jamS = Math.abs(d) / 60, contoh = ((720 + d) % 1440 + 1440) % 1440;
+  var info = d === 0 ? 'Kalian di zona waktu yang sama, jadi jamnya sama persis.'
+    : 'Jam di ' + KB.nama + ' ' + jamS + ' jam lebih ' + (d > 0 ? 'cepat' : 'lambat') + ' dari ' + KA.nama + '. Contoh: kalau di ' + KA.nama + ' jam 12.00, di ' + KB.nama + ' jam ' + tulis(contoh) + '.';
   var isi = [ h3('Samakan jadwal' + (ronde ? ' (2 dari 2)' : ' (1 dari 2)')),
-    p('Jam ' + tulis(asal) + ' di ' + KA.nama + ', dia ' + r.kegiatan + '. Putar jam mejamu: di ' + KB.nama + ' itu jam berapa?'),
-    dua ];
-  if(d === 0){
-    isi.push(p('Kalian ternyata di zona waktu yang sama, jadi jamnya memang sama persis. Tinggal cocokkan.'));
-  }
+    p('Jam ' + tulis(asal) + ' di ' + KA.nama + ', dia ' + r.kegiatan + '. Di ' + KB.nama + ' itu jam berapa?'),
+    p(info), dua,
+    p(d === 0 ? 'Langsung tekan Cocokkan.' : 'Tekan ' + (d > 0 ? '+1 jam' : '−1 jam') + ' sampai jam ' + KB.nama + ' pas, lalu tekan Cocokkan.') ];
   isi.push(putar, ok);
   panelSejak = performance.now();
   buka(isi);

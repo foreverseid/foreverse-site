@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=1"></script>
+<script src="/tema-dasar.js?v=2"></script>
 <script src="/balas-contoh.js?v=1"></script>
 
 <title>Ada yang menunggu di balik pintu</title>
@@ -722,7 +722,7 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
       if(kena){ g.style.opacity='0'; beres=true; rumah[tuju].classList.add('terang'); SFX.lonceng(); SFX.menang(); buzz([20,40,20]);
         konfeti(jr.left+cx,jr.top+cy,60,['#FFD98A','#F6F3EC','#A8323E']); petunjuk('Kadonya masuk lewat cerobong rumahmu.');
         setTimeout(function(){ lanjut(berikut,'Buka kadonya'); },1500); }
-      else { SFX.salah(); g.style.opacity='0'; jatuh=false; petunjuk('Meleset. <b>Geser keretanya tepat di atas cerobong</b> rumah bertuliskan <b>'+PENERIMA.replace(/</g,'&lt;')+'</b>.'); setTimeout(function(){ g.remove(); },400); }
+      else { SFX.salah(); g.style.opacity='0'; jatuh=false; petunjuk('Meleset. <b>Geser keretanya tepat di atas cerobong</b> rumah bertuliskan <b>'+fvEsc(PENERIMA)+'</b>.'); setTimeout(function(){ g.remove(); },400); }
     },950);
   }
 })();

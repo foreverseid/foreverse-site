@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=1"></script>
+<script src="/tema-dasar.js?v=2"></script>
 <script src="/balas-contoh.js?v=1"></script>
 <meta name="robots" content="noindex, nofollow">
 <title>Kamu masuk final hari ini</title>
@@ -160,6 +160,7 @@ img{-webkit-user-drag:none;pointer-events:none}
 .pilih-baris{display:flex;gap:calc(var(--u)*5)}
 .calon{width:calc(var(--u)*38);padding:calc(var(--u)*3) calc(var(--u)*2) calc(var(--u)*3);border:0;border-radius:calc(var(--u)*4);background:var(--putih);box-shadow:0 calc(var(--u)*1.6) 0 #d8c7b2,0 10px 24px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*2);cursor:pointer;transition:transform .2s}
 .calon .avatar{display:block;width:calc(var(--u)*26);height:calc(var(--u)*36)}
+.calon b:empty{display:none}
 .calon b{font:800 calc(var(--u)*4.6) var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--malam)}
 .calon:active,.calon.dipilih{transform:translateY(calc(var(--u)*1)) scale(.97);outline:4px solid var(--limau);outline-offset:3px}
 .calon .avatar .badan{animation:goyang 1.2s ease-in-out infinite alternate;transform-box:view-box;transform-origin:40px 108px}
@@ -293,10 +294,10 @@ img{-webkit-user-drag:none;pointer-events:none}
 <!-- 1 · nomor dada -->
 <section class="sc tegak memilih" id="s0" data-lbl="PERSIAPAN">
   <div class="pilih" id="pilih">
-    <h2>Pilih pelarimu</h2>
+    <h2 id="pilihJudul">Pilih pelarimu</h2>
     <div class="pilih-baris">
-      <button type="button" class="calon" data-g="p"><span class="avatar" id="avP"></span><b>Perempuan</b></button>
-      <button type="button" class="calon" data-g="l"><span class="avatar" id="avL"></span><b>Laki-laki</b></button>
+      <button type="button" class="calon" data-g="p"><span class="avatar" id="avP"></span><b id="lbP"></b></button>
+      <button type="button" class="calon" data-g="l"><span class="avatar" id="avL"></span><b id="lbL"></b></button>
     </div>
   </div>
   <div class="dada kartu-putih" id="dada">
@@ -610,6 +611,12 @@ var px=0; function geserStadion(d){ px-=d; $('#stadion').style.setProperty('--px
       return true; } }); })(p);
   }
   $('#avP').innerHTML=orang(false,'p'); $('#avL').innerHTML=orang(false,'l');
+  /* tanpa kata jenis kelamin: sistem tidak tahu siapa pemilik nama. Label nama hanya ada
+     kalau datanya membawa labelPelari (cuma di contoh); di surat pembeli dua karakter saja. */
+  $('#pilihJudul').textContent='Pilih pelarimu, '+PENERIMA;
+  var LBP=Array.isArray(D.labelPelari)?D.labelPelari:[];
+  $('#lbP').textContent=String(LBP[0]||''); $('#lbL').textContent=String(LBP[1]||'');
+  $('#avP').parentNode.setAttribute('aria-label','Pelari '+(LBP[0]||'pertama')); $('#avL').parentNode.setAttribute('aria-label','Pelari '+(LBP[1]||'kedua'));
   Array.prototype.forEach.call(document.querySelectorAll('.calon'),function(b){ noMenu(b); b.addEventListener('click',function(){
     if(!$('#s0').classList.contains('memilih')) return; ac(); MU.play(); SFX.klik(); buzz(15);
     GENDER=b.dataset.g; document.body.dataset.g=GENDER; b.classList.add('dipilih');

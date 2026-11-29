@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=1"></script>
+<script src="/tema-dasar.js?v=2"></script>
 <script src="/balas-contoh.js?v=1"></script>
 <meta name="robots" content="noindex, nofollow">
 <title>Ada kertas untukmu</title>
@@ -424,8 +424,8 @@ function judul(id,a,b){ var j=$(id); j.classList.remove('tampil'); j.innerHTML='
 function daftar(v,n){ return (Array.isArray(v)?v:[]).map(function(t){ return String(t||'').trim(); }).filter(Boolean).slice(0,n||3); }
 /* paragraf surat muncul satu per satu; wadah boleh di-scroll */
 function bacaSurat(wadah,isi,ttd,selesai){ var p=$$('p',isi), k=0;
-  (function satu(){ if(k<p.length){ p[k].classList.add('tampil'); wadah.scrollTop=wadah.scrollHeight; var lama=Math.max(1600,p[k].textContent.length*30); k++; return setTimeout(satu,lama); }
-    if(ttd){ ttd.classList.add('tampil'); wadah.scrollTop=wadah.scrollHeight; } SFX.dentang(); setTimeout(selesai,1800); })(); }
+  (function satu(){ if(k<p.length){ p[k].classList.add('tampil'); fvIkuti(wadah); var lama=Math.max(1600,p[k].textContent.length*30); k++; return setTimeout(satu,lama); }
+    if(ttd){ ttd.classList.add('tampil'); fvIkuti(wadah); } SFX.dentang(); setTimeout(selesai,1800); })(); }
 function isiSurat(isi){ (SURAT.length?SURAT:['Hai.']).forEach(function(p){ isi.appendChild(el('p',null,p)); }); }
 /* penutup: pilihan jawaban (opsional) mengisi kotak balasan, lalu fvBalas / WhatsApp */
 function penutup(o){

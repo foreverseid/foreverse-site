@@ -684,8 +684,12 @@ function rapikanKunci(masuk, lama) {
 export function isiUntukPenerima(isi) {
   const salin = Object.assign({}, isi || {});
   delete salin.kunci;
+  /* surat lama yang dibuat sebelum nama disaring tetap aman saat ditayangkan */
+  if (typeof salin.penerima === "string") salin.penerima = namaAman(salin.penerima);
+  if (typeof salin.pengirim === "string") salin.pengirim = namaAman(salin.pengirim);
   return salin;
 }
+export function namaAman(s) { return String(s || "").replace(/[<>]/g, "").trim(); }
 export function cocokKunci(kunci, jawab) {
   if (!kunci || !kunci.jenis) return true;
   if (kunci.jenis === "pin") return String(jawab || "").replace(/\D/g, "") === kunci.pin;
@@ -713,8 +717,10 @@ async function rapikanIsi(env, kode, badan, lamaIsi, tema) {
   const p = badan.isi || {};
   const skema = TEMA_SKEMA[tema] || TEMA_SKEMA.bait;
   const isi = {
-    penerima: teks(p.penerima, BATAS.penerima),
-    pengirim: teks(p.pengirim, BATAS.pengirim),
+    /* nama tampil di petunjuk & judul tiap tema: tanda < dan > tidak pernah ada di nama
+       orang, dan dibuang supaya tidak bisa dipakai menyisipkan HTML ke halaman surat */
+    penerima: namaAman(teks(p.penerima, BATAS.penerima)),
+    pengirim: namaAman(teks(p.pengirim, BATAS.pengirim)),
     surat: [0, 1, 2].map(i => teks((p.surat || [])[i], BATAS.surat)),
     lagu: null,
     foto: []

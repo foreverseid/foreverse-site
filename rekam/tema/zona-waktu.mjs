@@ -1,7 +1,6 @@
 /* Dua Jendela (LDR) — panggilan masuk, tebak kegiatannya jam segini,
    pesan masuk, samakan jadwal dua ronde, paket tiga lapis, satu ruangan. */
 export const berkas = "zona-waktu-demo.html";
-const menit = s => { const [h, m] = s.split(/[.:]/).map(Number); return h*60 + m; };
 
 export async function main(a){
   const { page, jeda } = a;
@@ -30,17 +29,13 @@ export async function main(a){
 
   a.bagian("samakan-jadwal");
   await a.ketuk("#jamBendaB", { tunggu:700 });
-  let d = null;
   for (let ronde = 0; ronde < 2; ronde++){
     await a.baca("#kartu p");
-    if (d === null){
-      await a.ketuk(tbl("Cocokkan"), { tunggu:400 });
-      const t = await page.locator("#toast").innerText(), j = t.match(/(\d{2}[.:]\d{2})/g) || [];
-      d = j.length >= 2 ? ((menit(j[0]) - menit(j[1]) + 1440 + 720) % 1440) - 720 : 0;
-      await jeda(1200);
-    }
-    const n = Math.round(Math.abs(d) / 60);
-    for (let i = 0; i < n; i++) await a.ketuk(tbl(d > 0 ? "+1 jam" : "−1 jam"), { tunggu:300 });
+    /* selisih jamnya ditulis di panel: "… 1 jam lebih cepat/lambat dari …" */
+    const t = await page.locator("#kartu").innerText(), m = t.match(/(\d+) jam lebih (cepat|lambat)/);
+    const n = m ? +m[1] : 0, naik = !m || m[2] === "cepat";
+    if (ronde === 0 && process.env.JEPRET) await page.screenshot({ path:"rekaman/jepret/zona-waktu-jadwal.png" });
+    for (let i = 0; i < n; i++) await a.ketuk(tbl(naik ? "+1 jam" : "−1 jam"), { tunggu:300 });
     await a.ketuk(tbl("Cocokkan"), { tunggu:1400 });
   }
 

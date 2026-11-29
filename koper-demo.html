@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=1"></script>
+<script src="/tema-dasar.js?v=2"></script>
 <script src="/balas-contoh.js?v=1"></script>
 <meta name="robots" content="noindex, nofollow">
 <title>Kopernya sudah siap?</title>
@@ -565,7 +565,7 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
   function bukaKoper(){
     tutup.classList.add('lenyap'); SFX.kertas();
     setTimeout(function(){ tutup.style.display='none'; buka.classList.add('tampil'); dasar.classList.add('siap'); isiKasur();
-      petunjuk('Ini daftar dari '+PENGIRIM+'. <b>Seret barangnya ke dalam koper.</b> Yang berat tidak usah dibawa.'); },500);
+      petunjuk('Ini daftar dari '+fvEsc(PENGIRIM)+'. <b>Seret barangnya ke dalam koper.</b> Yang berat tidak usah dibawa.'); },500);
   }
   function isiKasur(){
     var daftar=[[0,0],[1,'Ragu-ragu'],[0,1],[0,2],[1,'Overthinking']];
@@ -580,7 +580,7 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
           var p=pusat(b), r=dasar.getBoundingClientRect(), di=p.x>r.left&&p.x<r.right&&p.y>r.top-U()*6&&p.y<r.bottom+U()*6;
           if(!di){ kedip(); return false; }
           if(d[0]){ SFX.mental(); buzz(30); setTimeout(function(){ b.classList.add('mental'); setTimeout(function(){ b.classList.remove('mental'); },650); },20);
-            petunjuk(d[1]==='Ragu-ragu'?'Kata '+PENGIRIM+': <b>ragu-ragunya tinggal di rumah aja.</b>':'<b>Yang ini juga tidak usah dibawa.</b> Bikin koper berat.'); return false; }
+            petunjuk(d[1]==='Ragu-ragu'?'Kata '+fvEsc(PENGIRIM)+': <b>ragu-ragunya tinggal di rumah aja.</b>':'<b>Yang ini juga tidak usah dibawa.</b> Bikin koper berat.'); return false; }
           b.classList.remove('dibawa'); b.style.left=b.style.top=b.style.width=b.style.height='';
           var lebar=dasar.clientWidth/3; b.classList.add('masuk'); b.style.position='absolute'; b.style.width=(lebar-U()*2)+'px';
           b.style.left=(+d[1]*lebar+U())+'px'; b.style.top=(U()*4+(+d[1]%2)*U()*3)+'px'; dasar.appendChild(b);
@@ -710,7 +710,7 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
       if(!milik){ t.classList.remove('salah'); void t.offsetWidth; t.classList.add('salah'); SFX.mental(); petunjuk('Itu koper orang lain. Cari yang <b>labelnya kuning</b>, ada namamu.'); return; }
       t.classList.add('ambil'); SFX.klek(); buzz(15); var k=diambil++;
       var li=el('li'); li.appendChild(el('small',null,'Sudah aku siapkan di sini · '+(k+1)+'/'+SIAP.length)); li.appendChild(el('p',null,SIAP[k])); dft.appendChild(li);
-      if(diambil>=SIAP.length){ beres=true; SFX.menang(); petunjuk('Kopermu lengkap. '+PENGIRIM+' nunggu di pintu kedatangan.');
+      if(diambil>=SIAP.length){ beres=true; SFX.menang(); petunjuk('Kopermu lengkap. '+fvEsc(PENGIRIM)+' nunggu di pintu kedatangan.');
         setTimeout(function(){ lanjut(function(){ var s4=$('#s4'); s4.classList.add('selesai'); s4.appendChild($('.kolom')); $('#judulTiba').style.display='none'; window.__akhiri(); },'Keluar ke kedatangan'); },2200); }
       else petunjuk('Satu lagi ketemu. <b>'+(SIAP.length-diambil)+' koper lagi</b> berlabel namamu.'); }); noMenu(t); })(t,MILIK.indexOf(i)>-1);
     ban.appendChild(t); }

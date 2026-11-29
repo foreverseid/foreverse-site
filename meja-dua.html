@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=1"></script>
+<script src="/tema-dasar.js?v=2"></script>
 <script src="/balas-contoh.js?v=1"></script>
 <meta name="robots" content="noindex, nofollow">
 <title>Ada meja yang dipesan atas namamu</title>
@@ -497,8 +497,8 @@ function label(t){ $('#labelK').textContent=t; }
   PAR.forEach(function(p){ isi.appendChild(el('p',null,p)); });
   sb.addEventListener('click',function(){ if(buka) return; buka=true; sb.classList.remove('ajak'); mb.classList.add('buka'); SFX.kertas(); buzz(10); label('bon');
     var ps=$$('p',isi), n=0;
-    setTimeout(function satu(){ if(n<ps.length){ ps[n].classList.add('tampil'); SFX.cetak(); nt.scrollTop=nt.scrollHeight; var lama=Math.max(1500,ps[n].textContent.length*24); n++; return setTimeout(satu,lama); }
-      $('#totalN').classList.add('tampil'); var t=$('#ttdN'); t.textContent='– '+PENGIRIM; t.classList.add('tampil'); nt.scrollTop=nt.scrollHeight; SFX.dentang();
+    setTimeout(function satu(){ if(n<ps.length){ ps[n].classList.add('tampil'); SFX.cetak(); fvIkuti(nt); var lama=Math.max(1500,ps[n].textContent.length*24); n++; return setTimeout(satu,lama); }
+      $('#totalN').classList.add('tampil'); var t=$('#ttdN'); t.textContent='– '+PENGIRIM; t.classList.add('tampil'); fvIkuti(nt); SFX.dentang();
       setTimeout(function(){ lanjut(berikut,'Bayar dengan jawaban'); },1800); },900); });
   noMenu(sb);
   MASUK[4]=function(){ label('bon'); petunjuk('Pelayannya membawa bon. <b>Ketuk untuk membuka.</b>'); };

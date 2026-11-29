@@ -178,4 +178,53 @@ function sapu(e){
 }
 W.addEventListener('touchend', sapu, true);
 W.addEventListener('touchcancel', sapu, true);
+
+/* ── 4 · kotak surat yang terbuka bertahap ──
+   Saat bagian baru muncul di kotak yang bisa digulir, kotaknya digulir ke AWAL
+   bagian itu (bukan ke paling bawah), dan hanya kalau bagian itu belum terlihat
+   utuh. Dengan begitu pembaca tidak pernah mulai dari tengah lalu harus menggulir
+   ke atas. Dipanggil tema: fvIkuti(kotak) sesudah menambah kelas .tampil. */
+W.fvIkuti = function(w){
+  if (!w) return;
+  var t = w.querySelectorAll('.tampil'), el = t[t.length - 1];
+  if (!el) { w.scrollTop = 0; return; }
+  var a = w.getBoundingClientRect(), r = el.getBoundingClientRect();
+  if (r.top >= a.top && r.bottom <= a.bottom) return;
+  w.scrollTop = Math.max(0, w.scrollTop + r.top - a.top - 12);
+};
+
+/* ── 5 · adegan baru selalu mulai dari atas ──
+   Saat sebuah bagian yang tadinya tidak tampil (display:none / hidden) muncul:
+   - kotak gulir di dalamnya yang masih menyimpan posisi lama dikembalikan ke atas;
+   - kalau bagian itu besar (adegan) dan awalnya ada di atas layar karena halaman
+     masih tergulir dari adegan sebelumnya, halaman digulir ke awal adegan itu.
+   Elemen kecil (benda yang diseret, tombol, toast) tidak disentuh. */
+var tampil = new WeakMap();
+function dirender(e){ return e.isConnected && e.getClientRects().length > 0; }
+function kotakGulir(e){
+  var cs = getComputedStyle(e);
+  return /(auto|scroll)/.test(cs.overflowY) && e.scrollHeight > e.clientHeight + 4;
+}
+function baruMuncul(e){
+  if (e.scrollTop > 0 && kotakGulir(e)) e.scrollTop = 0;
+  var d = e.querySelectorAll('*');
+  for (var i = 0; i < d.length && i < 600; i++) if (d[i].scrollTop > 0 && kotakGulir(d[i])) d[i].scrollTop = 0;
+  var r = e.getBoundingClientRect();
+  if (r.height > innerHeight * .6 && r.top < -8 && getComputedStyle(e).position !== 'fixed') {
+    W.scrollTo(0, Math.max(0, W.pageYOffset + r.top));
+  }
+}
+function catatAwal(){ var d = D.querySelectorAll('body *'); for (var i = 0; i < d.length; i++) tampil.set(d[i], dirender(d[i])); }
+if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', catatAwal); else catatAwal();
+if (W.MutationObserver) new MutationObserver(function(daftar){
+  for (var i = 0; i < daftar.length; i++) {
+    var e = daftar[i].target; if (e.nodeType !== 1) continue;
+    var kini = dirender(e), dulu = tampil.get(e);
+    tampil.set(e, kini);
+    if (kini && dulu === false) baruMuncul(e);
+  }
+}).observe(D.documentElement, { attributes:true, subtree:true, attributeFilter:['class', 'hidden', 'style'] });
+
+/* teks pembeli yang disisipkan ke petunjuk berformat (innerHTML) wajib lewat fvEsc */
+W.fvEsc = function(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); };
 })();

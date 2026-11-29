@@ -716,7 +716,9 @@ footer{background:var(--cream);border-top:1px solid var(--stone);color:var(--ink
 .remah{font-size:14px;color:var(--ink-faint);margin-bottom:18px}.remah a{color:var(--violet);text-decoration:none}
 .tm-grid{display:grid;gap:clamp(24px,5vw,64px);align-items:start}
 @media(min-width:900px){.tm-grid{grid-template-columns:380px 1fr}}
-.hal-tema .phone{width:clamp(220px,calc((100vh - 252px) / 2 + 22px),380px);max-width:100%}
+/* tinggi acuan dikunci (--vh-tetap, diisi skrip saat lebar layar berubah saja), supaya ponsel contoh
+   tidak membesar-mengecil saat bilah alamat peramban HP/Tab muncul dan hilang ketika digulir */
+.hal-tema .phone{width:clamp(220px,calc((var(--vh-tetap,100svh) - 252px) / 2 + 22px),380px);max-width:100%}
 .tm-hp{display:grid;justify-items:center;gap:14px}
 /* HP: ponsel contoh harus muat utuh di antara kepala halaman dan tombol "Pakai tema ini".
    Tinggi layar ponsel = 2 × lebarnya, jadi lebarnya dihitung dari sisa tinggi layar
@@ -724,7 +726,7 @@ footer{background:var(--cream);border-top:1px solid var(--stone);color:var(--ink
 @media(max-width:899px){
   .hal-tema{padding-top:14px}
   .hal-tema .remah{margin-bottom:10px}
-  .hal-tema .phone{width:clamp(180px,calc((100vh - 292px) / 2 + 16px),min(380px,100%));width:clamp(180px,calc((100svh - 292px) / 2 + 16px),min(380px,100%))}
+  .hal-tema .phone{width:clamp(180px,calc((var(--vh-tetap,100svh) - 292px) / 2 + 16px),min(380px,100%))}
   .tm-hp .btn{padding:9px 16px;font-size:13.5px}
 }
 .tm-info h1{font-size:clamp(30px,4.4vw,46px);margin-top:10px}
@@ -1232,7 +1234,13 @@ body[data-hal-aktif="tema"] .fv-wa{display:none}
       sc.dataset.w=w; sc.style.setProperty("--skala",(w/390).toFixed(4));
     });
   }
-  addEventListener("resize",skalaPonsel);
+  /* tinggi acuan ponsel contoh: hanya diperbarui kalau LEBAR layar berubah (putar layar, ubah jendela),
+     bukan saat tinggi berubah karena bilah alamat peramban muncul/hilang waktu digulir */
+  var lebarAcuan=0;
+  function kunciTinggi(){ if(innerWidth===lebarAcuan) return; lebarAcuan=innerWidth;
+    document.documentElement.style.setProperty("--vh-tetap",innerHeight+"px"); }
+  kunciTinggi();
+  addEventListener("resize",function(){ kunciTinggi(); skalaPonsel(); });
   function momenDari(k){ for(var i=0;i<M.length;i++) if(M[i].tema.indexOf(k)>-1) return M[i].label||M[i].nama; return ""; }
   function jumlahFoto(t){ for(var i=0;i<t.isi.length;i++){ var m=/(\d+)\s*foto/.exec(t.isi[i]); if(m) return +m[1]; } return 4; }
   function labelTema(t){ return jumlahFoto(t)+" foto · "+t.alur.length+" adegan · ada game"; }
@@ -1253,7 +1261,7 @@ body[data-hal-aktif="tema"] .fv-wa{display:none}
   }
 
   /* beranda: satu contoh yang bisa dimainkan */
-  var current=null;
+  var current=null, pvTerakhir=null;
   function show(k){
     var t=T[k]; if(!t) return;
     $("pvOrder").href=orderLink(k,momenDari(k));
@@ -1377,6 +1385,10 @@ body[data-hal-aktif="tema"] .fv-wa{display:none}
     document.querySelectorAll("[data-hal]").forEach(function(el){
       el.hidden=(" "+el.getAttribute("data-hal")+" ").indexOf(" "+hal+" ")<0;
     });
+    /* contoh yang tidak sedang tampil dikosongkan, supaya musik & animasinya berhenti
+       begitu halamannya ditinggal (termasuk lewat tombol kembali) */
+    if(hal!=="tema" && temaAktif){ $("tmFrame").src="about:blank"; temaAktif=null; }
+    if(hal!=="beranda" && current){ pvTerakhir=current; $("pvFrame").src="about:blank"; current=null; }
     document.querySelectorAll("nav a[data-rute]").forEach(function(a){
       var tuju=a.getAttribute("href").split(/[?#]/)[0];
       if(tuju===jalur || (hal==="tema" && tuju==="/template")) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
@@ -1388,7 +1400,7 @@ body[data-hal-aktif="tema"] .fv-wa{display:none}
       pick(ix);
     }
     if(hal==="beranda" && !current){ var k=new URLSearchParams(location.search).get("tema"), s0=$("pvPilih").querySelector("[data-t]");
-      if(k && T[k]) show(k); else if(s0) show(s0.dataset.t); }
+      if(k && T[k]) show(k); else if(pvTerakhir) show(pvTerakhir); else if(s0) show(s0.dataset.t); }
     var aktif=document.querySelector('.nav-m a[aria-current="page"]');
     if(aktif && aktif.scrollIntoView) aktif.scrollIntoView({block:"nearest",inline:"center"});
     skalaPonsel();
