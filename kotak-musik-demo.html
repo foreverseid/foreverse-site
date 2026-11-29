@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=2"></script>
+<script src="/tema-dasar.js?v=4"></script>
 <script src="/balas-contoh.js?v=1"></script>
 
 <title>Ada titipan dari tukang servis</title>
@@ -692,7 +692,7 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
   MASUK[4]=function(){ p=U()*6; atur(); petunjuk('Catatan servisnya keluar dari printer. <b>Tarik kertasnya ke atas</b> pelan-pelan.'); };
   seret(st,{
     down:function(){ p0=p; },
-    move:function(e,dx,dy){ if(beres) return; var akhir=isi.offsetHeight; p=klem(p0-dy,p0,akhir); if(p-cetakA>14){ SFX.cetak(); cetakA=p; } atur();
+    move:function(e,dx,dy){ if(beres) return; var akhir=isi.offsetHeight; p=klem(p0-dy*1.8,p0,akhir); if(p-cetakA>14){ SFX.cetak(); cetakA=p; } atur();
       if(p>=akhir-2 && !beres){ beres=true; buzz(20); setTimeout(function(){ lanjut(berikut,'Tentukan statusnya'); },1600); petunjuk('Sudah tercetak semua.'); } },
     up:function(){ if(!beres && p<U()*10) kedip(); }
   });

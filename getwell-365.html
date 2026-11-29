@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=2"></script>
+<script src="/tema-dasar.js?v=4"></script>
 <script src="/balas-contoh.js?v=1"></script>
 <meta name="robots" content="noindex, nofollow">
 <title>Suhumu berapa hari ini?</title>
@@ -512,11 +512,14 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
   var g=$('#gelas'), a=$('#airGelas'), lv=82, beres=false;
   $('#pesanAir').textContent=D.airPesan||'pelan-pelan ya.';
   MASUK[3]=function(){ petunjuk('Habis obat, minum. <b>Geser gelasnya ke atas</b> sampai airnya habis.'); };
-  seret(g,{ boleh:function(){ return !beres; }, down:function(){ g.style.transition='none'; },
-    move:function(e,dx,dy){ var m=klem(-dy/(U()*30),0,1); g.style.transform='rotate('+(-m*38)+'deg) translateY('+(-m*U()*6)+'px)';
-      if(m>.6){ lv=Math.max(0,lv-.9); a.style.setProperty('--h',lv+'%'); if(Math.random()<.12) SFX.glek(); }
-      if(lv<=3) habis(); },
-    up:function(){ g.style.transition='transform .5s'; g.style.transform=''; if(!beres && lv>78) kedip(); } });
+  /* air berkurang selama gelasnya miring, walaupun jari diam: penerima cukup
+     menggeser ke atas lalu menahannya, tidak perlu menggoyang-goyang */
+  var miring=0, minum=null;
+  function teguk(){ if(beres) return; if(miring>.6){ lv=Math.max(0,lv-1.6); a.style.setProperty('--h',lv+'%'); if(Math.random()<.1) SFX.glek(); }
+    if(lv<=3){ habis(); return; } minum=requestAnimationFrame(teguk); }
+  seret(g,{ boleh:function(){ return !beres; }, down:function(){ g.style.transition='none'; miring=0; cancelAnimationFrame(minum); minum=requestAnimationFrame(teguk); },
+    move:function(e,dx,dy){ miring=klem(-dy/(U()*24),0,1); g.style.transform='rotate('+(-miring*38)+'deg) translateY('+(-miring*U()*6)+'px)'; },
+    up:function(){ miring=0; cancelAnimationFrame(minum); g.style.transition='transform .5s'; g.style.transform=''; if(!beres && lv>78){ kedip(); petunjuk('<b>Geser gelasnya ke atas</b>, lalu tahan sampai airnya habis.'); } } });
   function habis(){ if(beres) return; beres=true; g.style.transition='transform .5s'; g.style.transform=''; SFX.benar(); suhu(37.1);
     var j=$('#judulAir'); j.textContent='Habis. 37,1.'; j.classList.add('tampil'); petunjuk('Ada tulisan di dasar gelas.'); setTimeout(function(){ lanjut(berikut,FOTO.length?'Buka tirainya':'Lanjut'); },2200); }
 })();
@@ -544,7 +547,7 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
     bl.appendChild(lb);
     if(k<daftar.length-1) seret(lb,{ boleh:function(){ return !lb.classList.contains('lepas'); }, down:function(){ lb.classList.add('seret'); },
       move:function(e,dx,dy){ lb.style.transform='translateY('+Math.max(0,dy)+'px) rotate('+(Math.max(0,dy)/40)+'deg)'; },
-      up:function(e,dx,dy){ lb.classList.remove('seret'); if(dy>U()*20){ lb.classList.add('lepas'); noise(.2,2600,.15); sisa--; if(sisa<=1) akhir(); else petunjuk('<b>Robek lagi</b>.'); } else { lb.style.transform=''; kedip(); } } });
+      up:function(e,dx,dy){ lb.classList.remove('seret'); if(dy>Math.min(U()*20,lb.offsetHeight*.2)){ lb.classList.add('lepas'); noise(.2,2600,.15); sisa--; if(sisa<=1) akhir(); else petunjuk('<b>Robek lagi</b>.'); } else { lb.style.transform=''; kedip(); } } });
   });
   function akhir(){ suhu(36.6); petunjuk('Resep terakhir dari '+fvEsc(PENGIRIM)+'. 36,6.'); setTimeout(function(){ lanjut(berikut,'Waktunya tidur'); },2400); }
   MASUK[5]=function(){ if(daftar.length<2){ akhir(); return; } petunjuk('Ada resep dari '+fvEsc(PENGIRIM)+'. <b>Robek lembarnya ke bawah</b> untuk membaca berikutnya.'); };

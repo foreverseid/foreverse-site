@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=2"></script>
+<script src="/tema-dasar.js?v=4"></script>
 <script src="/balas-contoh.js?v=1"></script>
 <meta name="robots" content="noindex, nofollow">
 <title>Herbarium kecil untukmu</title>
@@ -96,6 +96,8 @@ img{-webkit-user-drag:none;pointer-events:none}
 .sc.lewat{opacity:0;transform:perspective(1600px) rotateY(-100deg)}
 .sc>*{flex-shrink:0}
 @media (min-aspect-ratio:1/1){ .sc{flex-direction:row;gap:calc(var(--u)*8)} .sc.tegak{flex-direction:column;gap:calc(var(--u)*3)} }
+/* penutup di layar pendek: kolom judul + balasan lebih tinggi dari adegan, jadi kolomnya sendiri yang digulir (mulai dari atas, tidak terpotong) */
+@media (min-aspect-ratio:1/1){ #s4 .kolom{max-height:100%;overflow-y:auto;overscroll-behavior:contain;padding:4px 6px} }
 .judul{margin:0;font:600 calc(var(--u)*7)/1.12 var(--serif);color:var(--ungu);text-align:center;opacity:0;transform:translateY(8px);transition:.8s;max-width:92vw}
 .judul.tampil{opacity:1;transform:none}
 .judul small{display:block;margin-top:calc(var(--u)*1.4);font:600 calc(var(--u)*5.2)/1.15 var(--tangan);color:var(--sage)}

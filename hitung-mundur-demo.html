@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=2"></script>
+<script src="/tema-dasar.js?v=4"></script>
 <script src="/balas-contoh.js?v=1"></script>
 
 <title>Sepuluh detik lagi</title>
@@ -555,7 +555,7 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
       var now=performance.now(), dt=Math.max(1,now-lalu.t), dx=Math.abs(e.clientX-lalu.x); lalu={x:e.clientX,t:now};
       var h=kepala(), g=gs.getBoundingClientRect();
       if(h.y>g.top-U()*3 && h.y<g.bottom+U()*3 && h.x>g.left && h.x<g.right){
-        if(dx/dt>.7){ gesek+=dx; percik.api(h.x,h.y); if(Math.random()<.3) noise(.05,4200,.05); }
+        if(dx/dt>.35){ gesek+=dx; percik.api(h.x,h.y); if(Math.random()<.3) noise(.05,4200,.05); }
         met.style.width=Math.min(100,gesek/(g.width*.6)*100)+'%';
         if(gesek>=g.width*.6) nyalakan(h);
       }

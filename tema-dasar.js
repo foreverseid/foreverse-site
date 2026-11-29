@@ -227,4 +227,5 @@ if (W.MutationObserver) new MutationObserver(function(daftar){
 
 /* teks pembeli yang disisipkan ke petunjuk berformat (innerHTML) wajib lewat fvEsc */
 W.fvEsc = function(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); };
+
 })();

@@ -54,7 +54,7 @@ export async function main(a){
 
   a.bagian("struk");
   for (let n = 0; n < 8 && !(await page.locator("#lanjut.tampil").count()); n++){
-    const b = await kotak("#struk"), x = b.x + b.width/2, y = b.y + Math.min(b.height - 8, 30);
+    const b = await kotak("#struk"), x = b.x + b.width/2, y = b.y + Math.max(6, b.height*.6);
     const sebelum = await page.evaluate(() => document.getElementById("struk").offsetHeight);
     await a.seret(x, y, x, Math.max(20, y - 320), { langkah:30 }); await jeda(500);
     const sesudah = await page.evaluate(() => document.getElementById("struk").offsetHeight);

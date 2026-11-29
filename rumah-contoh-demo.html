@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=2"></script>
+<script src="/tema-dasar.js?v=4"></script>
 <script src="/balas-contoh.js?v=1"></script>
 <meta name="theme-color" content="#F4ECE0">
 <meta name="robots" content="noindex, nofollow">
@@ -139,6 +139,8 @@ img{display:block;max-width:100%;-webkit-user-drag:none;pointer-events:none}
 #kartu .foto img{width:100%;aspect-ratio:3/4;object-fit:cover}
 #kartu .foto.rebah{max-width:360px}
 #kartu .foto.rebah img{aspect-ratio:4/3}
+/* layar pendek (landscape): foto dibatasi tingginya supaya tombol di bawahnya selalu terlihat tanpa digulir */
+@media (max-height:560px){ #kartu .foto,#kartu .foto.rebah{max-width:none;width:fit-content} #kartu .foto img{height:calc(100vh - 290px);width:auto;max-width:100%} #kartu .cap{font-size:1.2rem} }
 #kartu .cap{font-family:var(--hand);font-size:1.45rem;text-align:center}
 #kartu p.par{font-family:var(--disp);font-size:1.02rem;line-height:1.62;margin:0 0 12px}
 #kartu .ttd{font-family:var(--hand);font-size:1.55rem;color:var(--tera);text-align:right}

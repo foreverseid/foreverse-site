@@ -50,7 +50,7 @@ const FOREVERSE_SITE = {
   waktuKirim:  "beberapa menit",  // ganti di sini kalau janjinya berubah
   masaEdit:    "3 hari",          // tautan edit pribadi
   masaSimpan:  "2 bulan",         // surat bisa dibuka selama ini
-  biaya:       "Rp560",           // biaya transaksi QRIS
+  biaya:       "Rp1.110",         // biaya transaksi QRIS (cadangan; angka asli dari /api/info)
 
   /* ═══ TEMA ═══
      Tema = bentuk suratnya. Satu tema bisa dipakai di beberapa momen. */
@@ -958,14 +958,14 @@ body[data-hal-aktif="tema"] .fv-wa{display:none}
       <div class="steps">
         <div class="step"><span class="n">1</span><h3>Pilih temanya</h3><p>Mainkan contohnya dulu. Tidak perlu daftar akun.</p></div>
         <div class="step"><span class="n">2</span><h3>Tulis pesan dan pilih foto</h3><p>Tambahkan lagu kalian kalau mau. Hasilnya langsung kelihatan, persis seperti yang kamu tulis.</p></div>
-        <div class="step"><span class="n">3</span><h3>Bayar <span data-v="harga">Rp15.000</span></h3><p>Lewat QRIS atau e-wallet, ditambah biaya transaksi <span data-v="biaya">Rp560</span>. Rinciannya kelihatan sebelum kamu bayar.</p></div>
+        <div class="step"><span class="n">3</span><h3>Bayar <span data-v="harga">Rp15.000</span></h3><p>Lewat QRIS, OVO, atau LinkAja, ditambah biaya transaksi <span data-v="biaya">Rp1.110</span>. Rinciannya kelihatan sebelum kamu bayar.</p></div>
         <div class="step"><span class="n">4</span><h3>Kirim ke dia</h3><p>Tautannya langsung muncul di layar dan masuk ke emailmu, lengkap dengan kode QR berbentuk hati. Kirim sekarang, atau simpan sampai waktunya pas.</p></div>
       </div>
       <div class="price" id="harga">
         <div class="left">
           <span class="lbl">Satu surat, tema apa pun</span>
           <div class="amt" data-v="harga">Rp15.000</div>
-          <p class="per">Ditambah biaya transaksi <span data-v="biaya">Rp560</span> dari penyedia pembayaran. Rinciannya tampil sebelum kamu bayar.</p>
+          <p class="per">Ditambah biaya transaksi <span data-v="biaya">Rp1.110</span> dari penyedia pembayaran. Rinciannya tampil sebelum kamu bayar.</p>
           <a class="btn btn-main" href="/template" data-rute>Pilih momen</a>
         </div>
         <div class="right">
@@ -1011,7 +1011,7 @@ body[data-hal-aktif="tema"] .fv-wa{display:none}
         <div><h3>Tautan berkode acak</h3><p>Kodenya panjang dan tidak bisa ditebak. Yang bisa membuka cuma orang yang kamu kirimi tautan atau QR-nya.</p></div>
         <div><h3>Tidak muncul di Google</h3><p>Halaman surat sengaja tidak diindeks mesin pencari.</p></div>
         <div><h3>Dihapus setelah <span data-v="masaSimpan">2 bulan</span></h3><p>Foto dan isi surat dihapus otomatis setelah masa simpannya habis. Kami ingatkan 14 hari sebelumnya.</p></div>
-        <div><h3>Pembayaran resmi</h3><p>QRIS diproses DOKU. Kami tidak pernah meminta transfer ke rekening pribadi lewat chat.</p></div>
+        <div><h3>Pembayaran resmi</h3><p>QRIS, OVO, dan LinkAja diproses DOKU. Kami tidak pernah meminta transfer ke rekening pribadi lewat chat.</p></div>
       </div>
     </div>
   </section>
@@ -1067,11 +1067,11 @@ body[data-hal-aktif="tema"] .fv-wa{display:none}
         <h3 class="faq-kat">Harga & pembayaran</h3>
         <details class="utama">
           <summary>Berapa harganya?</summary>
-          <p><span data-v="harga">Rp15.000</span> untuk tema apa pun, ditambah biaya transaksi <span data-v="biaya">Rp560</span>. Rinciannya ditampilkan sebelum kamu bayar.</p>
+          <p><span data-v="harga">Rp15.000</span> untuk tema apa pun, ditambah biaya transaksi <span data-v="biaya">Rp1.110</span>. Rinciannya ditampilkan sebelum kamu bayar.</p>
         </details>
         <details>
           <summary>Bayarnya lewat apa?</summary>
-          <p>Pakai QRIS lewat DOKU, jadi bisa dibayar dari DANA, OVO, ShopeePay, GoPay, atau m-banking apa saja. Kami tidak pernah minta transfer ke rekening pribadi lewat chat. Kalau ada yang mengaku Foreverse dan minta begitu, abaikan dan kabari kami.</p>
+          <p>Pakai QRIS, OVO, atau LinkAja lewat DOKU. QRIS bisa dibayar dari DANA, OVO, ShopeePay, GoPay, atau m-banking apa saja. Kami tidak pernah minta transfer ke rekening pribadi lewat chat. Kalau ada yang mengaku Foreverse dan minta begitu, abaikan dan kabari kami.</p>
         </details>
         <details>
           <summary>Bisa dibatalkan atau refund?</summary>
