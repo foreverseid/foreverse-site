@@ -1,0 +1,14 @@
+# Header keamanan untuk berkas statis (pesan, selesai, tema, demo).
+# Respons dari worker.js memakai KEAMANAN di sana; dua-duanya dijaga sama oleh uji.mjs.
+/*
+  strict-transport-security: max-age=31536000; includeSubDomains
+  x-content-type-options: nosniff
+  x-frame-options: SAMEORIGIN
+  referrer-policy: strict-origin-when-cross-origin
+  permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+  content-security-policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com
+
+/pesan*
+  x-robots-tag: noindex, nofollow, noarchive
+/selesai*
+  x-robots-tag: noindex, nofollow, noarchive

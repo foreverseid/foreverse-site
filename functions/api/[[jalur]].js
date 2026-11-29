@@ -713,7 +713,8 @@ function bacaCookie(cookie, nama) {
   return m ? m[1] : "";
 }
 
-async function rapikanIsi(env, kode, badan, lamaIsi, tema) {
+/* diekspor juga untuk rekam/varian.mjs: data uji dibuat lewat aturan yang sama dengan pesanan sungguhan */
+export async function rapikanIsi(env, kode, badan, lamaIsi, tema) {
   const p = badan.isi || {};
   const skema = TEMA_SKEMA[tema] || TEMA_SKEMA.bait;
   const isi = {
@@ -1151,13 +1152,13 @@ function badanEmail(o) {
   <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8A8598;margin-bottom:24px">Foreverse</div>
   <p style="margin:0 0 6px;font-size:15px;color:#4E4A5E">Hai, Forevers!</p>
   <h1 style="margin:0 0 8px;font-size:22px;font-weight:600;line-height:1.3">Suratmu untuk ${dia} sudah jadi.</h1>
-  <p style="margin:0 0 6px;font-size:15px;line-height:1.6;color:#4E4A5E">Ada empat tautan di email ini. Yang pertama untuk dikirim ke ${dia}, sisanya untukmu sendiri.</p>
-  ${kotakEmail({ warna: "#C95A33", label: "1 · Untuk dikirim ke " + dia, judul: "Tautan surat", utama: true, tampilUrl: true,
-    isi: "Ini suratnya. Salin tautannya atau teruskan lewat chat ke " + dia + ".", url: t.surat, tombol: "Buka suratnya" })}
-  ${kotakEmail({ warna: "#C95A33", label: "2 · Pelengkap kiriman", judul: "Kode QR berbentuk hati atau amplop",
-    isi: "Gambar kode QR yang membuka surat yang sama. Bisa dikirim bersama tautannya, atau dicetak lalu diselipkan di kado.", url: t.qr, tombol: "Buat kode QR" })}
-  ${kotakEmail({ warna: "#3B3168", label: "3 · Hanya untuk kamu", judul: "Ubah isi surat",
-    isi: "Salah ketik atau mau ganti foto? Tautan ini bisa dipakai berkali-kali " + batasEdit + ". Alamat suratnya tidak berubah. Jangan dikirim ke " + dia + ", ya.", url: t.edit, tombol: "Ubah isi surat" })}
+  <p style="margin:0 0 6px;font-size:15px;line-height:1.6;color:#4E4A5E">Ada empat kotak di email ini. Dua yang pertama untuk dikirim ke ${dia}, sisanya untukmu sendiri.</p>
+  ${kotakEmail({ warna: "#C95A33", label: "1 · Untuk dikirim ke " + dia, judul: "Kode QR berbentuk hati", utama: true,
+    isi: "Cara paling manis mengirim suratnya. Simpan gambarnya (ada juga bentuk amplop), lalu kirim lewat chat atau cetak dan selipkan di kado. " + dia + " cukup memindainya dengan kamera HP.", url: t.qr, tombol: "Ambil kode QR" })}
+  ${kotakEmail({ warna: "#C95A33", label: "2 · Untuk dikirim ke " + dia, judul: "Tautan surat", tampilUrl: true,
+    isi: "Lebih praktis? Salin tautannya atau teruskan lewat chat ke " + dia + ". Isinya sama dengan kode QR di atas.", url: t.surat, tombol: "Buka suratnya" })}
+  ${kotakEmail({ warna: "#3B3168", label: "3 · Hanya untuk kamu", judul: "Ubah isi surat sendiri",
+    isi: "Salah ketik atau mau ganti foto? Ubah sendiri lewat tautan ini, tanpa perlu menghubungi kami. Bisa dipakai berkali-kali " + batasEdit + ", juga setelah suratnya kamu kirim. Tautan dan kode QR-nya tetap sama. Jangan dikirim ke " + dia + ", ya.", url: t.edit, tombol: "Ubah isi surat" })}
   ${kotakEmail({ warna: "#3B3168", label: "4 · Hanya untuk kamu", judul: "Masa simpan",
     isi: "Suratnya bisa dibuka " + sampai + ". Kami kirim pengingat " + HARI_PENGINGAT + " hari sebelum masanya habis, dan kamu bisa menambah masa simpannya kapan saja.", url: t.perpanjang, tombol: "Perpanjang masa simpan" })}
   <p style="margin:22px 2px 0;font-size:12.5px;line-height:1.7;color:#8A8598">
@@ -1170,9 +1171,9 @@ function teksEmail(o) {
   const t = tautanEmail(o), dia = o.penerima || "dia";
   return [
     "Hai, Forevers!", "", "Suratmu untuk " + dia + " sudah jadi.", "",
-    "1. TAUTAN SURAT (untuk dikirim ke " + dia + ")", t.surat, "",
-    "2. KODE QR berbentuk hati atau amplop (pelengkap kiriman)", t.qr, "",
-    "3. UBAH ISI SURAT (hanya untuk kamu, berlaku " + HARI_EDIT + " hari, jangan dikirim ke " + dia + ")", t.edit, "",
+    "1. KODE QR berbentuk hati atau amplop (untuk dikirim ke " + dia + ")", t.qr, "",
+    "2. TAUTAN SURAT (untuk dikirim ke " + dia + ", isinya sama)", t.surat, "",
+    "3. UBAH ISI SURAT SENDIRI (hanya untuk kamu, berlaku " + HARI_EDIT + " hari, jangan dikirim ke " + dia + ")", t.edit, "",
     "4. MASA SIMPAN (hanya untuk kamu): surat bisa dibuka " + (o.simpanSampai ? "sampai " + tglPanjang(o.simpanSampai) : "selama " + BULAN_SIMPAN + " bulan") + ". Perpanjang di sini:", t.perpanjang, "",
     "Kode pesanan " + o.kode + ". Ada kendala? Balas email ini."
   ].join("\n");

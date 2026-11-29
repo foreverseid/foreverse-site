@@ -13,11 +13,10 @@ export async function main(a){
     const u = new URL(r.request().url());
     if (u.pathname === "/api/status")
       return r.fulfill({ json:{ ok:true, status:"lunas", kode:KODE, penerima:"Amira", bisa_ingat:false } });
+    /* pustaka QR disajikan dari situs sendiri (/qrcode.min.js), jadi halaman ini
+       berjalan dengan CSP yang sama seperti di foreverse.id (sejak 29 Nov 2026 lewat _headers) */
     const res = await r.fetch({ url: SIM + u.pathname + u.search });
-    /* situs asli menyajikan halaman ini langsung dari Assets tanpa header CSP worker
-       (dicek dengan curl 28 Nov 2026), jadi pustaka QR dari cdnjs boleh dimuat */
-    const kepala = { ...res.headers() }; delete kepala["content-security-policy"];
-    return r.fulfill({ response:res, headers:kepala });
+    return r.fulfill({ response:res });
   });
   await page.goto("https://foreverse.id/selesai?kode=" + KODE, { waitUntil:"networkidle" });
   await page.evaluate(() => document.fonts.ready);
@@ -27,7 +26,7 @@ export async function main(a){
   await jeda(1600);
 
   a.bagian("qr");
-  await a.ketuk("#qrBuka", { tunggu:900 });
+  /* sejak 29 Nov 2026 kode QR berbentuk hati langsung tampil, disorot sebelum tautan */
   await page.locator("#qrKanvas").scrollIntoViewIfNeeded();
   await jeda(1400);
   for (const b of ["amplop", "sederhana", "hati"]){

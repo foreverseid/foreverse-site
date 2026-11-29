@@ -77,8 +77,10 @@ h1.judul{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,5.6vw,2
 .tbl-garis{background:transparent;color:var(--violet);border:1.5px solid var(--stone)}
 .tbl-garis:hover{background:var(--cream-lift)}
 
-#qr[hidden]{display:none}
-#qr{padding:14px;background:var(--cream);border-radius:14px;border:1px solid var(--stone);margin-top:14px;text-align:center}
+#qr{padding:14px 0 0;text-align:center}
+.kartu-qr{border-color:#F2C6CD;background:#FFF8F5}
+.aksi-satu{grid-template-columns:1fr}
+.qr-gagal{margin:10px 0 0;font-size:.88rem;color:#8C2B20}
 .qr-pilih{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
 .qr-pilih button{font:inherit;font-size:.86rem;padding:8px 14px;border-radius:999px;border:1.5px solid var(--stone);background:#fff;color:var(--ink);cursor:pointer;min-height:40px}
 .qr-pilih button[aria-pressed="true"]{border-color:var(--violet);background:var(--violet-tint);color:var(--violet);font-weight:600}
@@ -86,7 +88,6 @@ h1.judul{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,5.6vw,2
 #qr .aksi{justify-content:center;margin-top:12px}
 #qrSimpan{min-height:44px}
 .qr-cetak{margin:12px auto 0;max-width:340px;font-size:.84rem;line-height:1.55;color:var(--ink-soft)}
-.qr-buka{background:none;border:0;font:inherit;font-size:.86rem;color:var(--violet);cursor:pointer;padding:10px 0 0;text-decoration:underline;text-underline-offset:3px}
 
 .tip{margin:0;font-size:.86rem;color:var(--ink-soft);line-height:1.6}
 .tip + .tip{margin-top:8px}
@@ -125,10 +126,26 @@ h1.judul{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,5.6vw,2
       </svg>
     </div>
     <h1 class="judul">Suratnya sudah jadi.</h1>
-    <p class="lede">Tinggal kirim tautan di bawah ini ke <strong id="namaDia">dia</strong>.</p>
+    <p class="lede">Kirim ke <strong id="namaDia">dia</strong> dalam bentuk kode QR berbentuk hati, atau lewat tautannya. Dua-duanya membuka surat yang sama.</p>
+
+    <div class="kartu kartu-qr">
+      <h2>Kode QR untuk dia</h2>
+      <p class="tip">Simpan gambarnya, lalu kirim lewat chat atau cetak dan selipkan di kado. Dia cukup memindainya dengan kamera HP.</p>
+      <div id="qr">
+        <div class="qr-pilih" role="group" aria-label="Bentuk kode QR">
+          <button type="button" data-bentuk="hati" aria-pressed="true">Hati</button>
+          <button type="button" data-bentuk="amplop" aria-pressed="false">Amplop</button>
+          <button type="button" data-bentuk="sederhana" aria-pressed="false">Sederhana</button>
+        </div>
+        <canvas id="qrKanvas" width="1080" height="1080" aria-label="Kode QR menuju suratmu"></canvas>
+        <p class="qr-gagal" id="qrGagal" hidden>Kode QR belum bisa dibuat di perangkat ini. Pakai tautannya di bawah, ya.</p>
+        <div class="aksi aksi-satu"><button class="tbl tbl-lihat" id="qrSimpan" type="button">Simpan gambar QR</button></div>
+        <p class="qr-cetak">Mau dicetak? Pakai kertas foto, kartu ucapan, atau stiker, minimal 3×3 cm. Pindai dulu sekali sebelum diberikan.</p>
+      </div>
+    </div>
 
     <div class="kartu">
-      <h2>Tautan suratmu</h2>
+      <h2>Atau kirim tautannya</h2>
       <div class="tautan">
         <span id="tautanTeks"></span>
         <button class="salin" id="tblSalin" type="button">Salin</button>
@@ -138,25 +155,13 @@ h1.judul{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,5.6vw,2
           <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8 8 0 01-2.4-1.5 9 9 0 01-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6.3-.5v-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4a3 3 0 00-.9 2.2c0 1.3.9 2.5 1 2.7s1.9 2.9 4.6 4a15 15 0 001.5.6c.7.2 1.3.2 1.7.1.6-.1 1.8-.7 2-1.4s.2-1.3.2-1.4-.2-.2-.4-.3zM12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1112 20.2z"/></svg>
           Kirim lewat WhatsApp
         </a>
-        <a class="tbl tbl-lihat" id="tblLihat" target="_blank" rel="noopener">Lihat dulu suratnya</a>
-      </div>
-      <button class="qr-buka" id="qrBuka" type="button">Tampilkan kode QR</button>
-      <div id="qr" hidden>
-        <div class="qr-pilih" role="group" aria-label="Bentuk kode QR">
-          <button type="button" data-bentuk="hati" aria-pressed="true">Hati</button>
-          <button type="button" data-bentuk="amplop" aria-pressed="false">Amplop</button>
-          <button type="button" data-bentuk="sederhana" aria-pressed="false">Sederhana</button>
-        </div>
-        <canvas id="qrKanvas" width="1080" height="1080" aria-label="Kode QR menuju suratmu"></canvas>
-        <div class="aksi"><button class="tbl" id="qrSimpan" type="button">Simpan gambar</button></div>
-        <p class="qr-cetak">Mau dikasih langsung? Gambarnya bisa kamu <b>cetak</b> sendiri di kertas foto, kartu ucapan, atau stiker, lalu selipkan di kado. Cetak minimal 3×3 cm supaya mudah dipindai, dan pindai dulu sekali sebelum diberikan.</p>
-        <p class="tip" style="margin-top:10px">Kirim gambarnya bersama tautan, atau cetak dan selipkan di kado. Dia tinggal memindainya dengan kamera HP.</p>
+        <a class="tbl tbl-garis" id="tblLihat" target="_blank" rel="noopener">Lihat dulu suratnya</a>
       </div>
     </div>
 
     <div class="kartu" id="kartuEdit">
-      <h2>Kalau mau diubah</h2>
-      <p class="tip">Ada salah ketik atau mau ganti foto? Pakai tautan ini. Tautannya khusus untukmu, berlaku 3 hari, dan boleh dipakai berkali-kali. Tautan suratnya tidak berubah.</p>
+      <h2>Ubah sendiri, kapan saja dalam 3 hari</h2>
+      <p class="tip">Ada salah ketik, foto yang ketukar, atau kalimat yang mau diganti? Ubah sendiri lewat tautan ini, tanpa perlu menghubungi kami. Boleh berkali-kali, juga setelah suratnya kamu kirim. Tautan surat dan kode QR-nya tetap sama.</p>
       <p class="tip">Suratnya bisa dibuka selama 2 bulan, dan bisa diperpanjang kapan saja lewat tautan edit atau email pengingat (14 hari sebelum masanya habis).</p>
       <div class="tautan" style="margin-top:12px">
         <span id="editTeks"></span>
@@ -279,7 +284,7 @@ h1.judul{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,5.6vw,2
       $("tblEdit").href = edit;
     }else{
       $("kartuEdit").innerHTML =
-        '<h2>Kalau mau diubah</h2>' +
+        '<h2>Ubah sendiri, kapan saja dalam 3 hari</h2>' +
         '<p class="tip">Tautan untuk mengubah isi surat sudah kami kirim ke emailmu, berlaku 3 hari. ' +
         'Tautan itu tidak kami tampilkan di sini karena halaman ini bisa terbuka di HP siapa saja yang memegang tautan suratnya.</p>';
     }
@@ -310,32 +315,29 @@ h1.judul{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,5.6vw,2
   salinKe($("tblSalinEdit"), function(){ return $("editTeks").textContent; });
 
   /* ── kode QR bergaya Foreverse ──
-     Dibuat di HP-mu sendiri, tidak dikirim ke mana-mana. Pustaka qrcodejs hanya
+     Dibuat di HP-mu sendiri, tidak dikirim ke mana-mana. Pustaka qrcode-generator hanya
      dipakai untuk menghitung pola titiknya (koreksi galat tingkat H, tahan
      ±30% tertutup); gambarnya digambar sendiri di kanvas. Kode QR selalu
      berada di kartu putih dengan tepi diam 4 modul supaya tetap terbaca. */
   var QR = { pola:null, n:0, bentuk:"hati" };
   function siapkanQr(tautan){
-    function bukaQr(){
-      var kotak = $("qr");
-      kotak.hidden = false; $("qrBuka").textContent = "Sembunyikan kode QR";
-      if(QR.pola){ gambarQr(); return; }
-      var s = document.createElement("script");
-      s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
-      s.onload = function(){
-        var tamp = document.createElement("div");
-        var q = new QRCode(tamp, { text: tautan, width: 64, height: 64, correctLevel: QRCode.CorrectLevel.H });
-        var m = q._oQRCode, n = m.getModuleCount(), pola = [];
-        for(var r=0;r<n;r++){ pola[r]=[]; for(var c=0;c<n;c++) pola[r][c]=m.isDark(r,c); }
+    function gagalQr(){ $("qrKanvas").hidden = true; $("qrSimpan").hidden = true; $("qrGagal").hidden = false; }
+    function buatPola(){
+      try{
+        var q = qrcode(0, "H"); q.addData(tautan); q.make();
+        var n = q.getModuleCount(), pola = [];
+        for(var r=0;r<n;r++){ pola[r]=[]; for(var c=0;c<n;c++) pola[r][c]=q.isDark(r,c); }
         QR.pola = pola; QR.n = n; gambarQr();
-      };
-      s.onerror = function(){ kotak.textContent = "Kode QR tidak bisa dimuat. Pakai tautannya saja, ya."; };
+      }catch(_){ gagalQr(); }
+    }
+    if(window.qrcode) buatPola();
+    else{
+      /* pustaka disajikan dari situs sendiri (aturan CSP menolak skrip dari luar) */
+      var s = document.createElement("script");
+      s.src = "/qrcode.min.js";
+      s.onload = buatPola; s.onerror = gagalQr;
       document.head.appendChild(s);
     }
-    $("qrBuka").addEventListener("click", function(){
-      if(!$("qr").hidden){ $("qr").hidden = true; this.textContent = "Tampilkan kode QR"; return; }
-      bukaQr();
-    });
     document.querySelector(".qr-pilih").addEventListener("click", function(e){
       var t = e.target.closest("[data-bentuk]"); if(!t) return;
       QR.bentuk = t.dataset.bentuk;
@@ -356,7 +358,7 @@ h1.judul{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,5.6vw,2
         setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
       }, "image/png");
     });
-    if(location.hash === "#qr") bukaQr();
+    if(location.hash === "#qr") setTimeout(function(){ document.querySelector(".kartu-qr").scrollIntoView({ block:"start" }); }, 60);
   }
 
   function jalurHati(x, cx, cy, w){

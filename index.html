@@ -10,7 +10,7 @@
 <meta property="og:locale" content="id_ID">
 <meta property="og:url" content="https://foreverse.id">
 <meta property="og:title" content="Foreverse · Surat Digital untuk Orang yang Kamu Sayang">
-<meta property="og:description" content="Surat digital yang bisa dimainkan. Isi sendiri, bayar lewat QRIS, tautannya langsung jadi.">
+<meta property="og:description" content="Surat digital yang bisa dimainkan. Dikirim lewat kode QR berbentuk hati, dan isinya bisa kamu ubah sendiri.">
 <meta property="og:image" content="https://foreverse.id/og-beranda.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -512,6 +512,21 @@ body:not([data-hal-aktif="beranda"]) .hal-atas{padding-top:clamp(40px,6vw,64px)}
 /* hero: langkah mini & jaminan */
 .jamin{margin-top:16px;font-size:13px;color:var(--ink-faint)}
 /* fitur */
+.unggul{display:grid;gap:14px;margin-top:36px;grid-template-columns:1fr}
+@media (min-width:860px){ .unggul{grid-template-columns:1.05fr 1fr} .unggul .u-qr{grid-row:span 2} }
+.unggul>div{background:var(--paper);border:1px solid var(--stone);border-radius:22px;padding:clamp(20px,3.4vw,28px)}
+.unggul h3{font-size:19px;line-height:1.3}
+.unggul p{margin-top:8px;font-size:14.5px;color:var(--ink-soft);line-height:1.6}
+.u-qr{background:linear-gradient(180deg,#FFF8F5,var(--paper)) !important;border-color:#F2C6CD !important;text-align:center}
+.u-qr img{display:block;width:min(100%,300px);height:auto;margin:0 auto 14px;border-radius:18px}
+.u-qr .kecil{margin-top:10px;font-size:13px;color:var(--ink-faint)}
+.u-typo{margin-top:14px;display:flex;flex-direction:column;gap:6px;font-family:var(--serif);font-size:16px}
+.u-typo s{color:var(--ink-faint);text-decoration-color:var(--coral);text-decoration-thickness:2px}
+.u-typo span{color:var(--violet)}
+.u-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;font-size:14.5px;color:var(--ink-soft)}
+.u-list li{padding-left:22px;position:relative;line-height:1.5}
+.u-list li::before{content:"";position:absolute;left:4px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--coral)}
+.tm-plus{margin-top:18px;font-size:14px;line-height:1.6;color:var(--violet-deep);background:var(--violet-tint);border-radius:14px;padding:12px 14px}
 .fitur{display:grid;gap:14px;margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .fitur div{background:var(--paper);border:1px solid var(--stone);border-radius:20px;padding:22px}
 .fitur .e{font-size:24px}
@@ -831,12 +846,12 @@ body[data-hal-aktif="tema"] .fv-wa{display:none}
       <div>
         <span class="eyebrow">Surat digital yang bisa dimainkan</span>
         <h1>Bukan sekadar dibaca. <em>Dia ikut memainkannya.</em></h1>
-        <p class="hero-sub">Pesan dan foto kalian disimpan di dalam permainan kecil yang dia buka pelan-pelan, sampai suratmu muncul di akhir. Cukup <span data-v="harga">Rp15.000</span>, jadi dalam 5 menit, tinggal kirim tautannya.</p>
+        <p class="hero-sub">Pesan dan foto kalian disimpan di dalam permainan kecil yang dia buka pelan-pelan, sampai suratmu muncul di akhir. Cukup <span data-v="harga">Rp15.000</span>, jadi dalam 5 menit, tinggal kirim kode QR berbentuk hatinya.</p>
         <div class="hero-cta">
           <a href="/template" class="btn btn-main" data-rute>Mulai buat surat</a>
           <a href="/#contoh" class="btn btn-ghost" data-rute>Coba contohnya</a>
         </div>
-        <p class="jamin">Tanpa login · Lihat hasilnya dulu · Bayar paling akhir</p>
+        <p class="jamin">Tanpa login · Lihat hasilnya dulu · Kode QR berbentuk hati · Bisa diubah sendiri</p>
       </div>
 
       <div class="scene" aria-hidden="true">
@@ -884,6 +899,40 @@ body[data-hal-aktif="tema"] .fv-wa{display:none}
     </div>
   </section>
 
+
+  <!-- ═════ KEUNGGULAN: QR, ubah sendiri, dia ikut main ═════ -->
+  <section data-hal="beranda" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Yang bikin beda</span>
+        <h2>Dikasih lewat kode QR berbentuk hati.</h2>
+        <p class="lede">Bukan sekadar tautan di chat. Setiap surat dapat kode QR berbentuk hati atau amplop. Kirim sebagai gambar, atau cetak dan selipkan di buket. Tautannya tetap ada kalau lebih praktis.</p>
+      </div>
+      <div class="unggul">
+        <div class="u-qr">
+          <img src="/qr-contoh-hati.webp" width="560" height="560" alt="Contoh kode QR berbentuk hati dari Foreverse" loading="lazy">
+          <h3>Coba pindai pakai kamera HP-mu.</h3>
+          <p>Kode ini membuka contoh surat Selamanya. Punyamu nanti membuka surat kalian sendiri.</p>
+          <p class="kecil">Ada bentuk hati, amplop, dan yang sederhana. Bisa dicetak minimal 3×3 cm.</p>
+        </div>
+        <div>
+          <h3>Salah ketik? Ubah sendiri.</h3>
+          <p>Selama <span data-v="masaEdit">3 hari</span> setelah bayar, kalimat, foto, dan lagu bisa kamu ganti lewat tautan edit pribadi. Tanpa chat admin, berkali-kali, juga setelah suratnya terkirim. Tautan dan kode QR-nya tetap sama.</p>
+          <div class="u-typo" aria-hidden="true"><s>Selamat ulang taun, sayang</s><span>Selamat ulang tahun, sayang</span></div>
+        </div>
+        <div>
+          <h3>Dia ikut main, lalu bisa membalas.</h3>
+          <ul class="u-list">
+            <li>Game di tiap tema, isinya kalimatmu sendiri</li>
+            <li>Kunci PIN, pertanyaan rahasia, atau kunci waktu tepat jam 00.00</li>
+            <li>Email darimu saat suratnya pertama kali dibuka</li>
+            <li>Balasan darinya masuk ke emailmu</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ═════ MOMEN → TEMA ═════ -->
   <section id="momen" data-hal="template" class="katalog">
     <div class="wrap">
@@ -916,6 +965,7 @@ body[data-hal-aktif="tema"] .fv-wa{display:none}
           <div class="chips" id="tmIsi"></div>
           <p class="lbl">Urutannya:</p>
           <ol class="flow" id="tmAlur"></ol>
+          <p class="tm-plus">Termasuk: kode QR berbentuk hati · ubah sendiri <span data-v="masaEdit">3 hari</span> · kunci PIN atau kunci waktu · balasan dari dia</p>
           <p class="pv-fine">Nama dan pesan di contoh ini cuma karangan (Amira &amp; Adriel). Punyamu nanti berisi foto dan cerita kalian sendiri.</p>
         </div>
       </div>
@@ -959,7 +1009,7 @@ body[data-hal-aktif="tema"] .fv-wa{display:none}
         <div class="step"><span class="n">1</span><h3>Pilih temanya</h3><p>Mainkan contohnya dulu. Tidak perlu daftar akun.</p></div>
         <div class="step"><span class="n">2</span><h3>Tulis pesan dan pilih foto</h3><p>Tambahkan lagu kalian kalau mau. Hasilnya langsung kelihatan, persis seperti yang kamu tulis.</p></div>
         <div class="step"><span class="n">3</span><h3>Bayar <span data-v="harga">Rp15.000</span></h3><p>Lewat QRIS, OVO, atau LinkAja, ditambah biaya transaksi <span data-v="biaya">Rp1.110</span>. Rinciannya kelihatan sebelum kamu bayar.</p></div>
-        <div class="step"><span class="n">4</span><h3>Kirim ke dia</h3><p>Tautannya langsung muncul di layar dan masuk ke emailmu, lengkap dengan kode QR berbentuk hati. Kirim sekarang, atau simpan sampai waktunya pas.</p></div>
+        <div class="step"><span class="n">4</span><h3>Kirim ke dia</h3><p>Kode QR berbentuk hati dan tautannya langsung muncul di layar dan masuk ke emailmu. Kirim sekarang, atau simpan sampai waktunya pas. Masih bisa kamu ubah sendiri <span data-v="masaEdit">3 hari</span>.</p></div>
       </div>
       <div class="price" id="harga">
         <div class="left">
@@ -991,9 +1041,9 @@ body[data-hal-aktif="tema"] .fv-wa{display:none}
         <div><span class="e">👀</span><h3>Lihat dulu, baru bayar</h3><p>Suratmu tampil utuh dengan isianmu sendiri. Tidak ada kejutan: yang kamu lihat, itu yang dia terima.</p></div>
         <div><span class="e">🎮</span><h3>Tulisanmu jadi permainan</h3><p>Janji, alasan, dan hal-hal kecil yang kamu tulis muncul di dalam permainannya, bukan cuma di surat akhir.</p></div>
         <div><span class="e">🎵</span><h3>Lagu kalian sendiri</h3><p>Unggah MP3 atau M4A, lalu pilih bagian lagunya. Kalau tidak diisi, yang diputar kotak musik bawaan.</p></div>
-        <div><span class="e">💌</span><h3>Tautan + QR berbentuk hati</h3><p>Kirim lewat chat, atau cetak kode QR-nya dan selipkan di buket atau kado fisik.</p></div>
+        <div><span class="e">💌</span><h3>Kode QR berbentuk hati</h3><p>Atau berbentuk amplop. Kirim gambarnya lewat chat, atau cetak dan selipkan di buket. Tautannya juga ada.</p></div>
         <div><span class="e">🔐</span><h3>Kunci pembuka</h3><p>PIN, pertanyaan rahasia, atau tanggal kalian. Bisa juga pakai kunci waktu supaya suratnya baru terbuka tepat jam 00.00.</p></div>
-        <div><span class="e">✏️</span><h3>Ubah sendiri <span data-v="masaEdit">3 hari</span></h3><p>Salah ketik atau mau ganti foto? Pakai tautan edit pribadimu, tanpa login, sebanyak yang kamu mau.</p></div>
+        <div><span class="e">✏️</span><h3>Ubah sendiri <span data-v="masaEdit">3 hari</span></h3><p>Salah ketik atau mau ganti foto? Ubah sendiri lewat tautan edit pribadimu, tanpa login dan tanpa chat admin, sebanyak yang kamu mau.</p></div>
       </div>
     </div>
   </section>
@@ -1092,7 +1142,7 @@ body[data-hal-aktif="tema"] .fv-wa{display:none}
         </details>
         <details class="utama">
           <summary>Kalau ada yang mau diubah setelah jadi?</summary>
-          <p>Kamu dapat tautan edit pribadi yang berlaku <span data-v="masaEdit">3 hari</span> sejak dibayar. Typo, foto yang ketukar, atau kalimat yang mau diganti bisa kamu ubah sendiri, berkali-kali.</p>
+          <p>Kamu dapat tautan edit pribadi yang berlaku <span data-v="masaEdit">3 hari</span> sejak dibayar. Typo, foto yang ketukar, atau kalimat yang mau diganti bisa kamu ubah sendiri, berkali-kali, juga setelah suratnya terkirim. Tautan dan kode QR-nya tidak berubah.</p>
         </details>
         <details>
           <summary>Pesanku bakal diubah?</summary>

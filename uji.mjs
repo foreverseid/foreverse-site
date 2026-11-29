@@ -2339,14 +2339,15 @@ await uji("formulir: contoh musik bawaan memakai nada & tempo yang sama dengan m
   harus(/id="cobaMusik"/.test(ps), "tombol dengarkan musik bawaan");
 });
 
-await uji("email surat jadi: empat tautan berlabel (untuk dia / hanya untuk kamu), tanggal, dan versi teks", async () => {
+await uji("email surat jadi: kode QR disorot dulu, empat tautan berlabel (untuk dia / hanya untuk kamu), tanggal, dan versi teks", async () => {
   const L = await buatLingkungan();
   const p = await lunaskan(L);
   const e = L.catatan.email[0];
   const b = { token: p.token };
   for (const u of ["/s/" + p.kode, "/selesai?kode=" + p.kode + "#qr", "/edit/" + b.token, "/perpanjang/" + b.token])
     harus(e.html.includes(u) && e.text.includes(u), "tautan " + u);
-  harus(/1 · Untuk dikirim ke /.test(e.html) && /2 · Pelengkap kiriman/.test(e.html) && (e.html.match(/Hanya untuk kamu/g) || []).length === 2, "label tiap tautan");
+  harus((e.html.match(/· Untuk dikirim ke /g) || []).length === 2 && (e.html.match(/Hanya untuk kamu/g) || []).length === 2, "label tiap tautan");
+  harus(e.html.indexOf("#qr") < e.html.indexOf("/s/" + p.kode) && e.text.indexOf("#qr") < e.text.indexOf("/s/" + p.kode), "kode QR berbentuk hati disorot lebih dulu");
   harus(e.html.indexOf("/s/" + p.kode) < e.html.indexOf("/edit/" + b.token), "tautan surat lebih dulu daripada tautan edit");
   harus(/sampai <strong>\d+ \w+ \d{4}<\/strong>/.test(e.html), "tanggal batas tertulis");
   harus(!/—|nggak|\bgak\b/.test(e.html + e.text), "aturan teks Foreverse");
@@ -2762,6 +2763,25 @@ await uji("A7 Garis Finis: pilihan pelari tanpa kata jenis kelamin, nama hanya d
   harus(d.includes('"labelPelari"'), "nama contoh hanya di data demo");
   const { TEMA_SKEMA } = await import("./functions/api/[[jalur]].js").catch(() => ({}));
   harus(!/labelPelari/.test(await readFile("functions/api/[[jalur]].js", "utf8")), "API tidak pernah menerima labelPelari dari pembeli");
+});
+await uji("Kode QR di halaman selesai: pustaka dari situs sendiri (lolos CSP), langsung tampil, disorot sebelum tautan", async () => {
+  const h = await readFile("selesai.html", "utf8"), w = await readFile("worker.js", "utf8");
+  harus(!/src\s*=\s*["']https?:\/\//.test(h), "tidak ada skrip dari domain luar (CSP hanya mengizinkan 'self')");
+  harus(h.includes('"/qrcode.min.js"') && (await readFile("qrcode.min.js", "utf8")).includes("MIT license"), "pustaka QR lokal + lisensi");
+  harus(/script-src 'self'/.test(w), "CSP tetap ketat");
+  harus(!/<div id="qr" hidden/.test(h) && !h.includes("qrBuka"), "QR tidak lagi disembunyikan di balik tombol");
+  harus(h.indexOf('class="kartu kartu-qr"') < h.indexOf('id="tautanTeks"'), "kartu QR sebelum tautan");
+  const i = await readFile("index.html", "utf8");
+  harus(i.includes("/qr-contoh-hati.webp") && i.includes("Salah ketik? Ubah sendiri."), "beranda menyorot QR dan ubah sendiri");
+});
+await uji("Header keamanan juga terpasang di berkas statis (_headers sama dengan KEAMANAN di worker.js)", async () => {
+  const w = await readFile("worker.js", "utf8"), h = await readFile("_headers", "utf8");
+  const blok = w.slice(w.indexOf("const KEAMANAN = {"), w.indexOf("};", w.indexOf("const KEAMANAN = {")));
+  const pasang = [...blok.matchAll(/"([a-z-]+)":\s*"([^"]+)"/g)];
+  harus(pasang.length >= 6, "KEAMANAN terbaca");
+  for (const [, k, v] of pasang) harus(h.includes("  " + k + ": " + v + "\n"), "_headers memuat " + k);
+  harus(h.startsWith("#") && /\n\/\*\n/.test(h), "aturan untuk semua jalur");
+  harus(!/(^|\n)_headers/.test(await readFile(".assetsignore", "utf8")), "_headers ikut terunggah");
 });
 await uji("Nama pembeli tidak bisa menyisipkan HTML ke halaman surat", async () => {
   const api = await import("./functions/api/[[jalur]].js");
