@@ -126,7 +126,7 @@ h1.judul{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,5.6vw,2
       </svg>
     </div>
     <h1 class="judul">Suratnya sudah jadi.</h1>
-    <p class="lede">Kirim ke <strong id="namaDia">dia</strong> dalam bentuk kode QR berbentuk hati, atau lewat tautannya. Dua-duanya membuka surat yang sama.</p>
+    <p class="lede">Kirim ke <strong id="namaDia">dia</strong> lewat kode QR (bentuknya bisa kamu pilih di bawah) atau lewat tautannya. Dua-duanya membuka surat yang sama.</p>
 
     <div class="kartu kartu-qr">
       <h2>Kode QR untuk dia</h2>
@@ -160,7 +160,7 @@ h1.judul{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,5.6vw,2
     </div>
 
     <div class="kartu" id="kartuEdit">
-      <h2>Ubah sendiri, kapan saja dalam 3 hari</h2>
+      <h2>Ubah sendiri selama 3 hari</h2>
       <p class="tip">Ada salah ketik, foto yang ketukar, atau kalimat yang mau diganti? Ubah sendiri lewat tautan ini, tanpa perlu menghubungi kami. Boleh berkali-kali, juga setelah suratnya kamu kirim. Tautan surat dan kode QR-nya tetap sama.</p>
       <p class="tip">Suratnya bisa dibuka selama 2 bulan, dan bisa diperpanjang kapan saja lewat tautan edit atau email pengingat (14 hari sebelum masanya habis).</p>
       <div class="tautan" style="margin-top:12px">
@@ -284,7 +284,7 @@ h1.judul{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,5.6vw,2
       $("tblEdit").href = edit;
     }else{
       $("kartuEdit").innerHTML =
-        '<h2>Ubah sendiri, kapan saja dalam 3 hari</h2>' +
+        '<h2>Ubah sendiri selama 3 hari</h2>' +
         '<p class="tip">Tautan untuk mengubah isi surat sudah kami kirim ke emailmu, berlaku 3 hari. ' +
         'Tautan itu tidak kami tampilkan di sini karena halaman ini bisa terbuka di HP siapa saja yang memegang tautan suratnya.</p>';
     }

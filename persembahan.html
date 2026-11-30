@@ -445,7 +445,7 @@ function label(t){ $('#labelK').textContent=t; }
 (function(){
   var bk=$('#buku'), sp=$('#sampulB'), pb=$('#panahB'), siap=false, buka=false, ry=0;
   $('#jenisB').textContent=JENIS; $('#olehB').textContent=PENERIMA; $('#thnB').textContent='PROGRAM '+JENJANG+(TGL?' · '+TGL.getFullYear():'');
-  $('#isiB').textContent='Untuk '+PENERIMA+', yang tidak berhenti walau berkali-kali ingin.';
+  $('#isiB').textContent='Untuk '+PENERIMA+', yang tidak berhenti walau berkali-kali ingin menyerah.';
   bk.addEventListener('click',function(){ if(siap) return; siap=true; ac(); MU.play(); SFX.tutup(); buzz(12); bk.classList.add('lurus'); pb.classList.add('tampil');
     petunjuk('Bukunya sudah dijilid. <b>Buka sampulnya: seret ke kiri ←</b>'); });
   seret(sp,{

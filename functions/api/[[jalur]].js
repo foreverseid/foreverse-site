@@ -1153,8 +1153,8 @@ function badanEmail(o) {
   <p style="margin:0 0 6px;font-size:15px;color:#4E4A5E">Hai, Forevers!</p>
   <h1 style="margin:0 0 8px;font-size:22px;font-weight:600;line-height:1.3">Suratmu untuk ${dia} sudah jadi.</h1>
   <p style="margin:0 0 6px;font-size:15px;line-height:1.6;color:#4E4A5E">Ada empat kotak di email ini. Dua yang pertama untuk dikirim ke ${dia}, sisanya untukmu sendiri.</p>
-  ${kotakEmail({ warna: "#C95A33", label: "1 · Untuk dikirim ke " + dia, judul: "Kode QR berbentuk hati", utama: true,
-    isi: "Cara paling manis mengirim suratnya. Simpan gambarnya (ada juga bentuk amplop), lalu kirim lewat chat atau cetak dan selipkan di kado. " + dia + " cukup memindainya dengan kamera HP.", url: t.qr, tombol: "Ambil kode QR" })}
+  ${kotakEmail({ warna: "#C95A33", label: "1 · Untuk dikirim ke " + dia, judul: "Kode QR untuk " + dia, utama: true,
+    isi: "Cara paling manis mengirim suratnya. Pilih bentuknya (hati, amplop, atau sederhana), simpan gambarnya, lalu kirim lewat chat atau cetak dan selipkan di kado. " + dia + " cukup memindainya dengan kamera HP.", url: t.qr, tombol: "Ambil kode QR" })}
   ${kotakEmail({ warna: "#C95A33", label: "2 · Untuk dikirim ke " + dia, judul: "Tautan surat", tampilUrl: true,
     isi: "Lebih praktis? Salin tautannya atau teruskan lewat chat ke " + dia + ". Isinya sama dengan kode QR di atas.", url: t.surat, tombol: "Buka suratnya" })}
   ${kotakEmail({ warna: "#3B3168", label: "3 · Hanya untuk kamu", judul: "Ubah isi surat sendiri",
@@ -1171,7 +1171,7 @@ function teksEmail(o) {
   const t = tautanEmail(o), dia = o.penerima || "dia";
   return [
     "Hai, Forevers!", "", "Suratmu untuk " + dia + " sudah jadi.", "",
-    "1. KODE QR berbentuk hati atau amplop (untuk dikirim ke " + dia + ")", t.qr, "",
+    "1. KODE QR, pilih bentuk hati, amplop, atau sederhana (untuk dikirim ke " + dia + ")", t.qr, "",
     "2. TAUTAN SURAT (untuk dikirim ke " + dia + ", isinya sama)", t.surat, "",
     "3. UBAH ISI SURAT SENDIRI (hanya untuk kamu, berlaku " + HARI_EDIT + " hari, jangan dikirim ke " + dia + ")", t.edit, "",
     "4. MASA SIMPAN (hanya untuk kamu): surat bisa dibuka " + (o.simpanSampai ? "sampai " + tglPanjang(o.simpanSampai) : "selama " + BULAN_SIMPAN + " bulan") + ". Perpanjang di sini:", t.perpanjang, "",

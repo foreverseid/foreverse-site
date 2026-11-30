@@ -555,7 +555,7 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
   function loop(t){ var dt=Math.min(.05,(t-lalu)/1000); lalu=t; waktu+=dt;
     var mengalir=tuang && !beres && !tumpah && miring>.27; gelombang+=((mengalir?1:0)-gelombang)*Math.min(1,dt*(mengalir?6:2.5));
     if(tuang && !beres && !tumpah){ var laju=Math.max(0,(miring-.27)/.73); level+=laju*.42*dt; if(laju>0 && Math.random()<.25) SFX.tuang();
-      if(level>1.05){ tumpah=true; SFX.salah(); buzz(40); petunjuk('Tumpah! <b>Lepaskan</b>, lalu coba lagi dengan lebih pelan.'); } }
+      if(level>1.05){ tumpah=true; SFX.salah(); buzz(40); petunjuk('Tumpah! <b>Lepaskan</b>, lalu coba lagi. Lepas sebelum lewat garis.'); } }
     if(!tuang && !beres) atur(); isi(); aliran(dt); if(kini===1) requestAnimationFrame(loop); }
   MASUK[1]=function(){ atur(); lalu=performance.now(); requestAnimationFrame(loop);
     petunjuk('<b>Geser pancinya ke kanan</b> untuk memiringkannya. Lepas saat cokelatnya sudah di antara dua garis emas.'); };

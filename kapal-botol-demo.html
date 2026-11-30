@@ -689,7 +689,7 @@ function berikut(){ tandai(tahapKe+1); ke(URUT[URUT.indexOf(kini)+1]); }
   if(!String(D.rahasia||'').trim()) return;
   var tinta=$('#tinta'), len=$('#lentera'), wadah=$('#rahasiaWadah'), beres=false, kata=[], kena=0;
   String(D.rahasia).split(/(\s+)/).forEach(function(w){ if(/^\s+$/.test(w)||!w){ tinta.appendChild(document.createTextNode(w)); return; } var k=el('span','kata',w); tinta.appendChild(k); kata.push(k); });
-  MASUK.s5=function(){ petunjuk('Kertasnya kelihatan kosong. <b>Dekatkan lenteranya</b>, geser pelan di atas tulisan.'); };
+  MASUK.s5=function(){ petunjuk('Kertasnya kelihatan kosong. <b>Dekatkan lenteranya</b>, geser di atas tulisannya.'); };
   var lx=0, ly=0;
   seret(len,{
     boleh:function(){ return !beres; },
