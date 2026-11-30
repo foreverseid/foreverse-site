@@ -638,6 +638,16 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
       judul:"Tiga kenangan di dalam kapsul",
       jelas:"Terbuka satu per satu tiap kali dia berhasil mengambil kapsul dengan capitnya. Tulis momen kecil yang cuma kalian berdua tahu.",
       contoh:["Waktu kita kehujanan dan malah ketawa", "Malam kita begadang ngobrol sampai subuh", "Hari kamu pertama kali masak buat aku"],
+      galat:"Bagian ini belum diisi." },
+    "balon-huruf": { kunci:"pita", id:"pitaB", n:3, batas:70, label:"Kartu",
+      judul:"Tiga kartu harapan di dalam balon",
+      jelas:"Jatuh satu per satu tiap kali dia menusuk balon dengan jarum. Tulis harapanmu untuk umurnya yang baru.",
+      contoh:["Semoga tahun ini kamu lebih sering tidur cukup", "Semoga kerjaanmu bikin kamu betah", "Semoga kita jadi liburan berdua"],
+      galat:"Bagian ini belum diisi." },
+    "kapsul-waktu": { kunci:"temuan", id:"temuanB", n:3, batas:70, label:"Catatan",
+      judul:"Tiga catatan yang terkubur",
+      jelas:"Terbaca satu per satu tiap kali detektornya menemukan wadah di dalam tanah. Tulis hal yang mau kamu bilang di umurnya yang baru.",
+      contoh:["Kamu masih orang paling sabar yang aku kenal", "Aku masih simpan tiket pertama kita", "Tahun ini kita jadi liburan yang kamu mau"],
       galat:"Bagian ini belum diisi." }
   };
   function blokTambahan(tema){ var t = TAMBAHAN[tema]; if(!t) return "";
@@ -661,6 +671,8 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
      setelah data edit datang. */
   var TEMA_INFO = {
     "bait":              { nama:"Bait",              nfoto:4, foto:"TTRR", mesin:"/surat.html",             momen:"birthday" },
+    "kapsul-waktu": { nama:"Kapsul Waktu", nfoto:4, foto:"RTTR", mesin:"/kapsul-waktu.html", momen:"birthday" },
+    "balon-huruf": { nama:"Balon Huruf", nfoto:4, foto:"TRTR", mesin:"/balon-huruf.html", momen:"birthday" },
     "kado-riang":        { nama:"Kado Riang",        nfoto:5, foto:"TTTTR", mesin:"/kado-riang.html",        momen:"birthday" },
     "langit-harapan":    { nama:"Langit Harapan",    nfoto:4, foto:"TTTR", mesin:"/langit-harapan.html",    momen:"birthday" },
     "kapal-botol":       { nama:"Kapal dalam Botol", nfoto:4, foto:"RTRT", mesin:"/kapal-botol.html", momen:"anniversary" },
@@ -872,6 +884,8 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
     "sampai-ketemu": { nada:[64,67,71,76,74,71,72,69,65,69,72,77,76,72,74,71,67,71,74,79,77,74,72,71], jeda:0.44, gema:2 },
     "bangku-belakang": { nada:[72,72,79,79,81,81,79,77,77,76,76,74,74,72,79,79,77,77,76,76,74,79,79,77], jeda:0.28, gema:1.0 },
     "mesin-capit": { nada:[76,79,84,79,76,72,74,77,81,77,74,71,72,76,79,84,88,84,79,76,74,77,79,83], jeda:0.2, gema:0.8 },
+    "balon-huruf": { nada:[67,71,74,79,78,74,76,72,69,72,76,81,79,76,74,71,67,71,74,76,74,72,71,69], jeda:0.3, gema:1.2 },
+    "kapsul-waktu": { nada:[62,66,69,74,73,69,71,66,64,67,71,74,76,74,71,69,66,69,71,74,69,66,64,62], jeda:0.42, gema:1.8 },
     "koper":          { nada:[64,69,73,76,73,69,66,71,74,78,74,71,69,73,76,81,76,73,71,74,78,74,71,69], jeda:.36, gema:1.4 },
     "herbarium":      { nada:[65,72,77,69,72,77,62,69,74,65,69,74,58,65,70,62,65,74,60,67,72,64,67,76], jeda:.4, gema:1.4 }
   };
@@ -1413,6 +1427,10 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
       html = "";
     } else if(tema === "mesin-capit"){
       html = "";
+    } else if(tema === "balon-huruf"){
+      html = "";
+    } else if(tema === "kapsul-waktu"){
+      html = "";
     } else if(tema === "herbarium"){
       var contohKg = ["Kamu berani bilang tidak, walau lagi takut.", "Kamu selalu ingat hal kecil soal orang lain.", "Kamu jatuh, terus bangun lagi tanpa banyak drama."];
       html = '<h2><span class="n">5</span> Tiga hal yang kamu kagumi darinya</h2>' +
@@ -1687,7 +1705,7 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
       penutup: $("penutup").value };
     return { rahasia: $("rahasia").value };
   }
-  var TANPA_KHUSUS = ["radio", "sulam", "persembahan", "studio", "prosesi", "meja-dua", "payung", "tumpeng", "pengumuman", "bubur", "titipan", "tanaman", "cangkir", "bekal", "jemuran", "pesawat", "kunci-cadangan", "seserahan", "lukis", "selamanya", "sampai-ketemu", "bangku-belakang", "mesin-capit"];
+  var TANPA_KHUSUS = ["radio", "sulam", "persembahan", "studio", "prosesi", "meja-dua", "payung", "tumpeng", "pengumuman", "bubur", "titipan", "tanaman", "cangkir", "bekal", "jemuran", "pesawat", "kunci-cadangan", "seserahan", "lukis", "selamanya", "sampai-ketemu", "bangku-belakang", "mesin-capit", "balon-huruf", "kapsul-waktu"];
   function fotoRange(){ var a=[]; for(var i=0;i<NFOTO;i++) a.push(i); return a; }
 
   /* ══ 3 · pratinjau ══

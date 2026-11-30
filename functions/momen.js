@@ -14,7 +14,7 @@
 const TEMA = {
   "bait": { nama: "Bait", ringkas: "Seharian dia menerima pos darimu. Kotak posnya dibuka, amplop dirobek, perangko umur barunya ditempel, sampai bendera balasan dinaikkan." },
   "kado-riang": { nama: "Kado Riang", ringkas: "Pesta kecil yang riuh untuk ulang tahunnya. Dia menyobek tiket, menyalakan lilin di kue, lalu menukar kupon hadiah darimu." },
-  "langit-harapan": { nama: "Langit Harapan", ringkas: "Ulang tahun yang hangat dan pelan: galeri kenangan, kuis seberapa kenal kamu, bintang harapan untuk umur barunya, lalu surat di langit senja." },
+  "langit-harapan": { nama: "Langit Harapan", ringkas: "Ulang tahun yang hangat: galeri kenangan, kuis seberapa kenal kamu, bintang harapan untuk umur barunya, lalu surat di langit senja." },
   "kapal-botol": { nama: "Kapal dalam Botol", ringkas: "Kapal kecil di dalam botol yang dia rakit sendiri. Tiap layar yang terbuka berisi foto kalian, dan tiap tahun bersama jadi satu simpul." },
   "rekonstruksi": { nama: "Rekonstruksi Hari Pertama", ringkas: "Hari pertama kalian tinggal sketsa pensil. Dia menyusun ulang kejadiannya jam demi jam, sampai semuanya berwarna lagi." },
   "pemutaran-perdana": { nama: "Pemutaran Perdana", ringkas: "Kisah kalian diputar di bioskop dengan satu penonton. Tiketnya disobek, foto kalian tayang di layar lebar, lalu namamu muncul di kredit film." },
@@ -56,6 +56,8 @@ const TEMA = {
   "sampai-ketemu": { nama: "Sampai Ketemu", ringkas: "Tema khas Foreverse untuk yang beda kota. Jarak kalian dalam kilometer sungguhan dia perpendek dengan jarinya, sampai tinggal memutuskan siapa yang datang." },
   "bangku-belakang": { nama: "Kertas dari Bangku Belakang", ringkas: "Kertas yang dioper diam-diam dari bangku belakang sampai ke mejanya, cuma saat guru menghadap papan. Tiap lipatan membawa pesanmu, lalu dia menjawab dengan mencentang kotak." },
   "mesin-capit": { nama: "Mesin Capit", ringkas: "Arcade di mal, versi kalian. Lama hubungan kalian tampil sebagai level, dia mengarahkan capit sendiri untuk mengambil kapsul kenangan, menukar tiket dengan foto-foto kalian, lalu menarik boneka hadiah utama yang membawa suratmu." },
+  "balon-huruf": { nama: "Balon Huruf", ringkas: "Kamarnya didekor balon. Dia memompa balon angka umurnya sampai tersenyum, mengeja namanya dengan balon huruf, menusuk tiga balon berisi harapanmu, lalu menarik tali balon hati yang membawa suratmu." },
+  "kapsul-waktu": { nama: "Kapsul Waktu", ringkas: "Kapsul waktu yang dikubur untuk hari ulang tahunnya. Dia mencarinya dengan detektor logam, menggali tiga catatanmu, menggosok ukiran kapsul sampai angka umurnya keluar, lalu membuka amplop berisi suratmu." },
   "koper": { nama: "Koper ke Kotamu", ringkas: "Dia berkemas untuk terbang ke kotamu. Titipanmu masuk koper, ragu-ragu ditinggal di rumah, dan suratmu tertulis di balik boarding pass." },
   "herbarium": { nama: "Herbarium Kecil", ringkas: "Buku herbarium kecil untuk perempuan yang kamu kagumi. Tiap bunga kering yang dia tempel membuka satu hal yang kamu kagumi darinya." },
   "malam-takbiran": { nama: "Malam Takbiran", ringkas: "Malam takbiran berdua. Dia menganyam ketupat sampai maaf-maafmu terbaca, membuka amplop Lebaran, lalu memilih ucapannya." }
@@ -67,7 +69,7 @@ export const MOMEN = {
     deskripsi: "Kado ulang tahun digital yang bisa dimainkan: surat interaktif berisi ucapan, foto, dan lagu kalian. Dibuat 5 menit, tautannya langsung jadi.",
     h1: "Kado ulang tahun yang bisa dia mainkan.",
     lede: "Lebih berkesan dari ucapan di chat yang cepat tenggelam. Dia menyalakan lilin, membuka amplop, memainkan permainan kecil, lalu sampai di surat yang kamu tulis sendiri.",
-    tema: ["bait", "kado-riang", "langit-harapan"],
+    tema: ["bait", "kado-riang", "langit-harapan", "balon-huruf", "kapsul-waktu"],
     ide: [
       "Selamat ulang tahun. Terima kasih sudah jadi bagian paling tenang dari hariku.",
       "Umurmu nambah satu, sabarku ke kamu juga. Semoga tahun ini lebih ramah sama kamu.",
@@ -193,7 +195,7 @@ export const MOMEN = {
     ],
     faq: [
       ["Cocok untuk keluarga atau teman?", "Cocok. Pesannya kamu tulis sendiri sesuai hubungan kalian."],
-      ["Dia harus main game?", "Interaksinya ringan dan pelan, pas untuk yang sedang istirahat."],
+      ["Dia harus main game?", "Interaksinya ringan dan santai, pas untuk yang sedang istirahat."],
       ["Bisa dibuka berkali-kali?", "Bisa, selama masa simpan surat."]
     ]
   },
