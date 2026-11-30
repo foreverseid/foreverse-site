@@ -443,7 +443,7 @@ URUT=[0,1,2,3,4].filter(function(n){ return !(n===1&&!LIPAT.length) && !(n===2&&
       var li=el('li'); li.appendChild(el('small',null,'lipatan '+(i+1))); li.appendChild(document.createTextNode(LIPAT[i])); ol.appendChild(li); label(n+' / '+LIPAT.length+' lipatan'); tandai();
       if(n>=LIPAT.length){ kt.style.setProperty('--cp',BENTUK[2]); setTimeout(function(){ kt.style.transition='opacity .6s'; kt.style.opacity=0; var pw=el('div'); pw.style.cssText='position:absolute;inset:18% 0;animation:muncul .7s ease'; pw.innerHTML=$('#pesawat3').innerHTML; kw.appendChild(pw); },700); petunjuk('Jadi. Pesawatnya siap.'); setTimeout(function(){ lanjut(berikut,FOTO.length?'Lihat kota dulu':'Lanjut'); },Math.max(3400,LIPAT.join('').length*45)); }
       else petunjuk('Lipatan berikutnya. <b>Ikuti panahnya.</b>'); } });
-  MASUK[1]=function(){ judul('#judulLipat','Dilipat pelan-pelan','tiap lipatan ada isinya'); label('0 / '+LIPAT.length+' lipatan'); tandai();
+  MASUK[1]=function(){ judul('#judulLipat','Dilipat jadi pesawat','tiap lipatan ada isinya'); label('0 / '+LIPAT.length+' lipatan'); tandai();
     petunjuk('<b>Geser jarimu ke arah panah</b> untuk melipat kertasnya.'); };
 })();
 

@@ -65,7 +65,7 @@ export const MOMEN = {
   "ulang-tahun": {
     judul: "Kado Ulang Tahun Digital untuk Pacar",
     deskripsi: "Kado ulang tahun digital yang bisa dimainkan: surat interaktif berisi ucapan, foto, dan lagu kalian. Dibuat 5 menit, tautannya langsung jadi.",
-    h1: "Kado ulang tahun yang dia buka pelan-pelan.",
+    h1: "Kado ulang tahun yang bisa dia mainkan.",
     lede: "Lebih berkesan dari ucapan di chat yang cepat tenggelam. Dia menyalakan lilin, membuka amplop, memainkan permainan kecil, lalu sampai di surat yang kamu tulis sendiri.",
     tema: ["bait", "kado-riang", "langit-harapan"],
     ide: [
@@ -166,7 +166,7 @@ export const MOMEN = {
   "nyatakan-perasaan": {
     judul: "Cara Nyatakan Perasaan dengan Unik · Confess Digital",
     deskripsi: "Cara menyatakan perasaan yang beda: surat confess digital interaktif berisi hal-hal kecil yang kamu simpan tentang dia.",
-    h1: "Nyatakan perasaanmu, pelan-pelan.",
+    h1: "Nyatakan perasaanmu lewat surat yang dia mainkan.",
     lede: "Hal-hal kecil yang selama ini kamu perhatikan tentang dia, disampaikan satu per satu, sampai akhirnya dia tahu siapa yang menyimpannya.",
     tema: ["confess-kunang", "kasus-pengirim", "bangku-belakang"],
     ide: [
@@ -463,7 +463,7 @@ ${tema.length ? `<section>
 <section>
   <h2>Cara membuatnya</h2>
   <ol class="langkah">
-    <li><b>Pilih tema</b>Coba dulu contohnya, gratis.</li>
+    <li><b>Pilih tema</b>Mainkan dulu contohnya sebelum memesan.</li>
     <li><b>Isi pesan &amp; foto</b>Nama, pesan, foto, dan lagu. Pratinjaunya langsung kelihatan.</li>
     <li><b>Bayar</b><span data-v="harga">Rp15.000</span>, rinciannya tampil sebelum bayar.</li>
     <li><b>Kirim tautannya</b>Lewat WhatsApp, atau kode QR yang bisa dicetak.</li>

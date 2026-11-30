@@ -481,7 +481,7 @@ var HARI=(function(){ if(D.sembunyikanHari) return 0; var m=/^(\d{4})-(\d{2})-(\
     ip.style.setProperty('--kental',['#F2E6C8','#EFDDB4','#ECD6A6','#E9CF98'][putaran]); label(putaran+' / '+SEMANGAT.length+' putaran');
     if(putaran>=SEMANGAT.length){ beres=true; petunjuk('Kental. Pas.'); setTimeout(function(){ lanjut(berikut,FOTO.length?'Tambah topping':'Lanjut'); },Math.max(3200,SEMANGAT.join('').length*45)); }
     else petunjuk('Terus <b>aduk memutar ↻</b>. '+(SEMANGAT.length-putaran)+' putaran lagi.'); }
-  MASUK[1]=function(){ judul('#judulAduk','Diaduk pelan-pelan','biar tidak gosong'); label('0 / '+SEMANGAT.length+' putaran');
+  MASUK[1]=function(){ judul('#judulAduk','Diaduk dulu','biar tidak gosong'); label('0 / '+SEMANGAT.length+' putaran');
     petunjuk('<b>Aduk memutar ↻</b> di dalam panci. Tiap putaran ada pesannya.'); };
 })();
 
@@ -506,7 +506,7 @@ var HARI=(function(){ if(D.sembunyikanHari) return 0; var m=/^(\d{4})-(\d{2})-(\
 /* ═ 4 · tiup (tahan) sampai uapnya hilang, lalu serbet berisi surat ═ */
 (function(){
   var tb=$('#tiup'), uap=$('#uap2'), ser=$('#serbet'), mulai=0, tm=null, beres=false, LAMA=1500;
-  $('#serbetH').textContent='Untuk '+PENERIMA+', dimakan pelan-pelan'; isiSurat($('#isiS')); $('#ttdS').textContent='– '+PENGIRIM;
+  $('#serbetH').textContent='Untuk '+PENERIMA+', dihabiskan ya'; isiSurat($('#isiS')); $('#ttdS').textContent='– '+PENGIRIM;
   function jalan(){ var p=Math.min(1,(performance.now()-mulai)/LAMA); tb.style.setProperty('--o',301*(1-p)); uap.style.opacity=1-p; if(p>=1) return selesai(); tm=requestAnimationFrame(jalan); }
   tb.addEventListener('pointerdown',function(e){ if(beres) return; e.preventDefault(); ac(); tb.classList.remove('ajak'); mulai=performance.now(); noise(1.5,900,.08); tm=requestAnimationFrame(jalan); });
   function batal(){ if(beres||!mulai) return; cancelAnimationFrame(tm); mulai=0; tb.style.setProperty('--o',301); uap.style.opacity=1; tb.classList.add('ajak'); kedip(); petunjuk('<b>Tahan</b> tombolnya sampai lingkarannya penuh.'); }

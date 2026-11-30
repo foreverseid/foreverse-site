@@ -566,7 +566,7 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
     move:function(e,dx){ if(beres) return; miring=klem(dx/(U()*22),0,1); panci.style.setProperty('--m',(miring*62)+'deg'); },
     up:function(){
       tuang=false; miring=0; panci.classList.add('lepas'); panci.style.setProperty('--m','0deg');
-      if(tumpah){ tumpah=false; level=0; isi(); petunjuk('Cetakannya sudah dibersihkan. <b>Tuang lagi</b>, pelan-pelan.'); return; }
+      if(tumpah){ tumpah=false; level=0; isi(); petunjuk('Cetakannya sudah dibersihkan. <b>Tuang lagi</b>, berhenti sebelum garis.'); return; }
       if(level>=BAWAH && level<=1.0){ pas(); return; }
       if(level>0) petunjuk('Masih kurang. <b>Miringkan lagi</b> sampai lewat garis emas yang bawah.'); else kedip();
     }
@@ -622,7 +622,7 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
 /* ═ 4 · bungkus dibuka lipat demi lipat (surat) ═ */
 (function(){
   var lp=$('#lipatan'), panel=[];
-  var s=el('div','panel sampul'); s.appendChild(el('h2',null,'Untuk '+PENERIMA)); s.appendChild(el('p',null,'bacanya pelan-pelan, ya')); s.appendChild(el('span','gagang')); panel.push(s);
+  var s=el('div','panel sampul'); s.appendChild(el('h2',null,'Untuk '+PENERIMA)); s.appendChild(el('p',null,'dari '+PENGIRIM)); s.appendChild(el('span','gagang')); panel.push(s);
   var daftar=SURAT.length?SURAT:[''];
   daftar.forEach(function(t,i){ var p=el('div','panel'); p.appendChild(el('p','par',t)); if(i===daftar.length-1) p.appendChild(el('div','ttd',''+PENGIRIM)); else p.appendChild(el('span','gagang'));
     p.appendChild(el('div','no',(i+1)+' / '+daftar.length)); panel.push(p); });

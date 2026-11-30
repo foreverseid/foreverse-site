@@ -469,7 +469,7 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
   function batal(){ if(beres) return; clearInterval(tm); t.classList.remove('ukur'); ly.textContent='--,-'; kedip(); }
   t.addEventListener('pointerup',batal); t.addEventListener('pointerleave',batal); t.addEventListener('pointercancel',batal); noMenu(t);
   function selesai(){ beres=true; ly.textContent='38,9'; t.classList.add('bunyi'); SFX.bip(); setTimeout(SFX.bip,180); setTimeout(SFX.bip,360); buzz([20,60,20]); MU.play(); suhu(38.9);
-    var j=$('#judulAwal'); j.textContent='38,9. Pantas kamu lemas.'; j.appendChild(el('small',null,'Yuk, '+PENERIMA+', kita turunkan pelan-pelan.')); j.classList.add('tampil');
+    var j=$('#judulAwal'); j.textContent='38,9. Pantas kamu lemas.'; j.appendChild(el('small',null,'Yuk, '+PENERIMA+', kita turunkan bareng-bareng.')); j.classList.add('tampil');
     petunjuk('Targetnya <b>36,5</b>. '+fvEsc(PENGIRIM)+' sudah menyiapkan semuanya di kamarmu.'); setTimeout(function(){ lanjut(berikut,'Siapkan kompres'); },1800); }
 })();
 
@@ -510,7 +510,7 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
 /* 4 · segelas air: geser gelasnya ke atas untuk meminum */
 (function(){
   var g=$('#gelas'), a=$('#airGelas'), lv=82, beres=false;
-  $('#pesanAir').textContent=D.airPesan||'pelan-pelan ya.';
+  $('#pesanAir').textContent=D.airPesan||'diminum sampai habis ya.';
   MASUK[3]=function(){ petunjuk('Habis obat, minum. <b>Geser gelasnya ke atas</b> sampai airnya habis.'); };
   /* air berkurang selama gelasnya miring, walaupun jari diam: penerima cukup
      menggeser ke atas lalu menahannya, tidak perlu menggoyang-goyang */

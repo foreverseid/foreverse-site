@@ -477,7 +477,7 @@ function blitz(){ var b=$('#blitz'); b.classList.remove('nyala'); void b.offsetW
     boleh:function(){ return !sibuk; },
     down:function(){ f0=f; cc.classList.remove('ajak'); },
     move:function(e,dx){ f=klem(f0+dx/(cc.offsetWidth*1.1),0,1); cc.style.setProperty('--gx',(gx+dx)+'px'); aturFokus(); },
-    up:function(e,dx){ gx+=dx; if(!tajam) petunjuk('Lihat angka di layar kamera. <b>Putar lagi pelan-pelan</b> sampai tulisannya hijau.'); else petunjuk('Tajam. <b>Tekan tombol rananya</b> di sebelah kanan.'); }
+    up:function(e,dx){ gx+=dx; if(!tajam) petunjuk('Lihat angka di layar kamera. <b>Putar lagi sedikit</b> sampai tulisannya hijau.'); else petunjuk('Tajam. <b>Tekan tombol rananya</b> di sebelah kanan.'); }
   });
   rn.addEventListener('click',function(){ if(!tajam||sibuk) return; sibuk=true; rn.classList.remove('siap'); SFX.jepret(); blitz(); buzz(20);
     var ft=FOTO[n], slot=$$('.slot',bk)[0];

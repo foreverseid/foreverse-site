@@ -536,7 +536,7 @@ function tgl(hariLalu){ var d=new Date(Date.now()-hariLalu*86400000); return Str
   retak.forEach(function(p){ var L=p.getTotalLength(); p.style.strokeDasharray=L; p.style.strokeDashoffset=L; });
   MASUK[1]=function(){
     var j=$('#judulPecah'); j.innerHTML=''; j.appendChild(document.createTextNode('Satu, dua, tiga…')); setTimeout(function(){ j.classList.add('tampil'); },200);
-    petunjuk('Pelan-pelan aja. <b>Ketuk celengannya tiga kali</b> sampai pecah.'); };
+    petunjuk('Sudah penuh. <b>Ketuk celengannya tiga kali</b> sampai pecah.'); };
   noMenu(ayam);
   ayam.addEventListener('click',function(){
     if(pecah) return; ac(); ketukan++;

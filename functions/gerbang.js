@@ -44,7 +44,7 @@ export function halamanGerbang(info, kode) {
 <title>Ada surat untukmu</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Ada surat untukmu">
-<meta property="og:description" content="Buka pelan-pelan, ya.">
+<meta property="og:description" content="Ada surat untukmu.">
 <meta property="og:image" content="https://foreverse.id/og-bait.png">
 <style>
 :root{--ink:#1B1B2F;--soft:#5A5668;--faint:#8A8598;--cream:#FAF3E8;--paper:#FFFDF8;--violet:#3B3168;--coral:#E8734A;--blush:#E8A5B0;--stone:#E9DFD0}

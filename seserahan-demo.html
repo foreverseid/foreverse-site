@@ -479,7 +479,7 @@ function buatBaki(w,i){ var b=el('div','baki'); b.appendChild(el('i','alas')); b
   seret(bb,{ boleh:function(){ return !buka; }, down:function(){ h0=h; bb.classList.remove('ajak'); },
     move:function(e,dx,dy){ h=klem(h0+dy,0,maks()); kg.style.setProperty('--h',h+'px'); if(Math.random()<.1) noise(.05,3000,.04); if(h>=maks()*.85) terbuka(); },
     up:function(){ if(!buka){ kedip(); petunjuk('Tarik terus <b>ke bawah ↓</b> sampai gulungannya terbuka.'); } } });
-  function terbuka(){ buka=true; h=maks(); kg.style.setProperty('--h',h+'px'); kg.style.overflowY='auto'; SFX.kertas(); buzz(10); label('gulungan'); petunjuk('Ditulis tangan, pelan-pelan.');
+  function terbuka(){ buka=true; h=maks(); kg.style.setProperty('--h',h+'px'); kg.style.overflowY='auto'; SFX.kertas(); buzz(10); label('gulungan'); petunjuk('Ditulis tangan, khusus untukmu.');
     bacaSurat(kg,$('#isiG'),$('#ttdG'),function(){ lanjut(berikut,'Satu kotak lagi'); }); }
   MASUK[3]=function(){ judul('#judulGulung','Ada gulungan berpita','isinya panjang'); label('gulungan'); petunjuk('<b>Tarik batang bawahnya ke bawah ↓</b>'); };
 })();

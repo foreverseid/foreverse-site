@@ -1464,7 +1464,7 @@ async function kirimEmailIngat(env, r, asal, konfirmasi) {
     : judulIngat(r) + " tinggal " + HARI_SEBELUM_INGAT + " hari lagi";
   const isi = konfirmasi
     ? `Kami akan mengirim satu email ${HARI_SEBELUM_INGAT} hari sebelum <strong>${esc(tgl)}</strong>, supaya kamu sempat menyiapkan sesuatu. Cuma itu, tidak ada promosi lain.`
-    : `<strong>${esc(tgl)}</strong> sebentar lagi. Mau menyiapkan surat baru untuknya? Masih ada waktu untuk menulis pelan-pelan.`;
+    : `<strong>${esc(tgl)}</strong> sebentar lagi. Mau menyiapkan surat baru untuknya? Masih ada waktu untuk menulisnya.`;
   const r2 = await kirimResend(env, {
     method: "POST",
     headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },

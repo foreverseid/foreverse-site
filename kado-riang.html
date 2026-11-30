@@ -415,7 +415,7 @@ h2{font-weight:800}
     <h1 class="h-title" id="hTitle"></h1>
     <div class="h-name" id="hName"></div>
     <div class="age-badge" id="ageBadge"></div>
-    <p class="h-note">Ada beberapa kejutan kecil di bawah. Pelan-pelan aja bukanya.</p>
+    <p class="h-note">Ada beberapa kejutan kecil di bawah. Buka satu per satu, ya.</p>
     <div class="scroll-cue">scroll ke bawah ↓</div>
   </div>
   <div id="balloons"></div>
@@ -1309,7 +1309,7 @@ if(!A.hide){
   facts = [
     { num:'365', suf:'', lbl:'hari baru menunggu kamu', note:'Tiga ratus enam puluh lima kesempatan untuk hari yang menyenangkan.' },
     { num:'8.760', suf:'', lbl:'jam di tahun barumu', note:'Semoga sebagian besar diisi hal-hal yang bikin kamu senyum.' },
-    { num:'525.600', suf:'', lbl:'menit untuk dinikmati', note:'Pelan-pelan saja. Tidak semua harus buru-buru.' },
+    { num:'525.600', suf:'', lbl:'menit untuk dinikmati', note:'Tidak semua harus buru-buru.' },
     { num:'52', suf:'', lbl:'akhir pekan', note:'Lima puluh dua kesempatan untuk rebahan tanpa rasa bersalah.' },
     { num:'12', suf:'kali', lbl:'bulan purnama ke depan', note:'Lihat ke atas sesekali. Bulannya cantik.' },
     { num:'39', suf:'juta', lbl:'detak jantung tahun ini (kira-kira)', note:'Setiap detaknya bekerja buat kamu. Jaga dia baik-baik.' }
@@ -1402,7 +1402,7 @@ function credits(){
     ['Pita diikat oleh', D.pengirim],
     ['Umur baru di dalamnya', `${A.newLabel} tahun`],
     ['Ucapan', G.short],
-    ['Catatan', 'dibuka pelan-pelan ya, biar surprise-nya kerasa']
+    ['Catatan', 'dibuka satu per satu ya, biar kejutannya kerasa']
   ];
   rows.forEach(([a,b]) => { const d = el('div','cr-row'); d.append(el('small', null, a), el('b', null, b)); r.appendChild(d); });
   return rows.length;

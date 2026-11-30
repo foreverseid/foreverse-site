@@ -445,7 +445,7 @@ URUT=[0,1,2,3,4].filter(function(n){ return !(n===2&&!FOTO.length); });
         if(petik>=JANJI.length){ petunjuk('Bersih. Yang kering sudah aku buang.'); setTimeout(function(){ lanjut(berikut,FOTO.length?'Buka kerainya':'Lanjut'); },Math.max(3200,JANJI.join('').length*45)); }
         else petunjuk('<b>'+(JANJI.length-petik)+' daun kering lagi.</b>'); } });
     judul('#judulSiram','Tanahnya sudah basah','tapi masih ada daun kering'); label('0 / '+JANJI.length+' daun'); petunjuk('Ada daun yang kering. <b>Petik dengan menariknya</b> menjauh dari batang.'); }
-  MASUK[1]=function(){ judul('#judulSiram','Pertama, disiram','pelan-pelan saja'); label('siram'); petunjuk('<b>Bawa gembornya ke atas pot</b> dan tahan di sana.'); };
+  MASUK[1]=function(){ judul('#judulSiram','Pertama, disiram','biar segar lagi'); label('siram'); petunjuk('<b>Bawa gembornya ke atas pot</b> dan tahan di sana.'); };
 })();
 
 /* ═ 3 · tarik tali krai, cahaya masuk, kuncup mekar jadi foto ═ */

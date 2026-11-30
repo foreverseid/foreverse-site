@@ -532,7 +532,7 @@ URUT=[0,1,2,3].filter(function(n){ return !(n===1&&!FOTO.length); });
     if(tahap===1){ kr.classList.add('l1'); label('lipatan 1 / 2'); petunjuk('Satu lipatan lagi. <b>Tarik ke bawah ↓</b>.'); return; }
     kr.classList.add('l2'); label('kertasnya'); petunjuk('Tulisannya agak miring. Dia nulisnya diam-diam.');
     setTimeout(function(){ bacaSurat($('#isiK'),$('#isiS'),$('#ttdS'),function(){ lanjut(berikut,'Ada P.S. di bawahnya'); }); },900); }
-  MASUK[2]=function(){ judul('#judulKertas','Kertasnya dilipat kecil','buka pelan-pelan'); label('lipatan 0 / 2'); petunjuk('Buka lipatannya: <b>tarik kertasnya ke kanan →</b>.'); };
+  MASUK[2]=function(){ judul('#judulKertas','Kertasnya dilipat kecil','buka satu per satu'); label('lipatan 0 / 2'); petunjuk('Buka lipatannya: <b>tarik kertasnya ke kanan →</b>.'); };
 })();
 
 /* ═ 4 · P.S. dan kotak centang ═ */

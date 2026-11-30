@@ -482,7 +482,7 @@ var HARI=(function(){ if(D.sembunyikanHari) return 0; var m=/^(\d{4})-(\d{2})-(\
         var s=$$('.barang',br)[0]; if(s) s.classList.add('ajak');
         if(n>=TITIP.length){ petunjuk('Semua titipan sudah keluar.'); setTimeout(function(){ lanjut(berikut,FOTO.length?'Masih ada di dasar kardus':'Lanjut'); },Math.max(3200,TITIP.join('').length*45)); }
         else petunjuk('<b>'+(TITIP.length-n)+' barang lagi.</b>'); return true; } }); });
-  MASUK[1]=function(){ judul('#judulKardus','Kardusnya dilakban rapi','buka pelan-pelan'); label('0 / '+TITIP.length+' titipan'); petunjuk('<b>Ketuk tutup atas kardusnya</b> untuk membuka.'); };
+  MASUK[1]=function(){ judul('#judulKardus','Kardusnya dilakban rapi','buka satu per satu'); label('0 / '+TITIP.length+' titipan'); petunjuk('<b>Ketuk tutup atas kardusnya</b> untuk membuka.'); };
 })();
 
 /* ═ 3 · plastik gelembung di atas foto: pecahkan ═ */
