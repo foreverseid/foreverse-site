@@ -15,15 +15,7 @@
       "rekaman": {
         "patok": "tiket",
         "dari": -0.001,
-        "laju": 0.45
-      },
-      "zoom": {
-        "x": 0.5,
-        "y": 0.372,
-        "s": 3.6,
-        "balik": true,
-        "mulai": 99,
-        "lama": 0.5
+        "laju": 0.55
       }
     },
     {
@@ -32,16 +24,8 @@
       "naskah": "Padahal besok dia ulang tahun, lho. Tenang... masih keburu.",
       "rekaman": {
         "patok": "tiket",
-        "dari": 2.45,
-        "laju": 1
-      },
-      "zoom": {
-        "x": 0.5,
-        "y": 0.372,
-        "s": 3.6,
-        "balik": true,
-        "mulai": 0.9,
-        "lama": 0.5
+        "dari": 3.599,
+        "laju": 1.2
       }
     },
     {

@@ -252,6 +252,8 @@ async function rekam(tema, ukur = false){
     writeFile(n, Buffer.from(f.data, "base64"));
     cdp.send("Page.screencastFrameAck", { sessionId:f.sessionId }).catch(() => {});
   });
+  /* TANGGAL=YYYY-MM-DD → jam halaman dipatok ke hari itu (mis. tahun di tiket demo), animasi tetap jalan */
+  if (process.env.TANGGAL) await page.clock.setFixedTime(new Date(process.env.TANGGAL + "T09:00:00"));
   if (pakaiSuara) await page.addInitScript(sadapSuara);
   const galat = [];
   page.on("pageerror", e => galat.push(e.message));
