@@ -58,6 +58,9 @@ const TEMA = {
   "mesin-capit": { nama: "Mesin Capit", ringkas: "Arcade di mal, versi kalian. Lama hubungan kalian tampil sebagai level, dia mengarahkan capit sendiri untuk mengambil kapsul kenangan, menukar tiket dengan foto-foto kalian, lalu menarik boneka hadiah utama yang membawa suratmu." },
   "balon-huruf": { nama: "Balon Huruf", ringkas: "Kamarnya didekor balon. Dia memompa balon angka umurnya sampai tersenyum, mengeja namanya dengan balon huruf, menusuk tiga balon berisi harapanmu, lalu menarik tali balon hati yang membawa suratmu." },
   "kapsul-waktu": { nama: "Kapsul Waktu", ringkas: "Kapsul waktu yang dikubur untuk hari ulang tahunnya. Dia mencarinya dengan detektor logam, menggali tiga catatanmu, menggosok ukiran kapsul sampai angka umurnya keluar, lalu membuka amplop berisi suratmu." },
+  "kalender-kita": { nama: "Kalender Meja Kita", ringkas: "Kalender meja berisi tanggal-tanggal kalian. Dia melingkari tanggal jadian, menebak sudah berapa hari bersama, menempel stiker hati di catatanmu, lalu menemukan suratmu di halaman terakhir." },
+  "toko-bunga": { nama: "Toko Bunga Kecil", ringkas: "Toko bunga kecil yang buka khusus untuk Valentine. Dia memetik tiga bunga sesuai kartu pesanan, membaca arti tiap bunga yang kamu tulis, mengikat buketnya, lalu menemukan suratmu di kartu ucapan." },
+  "gembok": { nama: "Gembok di Jembatan", ringkas: "Malam Valentine di jembatan gembok cinta. Dia mencari tiga gembok berinisial kalian yang menyimpan janjimu, memasang gembok baru, melempar kuncinya ke sungai, lalu membaca suratmu di label gemboknya." },
   "koper": { nama: "Koper ke Kotamu", ringkas: "Dia berkemas untuk terbang ke kotamu. Titipanmu masuk koper, ragu-ragu ditinggal di rumah, dan suratmu tertulis di balik boarding pass." },
   "herbarium": { nama: "Herbarium Kecil", ringkas: "Buku herbarium kecil untuk perempuan yang kamu kagumi. Tiap bunga kering yang dia tempel membuka satu hal yang kamu kagumi darinya." },
   "malam-takbiran": { nama: "Malam Takbiran", ringkas: "Malam takbiran berdua. Dia menganyam ketupat sampai maaf-maafmu terbaca, membuka amplop Lebaran, lalu memilih ucapannya." }
@@ -86,7 +89,7 @@ export const MOMEN = {
     deskripsi: "Kado anniversary digital: surat interaktif tentang perjalanan kalian, lengkap dengan foto, tanggal jadian, dan pesan pribadi.",
     h1: "Untuk hari jadi kalian, ceritakan ulang perjalanannya.",
     lede: "Tanggal jadian, tempat-tempat yang pernah kalian datangi, foto-foto yang cuma kalian yang paham. Semuanya dirangkai jadi satu surat yang dia jelajahi sendiri.",
-    tema: ["kapal-botol", "rekonstruksi", "pemutaran-perdana", "mesin-capit"],
+    tema: ["kapal-botol", "rekonstruksi", "pemutaran-perdana", "mesin-capit", "kalender-kita"],
     ide: [
       "Sudah sekian hari, dan aku masih memilih kamu setiap paginya.",
       "Terima kasih sudah bertahan di hari-hari yang tidak gampang. Ayo lanjut jalan.",
@@ -298,10 +301,10 @@ export const MOMEN = {
   },
   "valentine": {
     judul: "Ucapan Valentine untuk Pacar · Kado Valentine Digital",
-    deskripsi: "Kado Valentine digital yang bisa dimainkan: dia membuat cokelatnya sendiri, membaca alasan kamu sayang dia di tiap cokelat, lalu membagi cokelatnya berdua.",
-    h1: "Valentine yang manisnya dia bikin sendiri.",
-    lede: "Dia mengelupas foil, menuang cokelat ke cetakan sampai pas, dan menemukan alasan kamu sayang dia tertulis di atas tiap cokelat.",
-    tema: ["pabrik-cokelat"],
+    deskripsi: "Kado Valentine digital yang bisa dimainkan: dia membuat cokelat sendiri, merangkai buket di toko bunga, atau memasang gembok cinta di jembatan, dengan foto dan kata-katamu di dalamnya.",
+    h1: "Valentine yang bisa dia mainkan.",
+    lede: "Pilih suasananya: dapur cokelat, toko bunga kecil, atau jembatan gembok cinta. Di tiap tema, kata-katamu muncul di tengah permainannya.",
+    tema: ["pabrik-cokelat", "toko-bunga", "gembok"],
     ide: [
       "Setiap hari sama kamu rasanya manis.",
       "Makasih udah ingat hal-hal kecil tentang aku.",

@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Foreverse · Surat Digital yang Bisa Dimainkan</title>
-<meta name="description" content="Kado digital yang dia mainkan sendiri: pesan dan foto kalian tersimpan di dalam permainan kecil, lalu suratmu terbuka di akhir. Rp15.000, jadi dalam 5 menit, lihat hasilnya dulu sebelum bayar.">
+<meta name="description" content="Kado digital yang dia mainkan sendiri: pesan dan foto kalian tersimpan di dalam permainan kecil, lalu suratmu terbuka di akhir. Rp15.000, jadi dalam 5 menit, lihat hasilnya dulu sebelum bayar. Pilih dari 50+ tema untuk 10+ momen.">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
 <meta property="og:url" content="https://foreverse.id">
 <meta property="og:title" content="Foreverse · Surat Digital untuk Orang yang Kamu Sayang">
-<meta property="og:description" content="Surat digital yang bisa dimainkan. Dikirim lewat kode QR berbentuk hati, dan isinya bisa kamu ubah sendiri.">
+<meta property="og:description" content="Surat digital yang bisa dimainkan. 50+ tema untuk 10+ momen, dikirim lewat kode QR berbentuk hati, dan isinya bisa kamu ubah sendiri.">
 <meta property="og:image" content="https://foreverse.id/og-beranda.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -414,6 +414,30 @@ const FOREVERSE_SITE = {
       isi:     ["4 foto", "Game mencari dengan detektor logam", "3 catatan yang terkubur", "Umurnya jadi angka tanah liat yang melompat keluar"],
       alur:    ["Detektor logam digeser di atas tanah, bunyinya makin cepat kalau makin dekat", "Tiga wadah digali, tiap wadah berisi satu catatanmu, lalu kapsulnya", "Tanah di kapsul digosok sampai ukiran namanya terbaca dan angka umurnya keluar", "Tutup kapsul ditarik, foto cetak dibagikan satu per satu ke meja", "Tali amplop diputar sampai lepas, suratmu terbuka", "Dia memilih kapsulnya mau diapakan, lalu membalas"]
     },
+    "kalender-kita": {
+      nama:    "Kalender Meja Kita",
+      file:    "/kalender-kita-demo.html",
+      cover:   "/cover-kalender-kita.jpg",
+      ringkas: "Kalender meja untuk hari jadi kalian. Sampulnya memamerkan angka tahun bersama yang tersenyum. Dia melingkari tanggal jadian dengan spidol merah, menebak sudah berapa hari kalian bersama, menempel stiker hati di tiga catatan kecilmu, membalik lembar-lembar foto, lalu menemukan suratmu di halaman terakhir.",
+      isi:     ["4 foto", "Game melingkari tanggal jadian dan menebak jumlah hari", "3 catatan kecil tentang dia", "Angka tahun bersama di sampul yang tersenyum"],
+      alur:    ["Sampul kalender ditarik ke atas, angka tahun bersama tersenyum di sampulnya", "Tanggal jadian dilingkari dengan spidol merah", "Dia menebak sudah berapa hari kalian bersama", "Stiker hati diseret ke tiga kotak, tiap kotak membuka satu catatanmu", "Lembar foto ditarik ke atas satu per satu", "Amplop di halaman terakhir berisi suratmu, lalu dia membalas"]
+    },
+    "toko-bunga": {
+      nama:    "Toko Bunga Kecil",
+      file:    "/toko-bunga-demo.html",
+      cover:   "/cover-toko-bunga.jpg",
+      ringkas: "Toko bunga kecil yang baru buka di hari Valentine, dengan pesanan atas namanya. Dia memetik mawar, bunga matahari, dan tulip dari ember-ember (ada bunga yang tidak dipesan), membaca arti tiap bunga yang kamu tulis, mengikat pita buketnya, memutar rak kartu pos berisi foto kalian, lalu membaca suratmu di kartu kecil yang terselip di buket.",
+      isi:     ["4 foto", "Game memetik bunga sesuai kartu pesanan", "Arti tiga bunga yang kamu tulis", "Rak kartu pos berputar berisi foto"],
+      alur:    ["Papan TUTUP di pintu toko digeser sampai jadi BUKA", "Tiga bunga dipetik sesuai kartu pesanan, tiap bunga membuka artinya", "Ujung pita ditarik sampai buketnya terikat", "Rak kartu pos diputar, tiap kartu berisi foto kalian", "Kartu kecil di buket berisi suratmu, lalu dia membalas"]
+    },
+    "gembok": {
+      nama:    "Gembok di Jembatan",
+      file:    "/gembok-demo.html",
+      cover:   "/cover-gembok.jpg",
+      ringkas: "Malam Valentine di jembatan penuh gembok cinta, terinspirasi pagar gembok di Seoul dan jembatan di Jepang. Dia memilih warna gembok, mencari tiga gembok lama berinisial kalian di antara gembok orang lain, membaca janjimu di tiap gembok, memasang gembok baru dan melempar kuncinya ke sungai, menyalakan lampion berisi foto, lalu membaca suratmu di label gemboknya.",
+      isi:     ["4 foto", "Game mencari gembok berinisial kalian", "3 janji kecil di gembok lama", "Kunci dilempar ke sungai"],
+      alur:    ["Dia memilih warna gembok: merah muda, mint, atau emas", "Tiga gembok berinisial kalian dicari di pagar, tiap gembok membuka satu janjimu", "Gembok baru dipasang di celah pagar, kuncinya diputar lalu dilempar ke sungai", "Lampion di sepanjang jembatan dinyalakan, tiap lampion berisi foto", "Label di gembok kalian berisi suratmu, lalu dia membalas"]
+    },
     "koper": {
       nama:    "Koper ke Kotamu",
       file:    "/koper-demo.html",
@@ -453,7 +477,7 @@ const FOREVERSE_SITE = {
      Tema baru jadi? Tambahkan namanya di kurung siku momen yang cocok. */
   momen: [
     { nama:"Birthday", label:"Ulang Tahun", emoji:"🎂", baris:"Kado kecil yang dia buka di hari besarnya.",                       tema:["bait","kado-riang","langit-harapan","balon-huruf","kapsul-waktu"] },
-    { nama:"Anniversary", label:"Anniversary", emoji:"🥂", baris:"Merayakan perjalanan kalian sejauh ini.",                          tema:["kapal-botol","rekonstruksi","pemutaran-perdana","mesin-capit"] },
+    { nama:"Anniversary", label:"Anniversary", emoji:"🥂", baris:"Merayakan perjalanan kalian sejauh ini.",                          tema:["kapal-botol","rekonstruksi","pemutaran-perdana","mesin-capit","kalender-kita"] },
     { nama:"LDR", label:"LDR", emoji:"✈️", baris:"Untuk kangen yang beda kota.",                            tema:["sampai-ketemu","zona-waktu","celengan","koper","radio","sulam"] },
     { nama:"Graduation", label:"Wisuda", emoji:"🎓", baris:"Untuk perjuangan yang akhirnya selesai.",                           tema:["loker-terakhir","persembahan","studio","prosesi"] },
     { nama:"Apology", label:"Minta Maaf", emoji:"🕊️", baris:"Untuk maaf yang susah diucapkan langsung.",  tema:["kotak-musik","malam-takbiran","tanaman","cangkir"] },
@@ -464,7 +488,7 @@ const FOREVERSE_SITE = {
     { nama:"Get Well Soon", label:"Cepat Sembuh", emoji:"🌷", baris:"Temani dia istirahat dari jauh.",                           tema:["getwell-365","bubur","titipan"] },
     { nama:"Parting Ways", label:"Pamit Baik-baik", emoji:"🌇", baris:"Untuk selesai tanpa saling menyakiti.",                         tema:["stasiun-terakhir","pesawat","kunci-cadangan"] },
     { nama:"Proposal", label:"Lamaran", emoji:"💍", baris:"Untuk pertanyaan yang paling penting.",                      tema:["rumah-contoh","seserahan","lukis"] },
-    { nama:"Hari Spesial", label:"Hari Spesial", emoji:"🎉", baris:"Natal, Tahun Baru, Valentine, Lebaran, dan hari besar lainnya.",          tema:["rumah-menyala","hitung-mundur","pabrik-cokelat","herbarium","malam-takbiran","prosesi"] },
+    { nama:"Hari Spesial", label:"Hari Spesial", emoji:"🎉", baris:"Natal, Tahun Baru, Valentine, Lebaran, dan hari besar lainnya.",          tema:["rumah-menyala","hitung-mundur","pabrik-cokelat","toko-bunga","gembok","herbarium","malam-takbiran","prosesi"] },
   ]
 };
 
@@ -871,7 +895,7 @@ body[data-hal-aktif="tema"] .fv-wa{display:none}
           <a href="/template" class="btn btn-main" data-rute>Mulai buat surat</a>
           <a href="/#contoh" class="btn btn-ghost" data-rute>Coba contohnya</a>
         </div>
-        <p class="jamin">Tanpa login · Lihat hasilnya dulu · Dikirim lewat kode QR · Bisa diubah sendiri</p>
+        <p class="jamin">10+ momen, 50+ tema · Tanpa login · Lihat hasilnya dulu · Dikirim lewat kode QR · Bisa diubah sendiri</p>
       </div>
 
       <div class="scene" aria-hidden="true">
@@ -900,7 +924,7 @@ body[data-hal-aktif="tema"] .fv-wa{display:none}
   <section data-hal="beranda">
     <div class="wrap">
       <div class="head">
-        <span class="eyebrow">Pilih momen</span>
+        <span class="eyebrow">10+ momen, 50+ tema</span>
         <h2>Lagi mau kirim apa ke dia?</h2>
       </div>
       <div class="momen-grid" id="momenGrid"></div>
@@ -965,7 +989,7 @@ body[data-hal-aktif="tema"] .fv-wa{display:none}
       <div class="head">
         <span class="eyebrow">Template</span>
         <h1 class="h-kat">Semua tema surat</h1>
-        <p class="lede">Pilih momennya, lalu mainkan contohnya sampai kamu menemukan yang paling cocok untuk kalian. Contoh setiap tema bisa kamu mainkan dulu sebelum memesan.</p>
+        <p class="lede">Ada lebih dari 50 tema untuk lebih dari 10 momen. Pilih momennya, lalu mainkan contohnya sampai kamu menemukan yang paling cocok untuk kalian. Contoh setiap tema bisa kamu mainkan dulu sebelum memesan.</p>
       </div>
     </div>
     <div class="tabs-wrap"><div class="wrap"><div class="tabs" id="tabs" role="tablist" aria-label="Pilih momen"></div></div></div>
@@ -1046,7 +1070,7 @@ body[data-hal-aktif="tema"] .fv-wa{display:none}
         </div>
         <div class="right">
           <ul>
-            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3.5 10.5l4.2 4.2L16.5 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Satu surat dengan tema pilihanmu</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3.5 10.5l4.2 4.2L16.5 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Satu surat, tema bebas dipilih dari 50+ tema</li>
             <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3.5 10.5l4.2 4.2L16.5 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Tautan pribadi berkode acak, muncul di layar dan dikirim ke emailmu</li>
             <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3.5 10.5l4.2 4.2L16.5 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Bisa dibuka selama <span data-v="masaSimpan">2 bulan</span>, plus pengingat sebelum masanya habis</li>
             <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3.5 10.5l4.2 4.2L16.5 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ubah isinya sendiri lewat tautan edit, <span data-v="masaEdit">3 hari</span> sejak dibayar</span></li>
