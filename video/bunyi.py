@@ -9,11 +9,18 @@ kejadian = json.load(open(sys.argv[1])); keluar = sys.argv[2]; dur = float(sys.a
 x = np.zeros(int(SR * dur) + SR)
 acak = np.random.default_rng(7)
 
-def rekaman(nama):
+def rekaman(nama, saring="highpass=f=2500,highpass=f=2500"):
+    """Bunyi tombol dibuat tipis ("trek", bukan "druk"): frekuensi rendah dibuang dengan high-pass dua tahap,
+    ekornya dipotong jadi 40 ms dengan fade out cepat."""
     berkas = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bunyi-hp", nama + ".ogg")
-    mentah = subprocess.run(["ffmpeg", "-v", "error", "-i", berkas, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], check=True, capture_output=True).stdout
-    y = np.frombuffer(mentah, "<f4").astype(float); return y / np.max(np.abs(y))
-TOMBOL = {j: rekaman("Keypress" + n) for j, n in (("ketik", "Standard"), ("spasi", "Spacebar"), ("hapus", "Delete"))}
+    mentah = subprocess.run(["ffmpeg", "-v", "error", "-i", berkas, "-ac", "1", "-ar", str(SR),
+                             "-af", saring, "-f", "f32le", "-"], check=True, capture_output=True).stdout
+    y = np.frombuffer(mentah, "<f4").astype(float)
+    y = y[np.argmax(np.abs(y) > .05 * np.max(np.abs(y))):][:int(SR * .04)]      # mulai dari klik, total 40 ms
+    turun = int(SR * .025); y[-turun:] *= np.cos(np.linspace(0, np.pi / 2, turun)) ** 2
+    return y / np.max(np.abs(y))
+TOMBOL = {"ketik": rekaman("KeypressStandard"), "hapus": rekaman("KeypressDelete"),
+          "spasi": rekaman("KeypressSpacebar", "highpass=f=2500,highpass=f=2500,highpass=f=3000")}   # spasi aslinya lebih berat
 
 def waktu(d): return np.arange(int(SR * d)) / SR
 def nada(f, d, vol, luruh, naik=.004):
@@ -34,7 +41,7 @@ for k in kejadian:
     if j in TOMBOL:         # tiap ketukan sedikit beda keras dan tinggi nadanya, seperti jempol sungguhan
         y = TOMBOL[j]; laju = acak.uniform(.96, 1.045)
         y = np.interp(np.arange(0, len(y) - 1, laju), np.arange(len(y)), y)
-        taruh(t, y * .19 * acak.uniform(.75, 1.05))
+        taruh(t, y * .09 * acak.uniform(.75, 1.05))
     elif j == "kirim":
         taruh(t, geseran(420, 1150, .13, .24))
     elif j == "masuk":
