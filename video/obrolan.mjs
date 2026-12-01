@@ -13,6 +13,7 @@ import { existsSync } from "node:fs";
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { extname, join, resolve } from "node:path";
 import { renderLagu } from "./lagu.mjs";
+import { qrHati } from "./qrhati.mjs";
 
 const AKAR = resolve(new URL("..", import.meta.url).pathname);
 const FPS = 30;
@@ -73,22 +74,9 @@ const srv = await new Promise(ok => { const s = createServer(async (q, r) => {
 const asal = `http://localhost:${srv.address().port}`;
 const browser = await chromium.launch();
 
-/* gambar QR hati dibuat oleh kode halaman selesai yang asli (selesai.html), dengan pustaka yang sama */
-const halamanSelesai = await readFile(join(AKAR, "selesai.html"), "utf8");
-const dari = halamanSelesai.indexOf("function jalurHati("), sampai = halamanSelesai.indexOf("function cek(){");
-if (dari < 0 || sampai < 0) throw new Error("kode gambar QR di selesai.html tidak ditemukan");
+/* gambar QR hati dari kode halaman selesai yang asli (video/qrhati.mjs) */
 const tautanQr = K.pesan.find(p => p.qr).qr;
-const alatQr = await browser.newPage();
-await alatQr.setContent('<canvas id="qrKanvas" width="1080" height="1080"></canvas>');
-await alatQr.addScriptTag({ path: join(AKAR, "qrcode.min.js") });
-const qrData = await alatQr.evaluate(({ kode, tautan }) => {
-  const gambar = new Function("QR", "$", kode + "; return gambarQr;");
-  const q = qrcode(0, "H"); q.addData(tautan); q.make();
-  const n = q.getModuleCount(), pola = [...Array(n)].map((_, r) => [...Array(n)].map((_, c) => q.isDark(r, c)));
-  gambar({ pola, n, bentuk:"hati" }, id => document.getElementById(id))();
-  return document.getElementById("qrKanvas").toDataURL("image/png");
-}, { kode: halamanSelesai.slice(dari, sampai), tautan: tautanQr });
-await alatQr.close();
+const qrData = await qrHati(browser, AKAR, tautanQr);
 await writeFile(join(KERJA, "qr.png"), Buffer.from(qrData.split(",")[1], "base64"));
 
 const page = await browser.newPage({ viewport:{ width:1080, height:1920 }, deviceScaleFactor:1 });

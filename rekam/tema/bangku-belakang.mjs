@@ -1,5 +1,5 @@
 /* Kertas dari Bangku Belakang (Confess) — ketuk kertas, oper 3 kali saat guru menghadap
-   papan, tarik laci & ambil 4 foto, buka 2 lipatan (surat), centang jawaban. */
+   papan (KETAHUAN=1: sekali ketahuan dulu), tarik laci & ambil 4 foto, buka 2 lipatan (surat), centang jawaban. */
 export const berkas = "bangku-belakang-demo.html";
 
 export async function main(a){
@@ -10,6 +10,12 @@ export async function main(a){
   await jeda(1500); await a.baca("#judulKelas");
   await a.ketuk("#kertasK", { tunggu:1200 });
   for (let i = 0; i < 3; i++){
+    /* KETAHUAN=1 (untuk konten video): sekali menekan Oper saat Bu Guru menoleh, supaya momen ketahuan terekam.
+       Tidak mengurangi apa-apa di tema; tanpa variabel ini (dan saat diukur) perilakunya tidak berubah. */
+    if (process.env.KETAHUAN && i === 1){
+      await page.waitForFunction(() => { const s = document.querySelector("#status"); return s && s.classList.contains("bahaya"); }, null, { timeout:15000 });
+      await a.ketuk("#oper", { tunggu:1300 });
+    }
     await page.waitForFunction(() => { const s = document.querySelector("#status"); return s && !s.classList.contains("bahaya") && !s.classList.contains("awas"); }, null, { timeout:15000 });
     await jeda(500);
     await page.waitForFunction(() => { const s = document.querySelector("#status"); return s && !s.classList.contains("bahaya") && !s.classList.contains("awas"); }, null, { timeout:15000 });

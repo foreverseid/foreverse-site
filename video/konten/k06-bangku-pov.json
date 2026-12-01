@@ -1,0 +1,20 @@
+{
+  "id": "k06-bangku-pov",
+  "tema": "bangku-belakang",
+  "slogan": "Surat digital yang bisa dimainkan.",
+  "adegan": [
+    { "t": 0,    "teks": "POV: kamu nembak dia lewat *kertas oper-operan*.", "rekaman": { "dari": 4.5, "laju": 1 } },
+    { "t": 3.0,  "teks": "Dia harus ngoper pas Bu Guru *lagi nulis di papan*.", "rekaman": { "dari": 7.6, "laju": 1 } },
+    { "t": 6.0,  "teks": "Eh, *noleh*.", "rekaman": { "dari": 14.0, "laju": 1 }, "kocok": 1.15 },
+    { "t": 8.6,  "teks": "Tiap kertas lolos, *satu kalimatmu* kebuka.", "rekaman": { "dari": 17.0, "laju": 2.5 } },
+    { "t": 11.6, "teks": "Di lacinya: *foto-foto kalian*.", "rekaman": { "dari": 31.0, "laju": 3.5 } },
+    { "t": 15.0, "teks": "Terus surat lengkapnya, *di kertas buku tulis*.", "rekaman": { "dari": 48.5, "laju": 1.6 },
+      "zoom": { "x": 0.5, "y": 0.42, "s": 1.3, "mulai": 2.2, "lama": 1.0 } },
+    { "t": 19.6, "teks": "Tinggal dia yang *centang*.", "rekaman": { "dari": 100.5, "laju": 1.6 } },
+    { "t": 23.0, "teks": "Kirimnya lewat *kode QR berbentuk hati*." }
+  ],
+  "qr": { "t": 23.0, "tautan": "https://foreverse.id/tema/bangku-belakang?ref=video", "tampil": "foreverse.id/tema/bangku-belakang" },
+  "tutup": 26.2,
+  "selesai": 29.4,
+  "musik": { "lagu": "gamelan" }
+}

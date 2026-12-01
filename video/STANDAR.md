@@ -22,7 +22,7 @@ Tujuannya: tiap video terasa dari merek yang sama, bentuknya bervariasi, dan pen
 | Kode | Gaya | Bentuk | Narasi | Butuh |
 |---|---|---|---|---|
 | A | Chat pasangan | chat buatan sendiri + rekaman tema + bunyi ketik | tidak | `video/obrolan.mjs` (sudah ada) |
-| B | POV | teks layar pendek + rekaman + musik | tidak | templat teks |
+| B | POV | teks layar pendek + rekaman + musik | tidak | `video/pov.mjs` (sudah ada) |
 | C | Kado dunia nyata | QR hati dicetak, diselipkan di buket, dipindai kamera | tidak | Morfhi mencetak dan merekam tangannya (tanpa wajah); tampilan di kamera harus asli |
 | D | Tebak / pilih akhirnya | video berhenti, penonton memilih di komentar | tidak | templat jeda |
 | E | Foto geser | 5–7 slide | tidak | templat slide |
@@ -138,6 +138,12 @@ Perintah gaya A:
 2. `video/konten/<id>.json`: `kontak`, `jam`, `judul`, `riwayat`, `pesan` (detik terkirim `t`; `ketik [mulai, selesai]` untuk pesan pemilik HP, `mengetik` untuk lawan bicara, `qr` berisi tautan, `salah` untuk salah ketik), `bukaQr`, `klip` (`t`, `lama`, `dari`, opsional `zoom`, `sambung`), `musik` (`mulai`, `lagu`), `tutup`, `selesai`
 3. `SAMPEL=0,3,12 node video/obrolan.mjs video/konten/<id>.json` → periksa `lembar.jpg`
 4. `node video/obrolan.mjs video/konten/<id>.json` → `rekaman/video/<id>.mp4` + sampul (`SUARA_SAJA=1` untuk mencampur ulang suara)
+
+Perintah gaya B (POV):
+1. `SUARA=1 node rekam/rekam.mjs <tema>` (1080×1920, bunyi tema ikut). Untuk momen khusus, skrip rekam boleh punya pilihan sendiri, misalnya `KETAHUAN=1` di Bangku Belakang (sekali ketahuan Bu Guru).
+2. `video/konten/<id>.json`: `tema`, `adegan` (`t`, `teks` dengan sorotan `*…*` dan awalan `POV:`, `rekaman {dari, laju}`, opsional `zoom`, `kocok` = detik layar bergetar, `bunyiTema`), adegan QR tanpa `rekaman`, `qr` (`t`, `tautan` ke `foreverse.id/tema/<id>?ref=video`, `tampil`), `tutup`, `selesai`, `slogan`, `musik` (`lagu`, opsional `volume`). Teks satu baris pendek, huruf biasa (awal kalimat kapital).
+3. `SAMPEL=0,3,12 node video/pov.mjs video/konten/<id>.json` → periksa `lembar.jpg`
+4. `node video/pov.mjs video/konten/<id>.json` → `rekaman/video/<id>.mp4` + sampul (`SUARA_SAJA=1` untuk mencampur ulang suara). Bunyi asli tema hanya di adegan berlaju ≤1,2×.
 
 ## 9. Periksa sebelum dikirim
 

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<!-- Panggung video gaya POV (gaya B), 1080×1920: rekaman tema asli di bawah, satu baris teks per adegan
+     di pita atas, lalu kode QR hati dan penutup. Tiap frame = gambar(detik, frameTema), tanpa animasi
+     yang berjalan sendiri, jadi hasil render selalu sama. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=block">
+<style>
+  :root{ --ink:#16161A; --cream:#FBFAF7; --stone:#E4E2DC; --violet:#3B3168; --coral:#E8734A; --blush:#E8A5B0; }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ width:1080px; height:1920px; overflow:hidden; }
+  body{ font-family:"Plus Jakarta Sans"; color:var(--cream);
+    background:radial-gradient(900px 600px at 100% 0%, rgba(232,115,74,.16), transparent 70%), radial-gradient(1000px 800px at 0% 100%, rgba(59,49,104,.45), transparent 70%), var(--ink); }
+  .penuh{ position:absolute; inset:0; overflow:hidden; }
+
+  /* layar tema: 1080×1920 dikecilkan, sudut membulat */
+  #layar{ position:absolute; left:97px; top:352px; width:886px; height:1575px; border-radius:42px; overflow:hidden;
+    box-shadow:0 30px 80px rgba(0,0,0,.45), 0 0 0 3px rgba(251,250,247,.08); background:#000; }
+  #rek{ position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:0 0; }
+
+  /* teks POV: pita atas, aman dari tombol aplikasi (150 px kanan) */
+  #teks{ position:absolute; left:90px; right:150px; top:118px; height:210px; display:flex; flex-direction:column; justify-content:flex-end; }
+  #teks .baris{ font:700 54px/1.24 "Plus Jakarta Sans"; letter-spacing:-.005em; }
+  #teks .baris span{ display:inline-block; white-space:pre; }
+  #teks em{ font-style:normal; color:var(--coral); white-space:nowrap; }
+  #teks .pov{ color:var(--blush); font-weight:800; }
+
+  /* kode QR hati */
+  #qr{ display:none; z-index:20; }
+  #qr .kartu{ position:absolute; left:190px; top:520px; width:700px; height:780px; border-radius:48px; background:var(--cream);
+    box-shadow:0 30px 90px rgba(0,0,0,.5); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; }
+  #qr canvas{ width:560px; height:560px; }
+  #qr .alamat{ font:700 30px/1 "Plus Jakarta Sans"; color:var(--violet); letter-spacing:.02em; }
+
+  #tutup{ z-index:40; display:none; flex-direction:column; align-items:center; justify-content:center; gap:34px; color:var(--ink);
+    background:radial-gradient(900px 700px at 100% 0%, rgba(232,165,176,.22), transparent 70%), radial-gradient(900px 800px at 0% 100%, rgba(59,49,104,.10), transparent 70%), var(--cream); }
+  #tutup img{ width:300px; }
+  #merek{ font:400 96px/1 Fraunces; letter-spacing:-.01em; }
+  #slogan{ font:500 40px/1.3 "Plus Jakarta Sans"; color:rgba(22,22,26,.7); text-align:center; }
+  #web{ font:700 30px/1 "Plus Jakarta Sans"; letter-spacing:.06em; color:var(--violet); padding:14px 26px; border-radius:999px; background:rgba(59,49,104,.08); }
+</style></head>
+<body>
+<div id="layar"><img id="rek" alt=""></div>
+<div id="teks"></div>
+<div class="penuh" id="qr"><div class="kartu"><canvas width="1080" height="1080"></canvas><div class="alamat"></div></div></div>
+<div class="penuh" id="tutup"><img src="/foreverse-logo.png" alt=""><div id="merek">foreverse</div><div id="slogan"></div><div id="web">foreverse.id</div></div>
+<script>
+const $ = s => document.querySelector(s);
+const jepit = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const halus = x => { x = jepit(x); return x * x * (3 - 2 * x); };
+const keluar = x => 1 - Math.pow(1 - jepit(x), 3);
+let K = null, kata = [];
+
+/* teks adegan: "*…*" = frasa sorotan (coral), awalan "POV:" berwarna blush; tiap kata jadi span supaya
+   bisa muncul satu per satu */
+function susunTeks(teks){
+  const wadah = document.createElement("div"); wadah.className = "baris";
+  const bagian = teks.split(/(\*[^*]+\*)/).filter(Boolean);
+  for (const b of bagian){
+    const sorot = b.startsWith("*");
+    const isi = sorot ? b.slice(1, -1) : b;
+    const tempat = sorot ? wadah.appendChild(document.createElement("em")) : wadah;   // frasa sorotan tidak dipecah baris
+    for (const k of isi.split(/(?<= )/)){
+      const s = document.createElement("span"); s.textContent = k;
+      if (!sorot && /^POV:/.test(k)) s.className = "pov";
+      tempat.appendChild(s);
+    }
+  }
+  return wadah;
+}
+
+window.siapkan = async (konten, qrData) => {
+  K = konten;
+  $("#slogan").textContent = K.slogan;
+  $("#qr .alamat").textContent = K.qr.tampil;
+  const g = new Image(); g.src = qrData; await g.decode();
+  $("#qr canvas").getContext("2d").drawImage(g, 0, 0);
+  kata = K.adegan.map(a => susunTeks(a.teks));
+  await document.fonts.ready;
+};
+
+window.gambar = async (t, frame) => {
+  const i = K.adegan.findLastIndex(a => t >= a.t), A = K.adegan[i], u = t - A.t;
+  const akhir = (K.adegan[i + 1] ? K.adegan[i + 1].t : K.tutup) - A.t;
+
+  /* rekaman + zoom + kocok (momen ketahuan) */
+  const img = $("#rek");
+  if (frame && img.getAttribute("src") !== frame){ img.src = frame; await img.decode().catch(() => {}); }
+  const z = A.zoom; let s = .82, x = 0, y = 0;
+  if (z){ const p = halus((u - (z.mulai || 0)) / (z.lama || .9)); const S = .82 * (1 + (z.s - 1) * p);
+    x = jepit((443 - S * 1080 * z.x) * p, 886 - S * 1080, 0); y = jepit((787 - S * 1920 * z.y) * p, 1575 - S * 1920, 0); s = S; }
+  img.style.transform = `translate(${x}px,${y}px) scale(${s})`;
+  const kocok = A.kocok != null ? Math.max(0, 1 - Math.abs(u - A.kocok) / .45) : 0;
+  const masuk = i ? keluar(u / .35) : 1;
+  $("#layar").style.transform = `translateY(${(1 - masuk) * 60}px) translateX(${Math.sin(u * 55) * 18 * kocok}px) rotate(${Math.sin(u * 47) * 1.4 * kocok}deg)`;
+  $("#layar").style.opacity = .55 + .45 * masuk;
+
+  /* teks: kata muncul satu per satu, keluar ke atas sebelum adegan berikutnya */
+  const w = kata[i]; if ($("#teks").firstChild !== w){ $("#teks").replaceChildren(w); }
+  const habis = halus((u - (akhir - .22)) / .22);
+  [...w.querySelectorAll("span")].forEach((s, j) => {
+    const p = i === 0 ? 1 : keluar((u - .08 - j * .07) / .3);
+    s.style.opacity = p * (1 - habis); s.style.transform = `translateY(${(1 - p) * 26 - habis * 22}px)`;
+  });
+  const tekan = A.kocok != null ? Math.max(0, 1 - Math.abs(u - A.kocok) / .3) : 0;
+  w.style.transform = `scale(${1 + .06 * tekan})`; w.style.transformOrigin = "0 100%";
+
+  /* kode QR hati */
+  const q = K.qr, tq = t >= q.t && t < K.tutup;
+  $("#qr").style.display = tq ? "block" : "none";
+  if (tq){ const p = keluar((t - q.t) / .5); const kartu = $("#qr .kartu");
+    kartu.style.opacity = p; kartu.style.transform = `translateY(${(1 - p) * 120}px) scale(${.9 + .1 * p}) rotate(${(1 - p) * -4}deg)`;
+    $("#layar").style.opacity = 1 - p; }
+
+  /* penutup */
+  $("#tutup").style.display = t >= K.tutup ? "flex" : "none";
+  $("#tutup").style.opacity = keluar((t - K.tutup) / .55);
+  [...$("#tutup").children].forEach((e, j) => { const p = keluar((t - K.tutup - .1 - j * .09) / .45); e.style.opacity = p; e.style.transform = `translateY(${(1 - p) * 34}px)`; });
+  if (t >= K.tutup) $("#teks").replaceChildren();
+};
+</script></body></html>
