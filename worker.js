@@ -63,7 +63,10 @@ const KEAMANAN = {
 };
 function pasangKeamanan(r, jalur, env) {
   const kepala = new Headers(r.headers);
-  for (const [k, v] of Object.entries(KEAMANAN)) kepala.set(k, v);
+  /* CSP berkas unggahan (/f/: default-src 'none'; sandbox) lebih ketat, jangan ditimpa */
+  const cspSendiri = /sandbox/.test(kepala.get("content-security-policy") || "");
+  for (const [k, v] of Object.entries(KEAMANAN))
+    if (!(cspSendiri && k === "content-security-policy")) kepala.set(k, v);
   /* lapis kedua di samping robots.txt & meta noindex: halaman pribadi tidak diindeks */
   if (/^\/(s|edit|f|api|developer|perpanjang)(\/|$|\.)|^\/(pesan|selesai)/.test(jalur || ""))
     kepala.set("x-robots-tag", "noindex, nofollow, noarchive");

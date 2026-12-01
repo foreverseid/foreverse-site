@@ -2466,6 +2466,41 @@ await uji("L1: notifikasi DOKU serentak hanya melunasi sekali — satu email, pr
   sama((await admin(L, { aksi: "promo_daftar" })).promo.find(x => x.kode === "SERENTAK").terpakai, 1, "terpakai");
 });
 
+await uji("P2: kuota promo dipesan atomik saat bayar, pembayaran kedua tidak bisa melewati kuota", async () => {
+  const L = await buatLingkungan();
+  await admin(L, { aksi: "promo_simpan", kode: "SATU", jenis: "rupiah", nilai: 2000, kuota: 1 });
+  const d1 = await buatDrafDengan(L, { promo: "SATU" }), d2 = await buatDrafDengan(L, { promo: "SATU" });
+  harus(d1.ok && d2.ok, "dua draf sama-sama dapat harga promo sebelum bayar");
+  const terpakai = async () => (await admin(L, { aksi: "promo_daftar" })).promo.find(x => x.kode === "SATU").terpakai;
+  const [b1, b2] = await Promise.all([bayarDraf(L, d1.kode), bayarDraf(L, d2.kode)]);
+  harus(!!b1.order_id !== !!b2.order_id, "tepat satu pembayaran lolos: " + JSON.stringify([b1, b2]));
+  const kalah = b1.order_id ? b2 : b1, menang = b1.order_id ? b1 : b2, kodeMenang = b1.order_id ? d1.kode : d2.kode;
+  harus(!kalah.ok && /promo/i.test(kalah.pesan || ""), "yang kalah diminta mengisi ulang tanpa promo");
+  sama(await terpakai(), 1, "jatah dipesan saat bayar");
+  await bayarDraf(L, kodeMenang); sama(await terpakai(), 1, "bayar diulang tidak memesan jatah lagi");
+  await L.notifikasi(notifSukses(menang.order_id, d1.jumlah + 560)); await L.tunggu();
+  sama(await terpakai(), 1, "lunas tidak menambah lagi");
+  /* jatah draf yang tidak pernah dibayar dilepas saat drafnya dibersihkan */
+  await admin(L, { aksi: "promo_simpan", kode: "DUA", jenis: "rupiah", nilai: 2000, kuota: 1 });
+  const d3 = await buatDrafDengan(L, { promo: "DUA" }); await bayarDraf(L, d3.kode);
+  sama((await admin(L, { aksi: "promo_daftar" })).promo.find(x => x.kode === "DUA").terpakai, 1, "DUA dipesan");
+  await L.env.DB.prepare("UPDATE pesanan SET dibuat=0 WHERE kode=?").bind(d3.kode).run();
+  await rawatHarian(L.env);
+  sama((await admin(L, { aksi: "promo_daftar" })).promo.find(x => x.kode === "DUA").terpakai, 0, "jatah dilepas");
+});
+
+await uji("X2: berkas unggahan /f/ tetap ber-CSP sandbox + nosniff lewat worker", async () => {
+  const L = await buatLingkungan();
+  const p = await lunaskan(L);
+  const isi = (await (await L.panggil("/api/surat?kode=" + p.kode)).json()).isi;
+  const r = await L.panggil(isi.foto[0].src);
+  sama(r.status, 200, "foto terbuka");
+  sama(r.headers.get("content-security-policy"), "default-src 'none'; sandbox", "CSP sandbox tidak ditimpa");
+  sama(r.headers.get("x-content-type-options"), "nosniff", "nosniff");
+  const umum = (await L.panggil("/")).headers.get("content-security-policy") || "";
+  harus(/script-src 'self'/.test(umum) && !/sandbox/.test(umum), "CSP halaman biasa tetap yang umum");
+});
+
 await uji("L3: teks pembeli berisi tag skrip tidak bisa keluar dari blok data tema", async () => {
   const L = await buatLingkungan();
   const d = isiDrafTema("kado-riang");

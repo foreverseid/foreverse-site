@@ -387,7 +387,7 @@ async function siapkan(db) {
       dibuat INTEGER, dibayar INTEGER, batas_edit INTEGER,
       aktif INTEGER DEFAULT 1, email_terkirim INTEGER DEFAULT 0,
       dibuka INTEGER, n_buka INTEGER DEFAULT 0, simpan_sampai INTEGER, pengingat INTEGER,
-      promo TEXT, potongan INTEGER DEFAULT 0, n_panjang INTEGER DEFAULT 0, n_balas INTEGER DEFAULT 0, metode TEXT, total INTEGER, sumber TEXT, sumber_rinci TEXT)`),
+      promo TEXT, potongan INTEGER DEFAULT 0, n_panjang INTEGER DEFAULT 0, n_balas INTEGER DEFAULT 0, metode TEXT, total INTEGER, sumber TEXT, sumber_rinci TEXT, promo_kunci INTEGER DEFAULT 0)`),
     db.prepare(`CREATE INDEX IF NOT EXISTS i_order ON pesanan(order_id)`),
     db.prepare(`CREATE INDEX IF NOT EXISTS i_token ON pesanan(token)`),
     /* hitungan kunjungan per tema per hari: "demo" = contohnya dibuka di
@@ -426,7 +426,7 @@ async function siapkan(db) {
   ]);
   /* tabel pesanan yang sudah ada di produksi dibuat sebelum kolom ini ada */
   for (const kolom of ["dibuka INTEGER", "n_buka INTEGER DEFAULT 0", "simpan_sampai INTEGER", "pengingat INTEGER",
-                       "promo TEXT", "potongan INTEGER DEFAULT 0", "n_panjang INTEGER DEFAULT 0", "n_balas INTEGER DEFAULT 0", "metode TEXT", "total INTEGER", "sumber TEXT", "sumber_rinci TEXT"]) {
+                       "promo TEXT", "potongan INTEGER DEFAULT 0", "n_panjang INTEGER DEFAULT 0", "n_balas INTEGER DEFAULT 0", "metode TEXT", "total INTEGER", "sumber TEXT", "sumber_rinci TEXT", "promo_kunci INTEGER DEFAULT 0"]) {
     try { await db.prepare("ALTER TABLE pesanan ADD COLUMN " + kolom).run(); } catch (_) { /* sudah ada */ }
   }
   for (const [t, kolom] of [["promo", "kreator TEXT"], ["promo", "komisi INTEGER DEFAULT 0"],
@@ -440,8 +440,8 @@ async function siapkan(db) {
 async function bersihkan(db, env) {
   const batas = Date.now() - JAM_DRAF * 3600 * 1000;
   const lama = await db.prepare(
-    `SELECT kode FROM pesanan WHERE status='draf' AND dibuat < ?`).bind(batas).all();
-  for (const r of (lama.results || [])) await hapusFoto(env, db, r.kode);
+    `SELECT kode,promo,promo_kunci FROM pesanan WHERE status='draf' AND dibuat < ?`).bind(batas).all();
+  for (const r of (lama.results || [])) { await hapusFoto(env, db, r.kode); await lepasPromo(db, r); }
   await db.prepare(`DELETE FROM pesanan WHERE status='draf' AND dibuat < ?`).bind(batas).run();
 }
 
@@ -1305,7 +1305,9 @@ async function lunasi(env, db, kode, asal) {
   const u = await db.prepare(`UPDATE pesanan SET status='lunas', dibayar=?, batas_edit=?, simpan_sampai=? WHERE kode=? AND status!='lunas'`)
     .bind(skr, skr + HARI_EDIT * 86400000, tambahBulan(skr, BULAN_SIMPAN), kode).run();
   if (!u || !u.meta || !u.meta.changes) return;
-  if (b.promo) await db.prepare(`UPDATE promo SET terpakai=terpakai+1 WHERE kode=?`).bind(b.promo).run();
+  /* jatah promo sudah dipesan atomik di /api/bayar (promo_kunci); pesanan lama
+     yang dibayar sebelum aturan itu ada dihitung di sini */
+  if (b.promo && !b.promo_kunci) await db.prepare(`UPDATE promo SET terpakai=terpakai+1 WHERE kode=?`).bind(b.promo).run();
   await kirimEmailKode(env, db, kode, asal);
   const isi = (() => { try { return JSON.parse(b.isi || "{}"); } catch (_) { return {}; } })();
   await kabarPemilik(env, { jenis: "surat", kode, tema: b.tema, total: b.total, harga: b.jumlah, metode: b.metode,
@@ -1583,6 +1585,27 @@ async function hitungPromo(db, kode, harga) {
   pot = Math.max(0, Math.min(pot, harga));
   return { ok: true, kode: k, potongan: pot, harga: harga - pot };
 }
+/* Jatah kuota dipesan atomik saat pembeli menekan bayar: UPDATE bersyarat
+   terpakai<kuota, jadi dua pembayaran serentak tidak bisa melewati kuota.
+   Pesanan yang sudah memesan jatah (promo_kunci=1) tidak memesan lagi saat
+   bayar diulang. Jatah dilepas kalau drafnya dihapus tanpa pernah lunas. */
+async function pesanPromo(db, b) {
+  if (!b.promo || b.promo_kunci) return true;
+  const r = await db.prepare(`UPDATE promo SET terpakai=terpakai+1 WHERE kode=? AND aktif=1
+      AND (sampai IS NULL OR sampai=0 OR sampai>?) AND (kuota IS NULL OR kuota=0 OR terpakai<kuota)`)
+    .bind(b.promo, Date.now()).run();
+  if (!r || !r.meta || !r.meta.changes) return false;
+  const u = await db.prepare(`UPDATE pesanan SET promo_kunci=1 WHERE kode=? AND (promo_kunci IS NULL OR promo_kunci=0)`).bind(b.kode).run();
+  if (!u || !u.meta || !u.meta.changes)   // bayar ganda untuk pesanan yang sama: jatahnya sudah dipesan
+    await db.prepare(`UPDATE promo SET terpakai=MAX(0,terpakai-1) WHERE kode=?`).bind(b.promo).run();
+  return true;
+}
+async function lepasPromo(db, b) {
+  if (!b || !b.promo || !b.promo_kunci) return;
+  const u = await db.prepare(`UPDATE pesanan SET promo_kunci=0 WHERE kode=? AND promo_kunci=1 AND status='draf'`).bind(b.kode).run();
+  if (u && u.meta && u.meta.changes)
+    await db.prepare(`UPDATE promo SET terpakai=MAX(0,terpakai-1) WHERE kode=?`).bind(b.promo).run();
+}
 
 /* ══════════════════ cadangan data ══════════════════
    Salinan JSON seluruh data penting (pesanan non-draf, pengingat, promo,
@@ -1632,8 +1655,9 @@ async function lupakanPesanan(env, db, daftar, alasan, penuh) {
   const kodeList = [...new Set((daftar || []).filter(Boolean))];
   if (!kodeList.length) return 0;
   for (const kode of kodeList) {
-    const b = await db.prepare(`SELECT kode,email,isi,status FROM pesanan WHERE kode=?`).bind(kode).first();
+    const b = await db.prepare(`SELECT kode,email,isi,status,promo,promo_kunci FROM pesanan WHERE kode=?`).bind(kode).first();
     if (b && b.email && b.status !== "draf") await kirimEmailDihapus(env, b, alasan);
+    if (b && b.status === "draf") await lepasPromo(db, b);
     await hapusFoto(env, db, kode);
     if (penuh) await db.prepare(`DELETE FROM pesanan WHERE kode=?`).bind(kode).run();
     else await db.prepare(`UPDATE pesanan SET isi='{}', email='', whatsapp='', token=NULL, aktif=0 WHERE kode=?`).bind(kode).run();
@@ -2077,11 +2101,8 @@ export async function onRequest(ctx) {
       if (b.status === "lunas") return jwb({ ok: true, sudah: true, kode });
       const aturB = await bacaPengaturan(db);
       if (aturB.tutup) return salah(aturB.tutup, 503);
-      if (b.promo) {
-        const p = await db.prepare(`SELECT kuota,terpakai,aktif,sampai FROM promo WHERE kode=?`).bind(b.promo).first();
-        if (!p || !p.aktif || (p.sampai && Date.now() > p.sampai) || (p.kuota && p.terpakai >= p.kuota))
-          return salah("Kode promo yang dipakai sudah tidak berlaku. Isi ulang formulirnya tanpa kode itu, ya.", 409);
-      }
+      if (!(await pesanPromo(db, b)))
+        return salah("Kode promo yang dipakai sudah tidak berlaku. Isi ulang formulirnya tanpa kode itu, ya.", 409);
       const hargaB = b.jumlah == null ? HARGA : Number(b.jumlah);
       if (hargaB === 0) {
         await db.prepare(`UPDATE pesanan SET metode='GRATIS', total=0 WHERE kode=?`).bind(kode).run();
