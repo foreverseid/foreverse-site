@@ -2552,6 +2552,35 @@ await uji("P2: kuota promo dipesan atomik saat bayar, pembayaran kedua tidak bis
   sama((await admin(L, { aksi: "promo_daftar" })).promo.find(x => x.kode === "DUA").terpakai, 0, "jatah dilepas");
 });
 
+await uji("Q1: jatah promo tidak tertahan kalau metode ditolak atau DOKU galat", async () => {
+  const L = await buatLingkungan();
+  await admin(L, { aksi: "atur", metode: { EMONEY_OVO: { aktif: true, tetap: 0, persen: 1.5 } } });
+  await admin(L, { aksi: "promo_simpan", kode: "TIGA", jenis: "persen", nilai: 50, kuota: 3 });
+  const terpakai = async () => (await admin(L, { aksi: "promo_daftar" })).promo.find(x => x.kode === "TIGA").terpakai;
+  const d = await buatDrafDengan(L, { promo: "TIGA" });
+  const r = await L.panggil("/api/bayar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kode: d.kode, metode: "EMONEY_OVO" }) });
+  sama(r.status, 400, "OVO di bawah minimum ditolak");
+  sama(await terpakai(), 0, "metode ditolak: jatah tidak terpakai");
+  const fAsli = globalThis.fetch;
+  globalThis.fetch = async (u, o) => /checkout/.test(String(u)) ? new Response("{}", { status: 500 }) : fAsli(u, o);
+  try { harus(!(await bayarDraf(L, d.kode)).ok, "DOKU galat"); } finally { globalThis.fetch = fAsli; }
+  sama(await terpakai(), 0, "DOKU galat: jatah dikembalikan");
+  harus(!!(await bayarDraf(L, d.kode)).order_id, "bayar ulang berhasil");
+  sama(await terpakai(), 1, "jatah dipesan sekali");
+});
+
+await uji("M5: musik bawaan tiap tema berbeda (bukan transposisi melodi tema lain)", async () => {
+  const h = await readFile("pesan.html", "utf8");
+  const blok = h.slice(h.indexOf("KOTAK_MUSIK"));
+  const sidik = {};
+  for (const [, t, n] of blok.matchAll(/"([a-z0-9-]+)":\s*\{\s*nada:\[([\d,\s]+)\]/g)) {
+    const a = n.split(",").map(Number), k = a.slice(1).map((x, i) => x - a[i]).join(",");
+    /* meja-dua & prosesi sudah sama sejak 22 Nov: dilaporkan ke Supervisor, belum diputuskan */
+    harus(!sidik[k] || [sidik[k], t].sort().join() === "meja-dua,prosesi", t + " sama polanya dengan " + sidik[k]); sidik[k] = t;
+  }
+  harus(Object.keys(sidik).length >= 30, "melodi terbaca: " + Object.keys(sidik).length);
+});
+
 await uji("X2: berkas unggahan /f/ tetap ber-CSP sandbox + nosniff lewat worker", async () => {
   const L = await buatLingkungan();
   const p = await lunaskan(L);

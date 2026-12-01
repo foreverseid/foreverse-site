@@ -2128,10 +2128,10 @@ export async function onRequest(ctx) {
       if (b.status === "lunas") return jwb({ ok: true, sudah: true, kode });
       const aturB = await bacaPengaturan(db);
       if (aturB.tutup) return salah(aturB.tutup, 503);
-      if (!(await pesanPromo(db, b)))
-        return salah("Kode promo yang dipakai sudah tidak berlaku. Isi ulang formulirnya tanpa kode itu, ya.", 409);
+      const promoHabis = "Kode promo yang dipakai sudah tidak berlaku. Isi ulang formulirnya tanpa kode itu, ya.";
       const hargaB = b.jumlah == null ? HARGA : Number(b.jumlah);
       if (hargaB === 0) {
+        if (!(await pesanPromo(db, b))) return salah(promoHabis, 409);
         await db.prepare(`UPDATE pesanan SET metode='GRATIS', total=0 WHERE kode=?`).bind(kode).run();
         await lunasi(env, db, kode, asal);
         return jwb({ ok: true, sudah: true, gratis: true, kode });
@@ -2140,6 +2140,9 @@ export async function onRequest(ctx) {
       if (pilB.salah) return salah(pilB.salah, pilB.status);
       const mB = pilB.m;
       const biayaB = biayaMetode(mB, hargaB);
+      /* jatah promo baru dipesan setelah metode lolos, supaya penolakan metode tidak menahan jatah */
+      const pesanBaru = !!b.promo && !b.promo_kunci;
+      if (!(await pesanPromo(db, b))) return salah(promoHabis, 409);
 
       const isi = JSON.parse(b.isi || "{}");
       const orderId = "FV-" + kode + "-" + Date.now().toString(36);
@@ -2177,6 +2180,8 @@ export async function onRequest(ctx) {
       if (!r.ok || !urlBayar) {
         const kabar = (r.asli && (r.asli.error_messages || r.asli.message)) || r.asli;
         await catatKejadian(env, db, "DOKU menolak pembayaran", JSON.stringify(kabar).slice(0, 300), kode);
+        /* DOKU gagal: jatah yang baru dipesan dikembalikan (kalau belum ada halaman bayar lama yang masih bisa dibayar) */
+        if (pesanBaru && !b.order_id) await lepasPromo(db, { kode, promo: b.promo, promo_kunci: 1 });
         return salah("Pembayaran belum bisa dibuat. Coba lagi sebentar lagi, ya.", 502);   // rincian DOKU hanya di tab Sistem
       }
 
