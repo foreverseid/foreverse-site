@@ -2809,6 +2809,13 @@ await uji("Kode QR di halaman selesai: pustaka dari situs sendiri (lolos CSP), l
   const i = await readFile("index.html", "utf8");
   harus(i.includes("/qr-contoh-hati.webp") && i.includes("Salah ketik? Ubah sendiri."), "beranda menyorot QR dan ubah sendiri");
 });
+await uji("Teks metode bayar tidak ketinggalan: beranda & syarat menyebut e-wallet dan virtual account, bukan daftar lama", async () => {
+  for (const f of ["index.html", "syarat-ketentuan.html"]) {
+    const h = await readFile(f, "utf8");
+    harus(!/QRIS, OVO,? (atau|dan) LinkAja/.test(h), f + ": daftar lama QRIS/OVO/LinkAja");
+    harus(/virtual account bank/.test(h), f + ": menyebut virtual account bank");
+  }
+});
 await uji("Header keamanan juga terpasang di berkas statis (_headers sama dengan KEAMANAN di worker.js)", async () => {
   const w = await readFile("worker.js", "utf8"), h = await readFile("_headers", "utf8");
   const blok = w.slice(w.indexOf("const KEAMANAN = {"), w.indexOf("};", w.indexOf("const KEAMANAN = {")));
