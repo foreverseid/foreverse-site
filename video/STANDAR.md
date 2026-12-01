@@ -124,6 +124,8 @@ Satu video yang menyambung potongan pendek dari 3–5 tema, tiap potongan minima
 
 Di TikTok, nyalakan pengungkapan konten komersial saat mengunggah. Untuk video bernarasi suara buatan, nyalakan juga label AI.
 
+**Potongan rekaman selalu dipatok** (sejak 1 Des 2026): di berkas konten, setiap `rekaman`/`klip` memakai `"patok": "<nama>"` + `"dari": <detik sesudahnya, boleh negatif>`. Nama = bagian rekaman (`a.bagian`) atau tanda momen (`a.tanda` di skrip rekam, tercatat di `rekaman/<tema>.json`). Detik mutlak ditolak penyusun, karena waktu adegan bergeser tiap tema direkam ulang. Kolom opsional `tanpaTeks` (mis. `["TANGGAL"]`) membuat penyusun membaca tiap frame potongan dengan OCR dan menolak render kalau kata itu terbaca. Setelah render: `python3 video/periksa_ocr.py rekaman/video/<id>.mp4` (OCR tiap 0,25 s: tanggal, harga, "AI"; hasil "AI" dari foto bisa salah baca, cek frame-nya).
+
 Perintah gaya G:
 1. `node rekam/rekam.mjs <tema>`
 2. `video/konten/<id>.json`: tiap adegan `judul`, `sub`, `naskah`, `rekaman {dari, laju}`, opsional `zoom {x, y, s, mulai, lama}`; adegan terakhir `penutup: true` hanya berisi tagline; `lagu` untuk musik latar.
@@ -154,4 +156,5 @@ Perintah gaya B (POV):
 - [ ] Teks penting terbaca dan tidak tertutup tombol aplikasi.
 - [ ] Gerak halus dan tidak menutupi isi layar.
 - [ ] QR yang tampil terbaca pemindai dan menuju alamat yang benar.
+- [ ] `python3 video/periksa_ocr.py` bersih (tanggal, harga, AI), temuan dicek dengan mata.
 - [ ] Gaya bernarasi: pergantian adegan pas awal kalimat, logo muncul pas tagline diucapkan, transkrip ulang utuh.

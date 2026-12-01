@@ -8,17 +8,21 @@ export async function main(a){
   const pusat = async sel => { const b = await kotak(sel); return { x:b.x + b.width/2, y:b.y + b.height/2 }; };
   a.bagian("kelas");
   await jeda(1500); await a.baca("#judulKelas");
+  a.tanda("kertas-diketuk");
   await a.ketuk("#kertasK", { tunggu:1200 });
   for (let i = 0; i < 3; i++){
     /* KETAHUAN=1 (untuk konten video): sekali menekan Oper saat Bu Guru menoleh, supaya momen ketahuan terekam.
        Tidak mengurangi apa-apa di tema; tanpa variabel ini (dan saat diukur) perilakunya tidak berubah. */
     if (process.env.KETAHUAN && i === 1){
+      await page.waitForFunction(() => { const s = document.querySelector("#status"); return s && s.classList.contains("awas"); }, null, { timeout:15000 });
+      a.tanda("awas");
       await page.waitForFunction(() => { const s = document.querySelector("#status"); return s && s.classList.contains("bahaya"); }, null, { timeout:15000 });
       await a.ketuk("#oper", { tunggu:1300 });
     }
     await page.waitForFunction(() => { const s = document.querySelector("#status"); return s && !s.classList.contains("bahaya") && !s.classList.contains("awas"); }, null, { timeout:15000 });
     await jeda(500);
     await page.waitForFunction(() => { const s = document.querySelector("#status"); return s && !s.classList.contains("bahaya") && !s.classList.contains("awas"); }, null, { timeout:15000 });
+    a.tanda("oper-" + (i + 1));
     await a.ketuk("#oper", { tunggu:900 }); await a.baca(`#catatanL li >> nth=${i}`);
   }
   await a.lanjut();
@@ -39,6 +43,7 @@ export async function main(a){
 
   a.bagian("ps");
   await jeda(1200); await a.baca("#judulAkhir"); await a.baca("#pilihan");
+  a.tanda("centang");
   await a.ketuk("#pilihan .utama", { tunggu:1400 });
   await page.locator("#akhir.tampil").waitFor({ timeout:8000 });
 }

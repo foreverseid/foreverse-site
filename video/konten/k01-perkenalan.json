@@ -15,7 +15,8 @@
       "naskah": "Kalau aku bilang ini surat... kamu percaya nggak?",
       "rekaman": {
         "tema": "mesin-capit",
-        "dari": 8,
+        "patok": "mesin",
+        "dari": 7.999,
         "laju": 2.5
       },
       "kunci": 1.4
@@ -27,7 +28,8 @@
       "naskah": "Ini juga surat. Dia ngusap embunnya, tulisan kamu muncul.",
       "rekaman": {
         "tema": "payung",
-        "dari": 15.9,
+        "patok": "embun",
+        "dari": 1.232,
         "laju": 3.5
       },
       "masuk": "jatuh",
@@ -40,7 +42,8 @@
       "naskah": "Yang ini, dia nyalain lilin dulu sebelum baca.",
       "rekaman": {
         "tema": "meja-dua",
-        "dari": 15.2,
+        "patok": "lilin",
+        "dari": 0.376,
         "laju": 1.5
       },
       "masuk": "naik",
@@ -53,7 +56,8 @@
       "naskah": "Lagi LDR? Dia geser jaraknya sampai ketemu kamu.",
       "rekaman": {
         "tema": "sampai-ketemu",
-        "dari": 10.2,
+        "patok": "jarak",
+        "dari": 0.469,
         "laju": 3.4
       },
       "masuk": "geser",
@@ -66,7 +70,8 @@
       "naskah": "Fotonya foto kalian. Kalimatnya, kamu yang nulis.",
       "rekaman": {
         "tema": "selamanya",
-        "dari": 31.6,
+        "patok": "kartu",
+        "dari": 1.129,
         "laju": 2.5
       },
       "masuk": "miring",
@@ -79,7 +84,8 @@
       "naskah": "Ujung-ujungnya... <short pause> tetap surat dari kamu, buat dia.",
       "rekaman": {
         "tema": "selamanya",
-        "dari": 45.6,
+        "patok": "surat",
+        "dari": 0.492,
         "laju": 2
       },
       "masuk": "putar",
@@ -99,7 +105,8 @@
       "naskah": "Kirimnya bisa lewat link, atau QR yang bisa kamu cetak.",
       "rekaman": {
         "tema": "situs-qr",
-        "dari": 1.2,
+        "patok": "jadi",
+        "dari": 0.228,
         "laju": 2.5
       },
       "masuk": "zoom",
@@ -119,7 +126,8 @@
       "naskah": "Penasaran? Coba mainin sendiri contohnya. Link-nya ada di bio.",
       "rekaman": {
         "tema": "situs-katalog",
-        "dari": 1.5,
+        "patok": "katalog",
+        "dari": 0.124,
         "laju": 2
       },
       "masuk": "naik",

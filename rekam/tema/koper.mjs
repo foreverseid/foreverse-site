@@ -29,8 +29,10 @@ export async function main(a){
 
   a.bagian("boarding-pass");
   await a.ketuk("#cetak", { tunggu:1900 });
+  a.tanda("pass-diambil");                       // sesudah ini boarding pass (bertanggal) terlihat utuh
   await a.ketuk("#passAmbil", { tunggu:800 });
   await a.baca("#passMuka");
+  a.tanda("pass-dibalik");                       // kartu mulai berputar ke sisi surat
   await a.ketuk("#pass", { tunggu:1000 });
   await a.baca("#passTulis");
   await a.lanjut();

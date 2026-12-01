@@ -14,6 +14,8 @@ import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { extname, join, resolve } from "node:path";
 import { renderLagu } from "./lagu.mjs";
 import { qrHati } from "./qrhati.mjs";
+import { patok } from "./patok.mjs";
+import { periksaTanpaTeks } from "./tanpateks.mjs";
 
 const AKAR = resolve(new URL("..", import.meta.url).pathname);
 const FPS = 30;
@@ -24,11 +26,14 @@ const durasi = f => +execFileSync("ffprobe", ["-v","error","-show_entries","form
 const rekamanTema = join(AKAR, "rekaman", K.tema + ".mp4"), dataTema = join(AKAR, "rekaman", K.tema + ".json");
 const perintah = `jalankan LAYAR=540x760 SUARA=1 node rekam/rekam.mjs ${K.tema}`;
 if (!existsSync(rekamanTema) || !existsSync(dataTema)) throw new Error("rekaman belum ada: " + perintah);
-const suaraTema = JSON.parse(await readFile(dataTema, "utf8")).suara;
+const dataRekaman = JSON.parse(await readFile(dataTema, "utf8")), suaraTema = dataRekaman.suara;
 if (!suaraTema) throw new Error("rekaman tanpa bunyi tema: " + perintah);
 const ukuran = execFileSync("ffprobe", ["-v","error","-show_entries","stream=width,height","-of","csv=p=0", rekamanTema]).toString().trim();
 if (ukuran !== "1080,1520") throw new Error(`ukuran rekaman ${ukuran}, harus 1080,1520: ${perintah}`);
 await mkdir(KERJA, { recursive:true });
+
+/* potongan dipatok ke momen rekaman (video/patok.mjs), bukan detik mutlak */
+for (const k of K.klip) k.dari = patok(dataRekaman, k, "klip");
 
 /* 1. frame rekaman tiap potongan tema */
 for (const [i, k] of K.klip.entries()){
@@ -37,6 +42,7 @@ for (const [i, k] of K.klip.entries()){
   ff("-ss", String(k.dari), "-t", String(k.lama + .4), "-i", rekamanTema, "-vf", `fps=${FPS}`, "-q:v", "3", join(k.dir, "%05d.jpg"));
   k.frame = (await readdir(k.dir)).sort();
 }
+periksaTanpaTeks(K.tanpaTeks, K.klip);
 
 /* jadwal ketukan tiap pesan "aku": jeda tidak rata seperti jempol sungguhan (lebih lama di awal kata
    dan sesudah tanda baca), boleh salah ketik lalu dihapus. Dipakai layar DAN bunyinya.

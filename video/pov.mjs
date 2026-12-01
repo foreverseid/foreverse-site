@@ -6,7 +6,7 @@
      node video/pov.mjs video/konten/<id>.json           → rekaman/video/<id>.mp4 + <id>-sampul.jpg
      SAMPEL=0,3,12 node video/pov.mjs …                  → hanya lembar frame di detik-detik itu
      SUARA_SAJA=1 node video/pov.mjs …                   → gambar tetap, hanya suara dicampur ulang
-   Berkas konten: tema, adegan [{t, teks, rekaman{dari, laju}, zoom?, kocok?, bunyiTema?}], qr {t, tautan, tampil},
+   Berkas konten: tema, tanpaTeks? [kata terlarang, dibaca OCR], adegan [{t, teks, rekaman{patok, dari, laju}, zoom?, kocok?, bunyiTema?}], qr {t, tautan, tampil},
    tutup, selesai, slogan, musik {lagu, volume?}. Adegan QR tidak punya "rekaman". */
 import { chromium } from "playwright";
 import { createServer } from "node:http";
@@ -16,6 +16,8 @@ import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { extname, join, resolve } from "node:path";
 import { renderLagu } from "./lagu.mjs";
 import { qrHati } from "./qrhati.mjs";
+import { patok } from "./patok.mjs";
+import { periksaTanpaTeks } from "./tanpateks.mjs";
 
 const AKAR = resolve(new URL("..", import.meta.url).pathname);
 const FPS = 30;
@@ -26,12 +28,15 @@ const durasi = f => +execFileSync("ffprobe", ["-v","error","-show_entries","form
 const rekamanTema = join(AKAR, "rekaman", K.tema + ".mp4"), dataTema = join(AKAR, "rekaman", K.tema + ".json");
 const perintah = `jalankan SUARA=1 node rekam/rekam.mjs ${K.tema}`;
 if (!existsSync(rekamanTema) || !existsSync(dataTema)) throw new Error("rekaman belum ada: " + perintah);
-const suaraTema = JSON.parse(await readFile(dataTema, "utf8")).suara;
+const dataRekaman = JSON.parse(await readFile(dataTema, "utf8")), suaraTema = dataRekaman.suara;
 if (!suaraTema) throw new Error("rekaman tanpa bunyi tema: " + perintah);
 const ukuran = execFileSync("ffprobe", ["-v","error","-show_entries","stream=width,height","-of","csv=p=0", rekamanTema]).toString().trim();
 if (ukuran !== "1080,1920") throw new Error(`ukuran rekaman ${ukuran}, harus 1080,1920: ${perintah}`);
 if (K.selesai < 25 || K.selesai > 35) throw new Error(`durasi ${K.selesai} detik, standar 25–35`);
 await mkdir(KERJA, { recursive:true });
+
+/* potongan dipatok ke momen rekaman (video/patok.mjs), bukan detik mutlak */
+for (const a of K.adegan) if (a.rekaman) a.rekaman.dari = patok(dataRekaman, a.rekaman, "adegan");
 
 /* 1. frame rekaman tiap adegan (laju ≤3,5×, standar) */
 K.adegan.forEach((a, i) => { a.akhir = i + 1 < K.adegan.length ? K.adegan[i + 1].t : K.tutup; });
@@ -45,6 +50,7 @@ for (const [i, a] of K.adegan.entries()){
      "-vf", `setpts=PTS/${laju},fps=${FPS}`, "-q:v", "3", join(a.dir, "%05d.jpg"));
   a.frame = (await readdir(a.dir)).sort();
 }
+periksaTanpaTeks(K.tanpaTeks, K.adegan.filter(a => a.frame).map(a => ({ dir:a.dir, frame:a.frame, lama:a.akhir - a.t })));
 
 /* 2. panggung */
 const srv = await new Promise(ok => { const s = createServer(async (q, r) => {

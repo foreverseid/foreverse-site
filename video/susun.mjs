@@ -14,6 +14,7 @@ import { existsSync } from "node:fs";
 import { execFileSync, spawn } from "node:child_process";
 import { extname, join, resolve } from "node:path";
 import { renderLagu } from "./lagu.mjs";
+import { patok } from "./patok.mjs";
 
 const AKAR = resolve(new URL("..", import.meta.url).pathname);
 const FPS = 30;
@@ -27,6 +28,9 @@ const ENC = ["-c:v","libx264","-preset","veryfast","-crf","18","-pix_fmt","yuv42
 
 for (const A of K.adegan) if (A.rekaman && !existsSync(sumber(A)))
   throw new Error(`rekaman belum ada: jalankan node rekam/rekam.mjs ${A.rekaman.tema || K.tema}`);
+/* potongan dipatok ke bagian/tanda rekaman (video/patok.mjs), bukan detik mutlak */
+for (const A of K.adegan) if (A.rekaman)
+  A.rekaman.dari = patok(JSON.parse(await readFile(sumber(A).replace(/\.mp4$/, ".json"), "utf8")), A.rekaman, "adegan");
 await mkdir(KERJA, { recursive:true });
 
 /* 1. durasi tiap adegan: ikut narasi (+jeda), minimal K.adegan[i].durasi */
