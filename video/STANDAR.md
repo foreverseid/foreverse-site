@@ -108,7 +108,7 @@ Satu video yang menyambung potongan pendek dari 3–5 tema, tiap potongan minima
 - Komentar sematan dibuka `P.P.S.`
 - **4 tagar** (maks. 5): #suratdigital, #foreverse, 1 momen, 1 hubungan.
 - Nama seri dan nomor tidak ditulis di sosmed; hanya untuk arsip di Google Drive.
-- Tautan bio berlabel: `foreverse.id/?utm_source=tiktok&utm_campaign=bio` (Instagram: `utm_source=instagram`).
+- Tautan bio Instagram dan TikTok: `https://foreverse.id` polos, tanpa label utm (diputuskan 1 Des 2026, lebih rapi).
 - Jam utama 19.00 WIB. 3 hari pertama unggah setiap hari, lalu tiap 2 hari.
 - Catat metrik hari ke-1 dan ke-7 di spreadsheet "Kalender & Metrik Konten".
 - Sistem komunikasi lengkap: dokumen `claude/sistem-komunikasi-sosmed.md`; berkas induk di Google Drive.
