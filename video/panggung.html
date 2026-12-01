@@ -114,7 +114,7 @@ window.gambar = async (i, t, src) => {
     if (img.getAttribute("src") !== src){ img.src = src; await img.decode().catch(() => {}); }
     const z = A.zoom; let s = 1, x = 0, y = 0;
     if (z){ /* titik (z.x, z.y) dibawa ke tengah layar HP, tanpa keluar dari tepi rekaman */
-      const p = halus((t - (z.mulai || 0)) / (z.lama || .9)); s = 1 + (z.s - 1) * p;
+      const q = halus((t - (z.mulai || 0)) / (z.lama || .9)), p = z.balik ? 1 - q : q; s = 1 + (z.s - 1) * p; /* balik: mulai sudah diperbesar, lalu mundur ke ukuran penuh */
       const W = img.clientWidth, H = img.clientHeight;
       x = jepit((W / 2 - s * W * z.x) * p, W - s * W, 0); y = jepit((H / 2 - s * H * z.y) * p, H - s * H, 0); }
     img.style.transform = `translate(${x}px,${y}px) scale(${s})`;
