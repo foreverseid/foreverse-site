@@ -309,7 +309,7 @@ label.lbl{display:block;font-size:.76rem;font-weight:600;color:var(--ink-soft);m
 
 /* metode */
 .metode-daftar{display:grid;gap:10px}
-.metode{display:grid;grid-template-columns:minmax(0,1fr) 130px 100px 110px;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--garis);border-radius:14px}
+.metode{display:grid;grid-template-columns:minmax(0,1fr) 130px 100px 130px 110px;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--garis);border-radius:14px}
 .metode .km{display:flex;align-items:center;gap:12px;min-width:0}
 .metode.aktif{border-color:#CFC8EE;background:#FBFAFE}
 .metode .nm b{display:block;font-size:.92rem}
@@ -606,7 +606,7 @@ label.lbl{display:block;font-size:.76rem;font-weight:600;color:var(--ink-soft);m
     <section class="hal" id="h-bayar" hidden>
       <div class="kartu">
         <h3>Metode pembayaran</h3>
-        <p class="ket">Nyalakan hanya metode yang <b>sudah disetujui DOKU</b>, dengan biaya sesuai tarif DOKU (Rp tetap dan/atau % dari harga). Biayanya ditagihkan ke pembeli dan tampil sebelum bayar. Pembeli memilih metodenya di langkah terakhir formulir; metode pertama yang menyala jadi pilihan bawaan.</p>
+        <p class="ket">Nyalakan hanya metode yang <b>sudah disetujui DOKU</b>, dengan biaya sesuai tarif DOKU (Rp tetap dan/atau % dari harga). Biayanya ditagihkan ke pembeli dan tampil sebelum bayar. Pembeli memilih metodenya di langkah terakhir formulir; metode pertama yang menyala jadi pilihan bawaan. <b>Minimum total</b> = batas DOKU per transaksi (harga setelah promo + biaya); metode yang totalnya di bawah batas itu tidak ditampilkan ke pembeli, termasuk saat perpanjangan.</p>
         <div class="metode-daftar" id="mDaftar"></div>
         <div style="margin-top:14px"><button class="tbl utama" id="mSimpan" type="button">Simpan metode</button></div>
         <p class="kabar" id="mKabar"></p>
@@ -1302,6 +1302,7 @@ label.lbl{display:block;font-size:.76rem;font-weight:600;color:var(--ink-soft);m
         '<span class="nm"><b>' + esc(m.nama) + '</b><span>' + esc(m.ket || m.kode) + '</span></span></span>' +
         '<span class="f-tetap"><label class="lbl">Biaya tetap</label><input class="isian rp mTetap" type="number" min="0" step="10" value="' + m.tetap + '" inputmode="numeric"></span>' +
         '<span class="f-persen"><label class="lbl">Biaya %</label><input class="isian mPersen" type="number" min="0" max="10" step="0.1" value="' + m.persen + '" inputmode="decimal"></span>' +
+        '<span class="f-min"><label class="lbl">Minimum total</label><input class="isian rp mMin" type="number" min="1" step="1000" value="' + (m.min || 1) + '" inputmode="numeric"></span>' +
         '<span class="contoh"><span class="redup" style="font-size:.74rem">Pembeli bayar</span><b>' + rp(a.harga + m.tetap + Math.ceil(a.harga * m.persen / 100)) + '</b></span></div>';
     }).join("");
   }
@@ -1316,7 +1317,7 @@ label.lbl{display:block;font-size:.76rem;font-weight:600;color:var(--ink-soft);m
   $("mDaftar").addEventListener("change", function(e){ var r = e.target.closest(".metode"); if(r) r.classList.toggle("aktif", r.querySelector(".mAktif").checked); });
   $("mSimpan").addEventListener("click", async function(){
     var metode = {};
-    document.querySelectorAll("#mDaftar .metode").forEach(function(r){ metode[r.dataset.m] = { aktif: r.querySelector(".mAktif").checked, tetap: Number(r.querySelector(".mTetap").value), persen: Number(r.querySelector(".mPersen").value) }; });
+    document.querySelectorAll("#mDaftar .metode").forEach(function(r){ metode[r.dataset.m] = { aktif: r.querySelector(".mAktif").checked, tetap: Number(r.querySelector(".mTetap").value), persen: Number(r.querySelector(".mPersen").value), min: Number(r.querySelector(".mMin").value) || 1 }; });
     try{ await panggil({ aksi:"atur", metode: metode }); await muatAtur(); kabar("mKabar", "Tersimpan. Formulir memakai metode ini dalam ±1 menit."); }
     catch(e){ kabar("mKabar", e.message, true); }
   });

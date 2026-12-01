@@ -2078,7 +2078,7 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
   }
 
   /* ── harga, tema yang dibuka, dan kode promo (diatur dari /developer) ── */
-  var HARGA_KINI = 15000, BIAYA_KINI = 1110, PROMO = { kode:"", potongan:0 }, METODE = [], METODE_PILIH = null;
+  var HARGA_KINI = 15000, BIAYA_KINI = 1110, PROMO = { kode:"", potongan:0 }, METODE = [], METODE_SEMUA = [], METODE_PILIH = null, KURANG_MIN = false;
   function biayaKini(){
     if(HARGA_KINI - PROMO.potongan <= 0) return 0;
     var m = METODE_PILIH; if(!m) return BIAYA_KINI;
@@ -2104,7 +2104,17 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
       : "Bayar pakai " + m.nama + ", nanti diarahkan ke " + m.ket + "." + (METODE.length > 1 ? " Kalau gagal, pilih metode lain di atas." : "");
   }
   function rpTeks(n){ return "Rp" + Number(n || 0).toLocaleString("id-ID"); }
+  /* hanya metode yang batas minimum DOKU-nya terpenuhi oleh total (harga setelah promo + biaya metode itu) */
+  function saringMetode(){
+    var h = HARGA_KINI - PROMO.potongan;
+    var bisa = METODE_SEMUA.filter(function(m){ return h + m.tetap + Math.ceil(h * m.persen / 100) >= (m.min || 1); });
+    var sama = bisa.length === METODE.length && bisa.every(function(m, i){ return METODE[i] === m; });
+    METODE = bisa;
+    if(!METODE_PILIH || METODE.indexOf(METODE_PILIH) < 0) METODE_PILIH = METODE[0] || null;
+    if(!sama) gambarMetode();
+  }
   function gambarHarga(){
+    saringMetode();
     $("rpHarga").textContent = rpTeks(HARGA_KINI);
     $("rpBiaya").textContent = rpTeks(biayaKini());
     $("lblBiaya").textContent = "Biaya transaksi " + (METODE_PILIH ? METODE_PILIH.nama : "QRIS");
@@ -2118,13 +2128,16 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
     if(!MODE_EDIT) $("tblKirim").textContent = gratis ? "Buat suratku" : "Lanjut ke pembayaran";
     if(gratis) $("catatanKirim").textContent = "Surat ini gratis, jadi tidak perlu bayar. Tautannya langsung jadi.";
     else if(METODE_PILIH) gambarCatatan();
+    var kurang = !MODE_EDIT && !gratis && METODE_SEMUA.length > 0 && !METODE.length;
+    if(kurang) $("catatanKirim").textContent = "Total " + rpTeks(HARGA_KINI - PROMO.potongan + BIAYA_KINI) + " di bawah batas minimum semua metode pembayaran yang tersedia. Hapus atau ganti kode promonya, ya.";
+    if(kurang !== KURANG_MIN){ KURANG_MIN = kurang; $("tblKirim").disabled = kurang; }
     $("cipHarga").textContent = rpTeks(HARGA_KINI - PROMO.potongan);
   }
   fetch("/api/info").then(function(r){ return r.json(); }).then(function(i){
     if(!i || !i.ok) return;
     HARGA_KINI = i.harga; BIAYA_KINI = i.biaya;
-    METODE = i.metode || []; METODE_PILIH = METODE[0] || null; gambarMetode(); gambarHarga();
-    if(!MODE_EDIT && !METODE.length && i.harga > 0){ $("temaTutup").textContent = "Pembayaran sedang tidak tersedia. Coba lagi sebentar lagi, ya."; $("temaTutup").hidden = false; $("tblKirim").disabled = true; }
+    METODE_SEMUA = i.metode || []; METODE = METODE_SEMUA.slice(); METODE_PILIH = METODE[0] || null; gambarMetode(); gambarHarga();
+    if(!MODE_EDIT && !METODE_SEMUA.length && i.harga > 0){ $("temaTutup").textContent = "Pembayaran sedang tidak tersedia. Coba lagi sebentar lagi, ya."; $("temaTutup").hidden = false; $("tblKirim").disabled = true; }
     if(!MODE_EDIT && (i.tema_mati || []).indexOf(TEMA) > -1){ $("temaTutup").hidden = false; $("tblKirim").disabled = true; }
     if(!MODE_EDIT && i.tutup){ $("temaTutup").textContent = i.tutup; $("temaTutup").hidden = false; $("tblKirim").disabled = true; }
   }).catch(function(){});

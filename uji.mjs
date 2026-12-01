@@ -2214,6 +2214,69 @@ await uji("metode bayar diatur dari /developer: DANA dibuka dgn biaya 1,5%, dita
   sama((await L.notifikasi(notifSukses(b.order_id, 15225))).status, 200, "jumlah DANA diterima");
 });
 
+const BUKA_EW = { EMONEY_OVO: { aktif: true, tetap: 0, persen: 1.5 }, EMONEY_DANA: { aktif: true, tetap: 0, persen: 1.5 } };
+const POSJ = b => ({ method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) });
+
+await uji("M1: minimum total per metode disaring sesuai total (info, promo), bisa diatur di /developer", async () => {
+  const L = await buatLingkungan();
+  await admin(L, { aksi: "atur", metode: BUKA_EW });
+  const info = await (await L.panggil("/api/info")).json();
+  sama(info.metode.map(m => m.kode).join(), "QRIS,EMONEY_DANA,EMONEY_OVO", "harga normal: semua tampil");
+  sama(info.metode.find(m => m.kode === "EMONEY_OVO").min, 10000, "min OVO bawaan");
+  sama(info.metode.find(m => m.kode === "QRIS").min, 1, "min QRIS bawaan");
+  await admin(L, { aksi: "promo_simpan", kode: "SETENGAH", jenis: "persen", nilai: 50 });
+  const pr = await (await L.panggil("/api/promo", POSJ({ kode: "SETENGAH" }))).json();
+  sama(pr.harga, 7500, "50% dari 15.000");
+  sama(pr.metode.map(m => m.kode).join(), "QRIS", "promo 50%: OVO dan DANA tidak tampil");
+  await admin(L, { aksi: "atur", metode: Object.assign({}, BUKA_EW, { EMONEY_OVO: { aktif: true, tetap: 0, persen: 1.5, min: 5000 } }) });
+  const pr2 = await (await L.panggil("/api/promo", POSJ({ kode: "SETENGAH" }))).json();
+  harus(pr2.metode.some(m => m.kode === "EMONEY_OVO"), "minimum OVO diturunkan dari /developer: OVO tampil lagi");
+  await admin(L, { aksi: "atur", metode: { QRIS: { aktif: true, tetap: 560, persen: 0, min: 20000 }, EMONEY_OVO: { aktif: false }, EMONEY_DANA: { aktif: false } } });
+  sama((await (await L.panggil("/api/info")).json()).metode.length, 0, "total di bawah semua minimum: daftar kosong");
+});
+
+await uji("M2: API menolak bayar dengan metode yang minimumnya tidak terpenuhi (pesanan & perpanjangan)", async () => {
+  const L = await buatLingkungan();
+  await admin(L, { aksi: "atur", metode: BUKA_EW });
+  await admin(L, { aksi: "promo_simpan", kode: "SETENGAH", jenis: "persen", nilai: 50 });
+  const d = await buatDrafDengan(L, { promo: "SETENGAH" });
+  sama(d.jumlah, 7500, "harga promo");
+  const r = await L.panggil("/api/bayar", POSJ({ kode: d.kode, metode: "EMONEY_OVO" }));
+  sama(r.status, 400, "OVO ditolak");
+  const j = await r.json();
+  harus(/minimum OVO/.test(j.pesan) && /Rp10\.000/.test(j.pesan) && !/nggak|gak\b/.test(j.pesan), "pesan jelas: " + j.pesan);
+  sama(L.catatan.panggilan.filter(x => x.jalur === "/checkout/v1/payment").length, 0, "tidak ada panggilan DOKU");
+  const ok = await (await L.panggil("/api/bayar", POSJ({ kode: d.kode, metode: "QRIS" }))).json();
+  harus(!!ok.order_id, "QRIS tetap bisa");
+  /* perpanjangan Rp5.000 + biaya: hanya QRIS */
+  const p = await lunaskan(L);
+  const info = await (await L.panggil("/api/perpanjang/info?token=" + p.token)).json();
+  sama(info.metode.map(m => m.kode).join(), "QRIS", "perpanjangan hanya QRIS");
+  sama((await L.panggil("/api/perpanjang", POSJ({ token: p.token, metode: "EMONEY_DANA" }))).status, 400, "DANA ditolak untuk perpanjangan");
+  harus(!!(await (await L.panggil("/api/perpanjang", POSJ({ token: p.token }))).json()).order_id, "tanpa pilihan: QRIS");
+});
+
+await uji("M3: promo 100% gratis tanpa DOKU; promo persen mengikuti persentasenya tanpa batas bawah", async () => {
+  const L = await buatLingkungan();
+  await admin(L, { aksi: "promo_simpan", kode: "PENUH", jenis: "persen", nilai: 100 });
+  await admin(L, { aksi: "promo_simpan", kode: "HAMPIR", jenis: "persen", nilai: 95 });
+  sama((await (await L.panggil("/api/promo", POSJ({ kode: "HAMPIR" }))).json()).harga, 750, "95%: Rp750, tidak dinaikkan ke Rp1.000");
+  const d = await buatDrafDengan(L, { promo: "PENUH" });
+  sama(d.jumlah, 0, "gratis");
+  const b = await (await L.panggil("/api/bayar", POSJ({ kode: d.kode, metode: "EMONEY_OVO" }))).json();
+  harus(b.gratis && b.sudah, "langsung jadi");
+  sama(L.catatan.panggilan.filter(x => x.jalur === "/checkout/v1/payment").length, 0, "tanpa DOKU");
+});
+
+await uji("M4: formulir menyaring metode sesuai total dan memberi pesan kalau tidak ada yang tersisa", async () => {
+  const h = await readFile("pesan.html", "utf8");
+  harus(/function saringMetode\(\)/.test(h) && /m\.min/.test(h), "penyaringan di formulir");
+  harus(/di bawah batas minimum semua metode/.test(h), "pesan saat kosong");
+  const pj = await readFile("perpanjang.html", "utf8");
+  harus(/kurang_min/.test(pj), "pesan di halaman perpanjangan");
+  harus(/class="isian rp mMin"/.test(await readFile("developer.html", "utf8")), "kolom minimum di /developer");
+});
+
 await uji("kreator: kode referral tanpa potongan + komisi 20%, saldo berkurang setelah dicatat dibayar", async () => {
   const L = await buatLingkungan();
   harus(!(await admin(L, { aksi: "promo_simpan", kode: "TANPA", jenis: "rupiah", nilai: 0 })).ok, "nilai 0 tanpa kreator ditolak");

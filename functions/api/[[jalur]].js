@@ -238,21 +238,26 @@ const DOKU = {
      yang diuji ke DOKU sungguhan - uji satu transaksi tiap metode
      setelah dibuka. */
   metodeTersedia: [
-    { kode: "QRIS", nama: "QRIS", ket: "GoPay, OVO, DANA, ShopeePay, m-banking", tetap: 560, persen: 0, aktif: true },
-    { kode: "EMONEY_DANA", nama: "DANA", ket: "aplikasi DANA", tetap: 0, persen: 0, aktif: false },
-    { kode: "EMONEY_OVO", nama: "OVO", ket: "aplikasi OVO", tetap: 0, persen: 0, aktif: false },
-    { kode: "EMONEY_SHOPEE_PAY", nama: "ShopeePay", ket: "aplikasi Shopee", tetap: 0, persen: 0, aktif: false },
-    { kode: "EMONEY_LINKAJA", nama: "LinkAja", ket: "aplikasi LinkAja", tetap: 0, persen: 0, aktif: false },
-    { kode: "EMONEY_DOKU", nama: "DOKU e-Wallet", ket: "aplikasi DOKU", tetap: 0, persen: 0, aktif: false },
+    { kode: "QRIS", nama: "QRIS", ket: "GoPay, OVO, DANA, ShopeePay, m-banking", tetap: 560, persen: 0, min: 1, aktif: true },
+    { kode: "EMONEY_DANA", nama: "DANA", ket: "aplikasi DANA", tetap: 0, persen: 0, min: 10000, aktif: false },
+    { kode: "EMONEY_OVO", nama: "OVO", ket: "aplikasi OVO", tetap: 0, persen: 0, min: 10000, aktif: false },
+    { kode: "EMONEY_SHOPEE_PAY", nama: "ShopeePay", ket: "aplikasi Shopee", tetap: 0, persen: 0, min: 10000, aktif: false },
+    { kode: "EMONEY_LINKAJA", nama: "LinkAja", ket: "aplikasi LinkAja", tetap: 0, persen: 0, min: 10000, aktif: false },
+    { kode: "EMONEY_DOKU", nama: "DOKU e-Wallet", ket: "aplikasi DOKU", tetap: 0, persen: 0, min: 10000, aktif: false },
     /* Virtual Account: cadangan saat QRIS/e-wallet gangguan. Biayanya biasanya
        Rp tetap per transaksi - isi sesuai tarif DOKU di /developer. Kode dari
        developers.doku.com → DOKU Checkout → Supported Payment Methods. */
-    { kode: "VIRTUAL_ACCOUNT_BRI", nama: "VA BRI", ket: "transfer ke Virtual Account BRI", tetap: 0, persen: 0, aktif: false },
-    { kode: "VIRTUAL_ACCOUNT_BNI", nama: "VA BNI", ket: "transfer ke Virtual Account BNI", tetap: 0, persen: 0, aktif: false },
-    { kode: "VIRTUAL_ACCOUNT_BANK_SYARIAH_MANDIRI", nama: "VA BSI", ket: "transfer ke Virtual Account BSI", tetap: 0, persen: 0, aktif: false },
-    { kode: "VIRTUAL_ACCOUNT_BANK_PERMATA", nama: "VA Permata", ket: "transfer ke Virtual Account Permata", tetap: 0, persen: 0, aktif: false },
-    { kode: "VIRTUAL_ACCOUNT_BANK_CIMB", nama: "VA CIMB Niaga", ket: "transfer ke Virtual Account CIMB Niaga", tetap: 0, persen: 0, aktif: false },
-    { kode: "VIRTUAL_ACCOUNT_DOKU", nama: "VA bank lain", ket: "transfer dari bank mana pun ke Virtual Account DOKU", tetap: 0, persen: 0, aktif: false }
+    /* min = total minimum per transaksi (harga + biaya), dari docs.doku.com →
+       Accept Payments → Requirements and Limitations (dicek 1 Des 2026): QRIS Rp1,
+       e-wallet Rp10.000, VA BRI/BNI/BSI/Permata Rp1, VA CIMB Rp10.000. "VA bank lain"
+       diisi Rp10.000 (docs: "Other banks" Rp10.000; VA DOKU sendiri Rp1) - belum
+       terbukti dengan transaksi sungguhan. Bisa diubah di /developer. */
+    { kode: "VIRTUAL_ACCOUNT_BRI", nama: "VA BRI", ket: "transfer ke Virtual Account BRI", tetap: 0, persen: 0, min: 1, aktif: false },
+    { kode: "VIRTUAL_ACCOUNT_BNI", nama: "VA BNI", ket: "transfer ke Virtual Account BNI", tetap: 0, persen: 0, min: 1, aktif: false },
+    { kode: "VIRTUAL_ACCOUNT_BANK_SYARIAH_MANDIRI", nama: "VA BSI", ket: "transfer ke Virtual Account BSI", tetap: 0, persen: 0, min: 1, aktif: false },
+    { kode: "VIRTUAL_ACCOUNT_BANK_PERMATA", nama: "VA Permata", ket: "transfer ke Virtual Account Permata", tetap: 0, persen: 0, min: 1, aktif: false },
+    { kode: "VIRTUAL_ACCOUNT_BANK_CIMB", nama: "VA CIMB Niaga", ket: "transfer ke Virtual Account CIMB Niaga", tetap: 0, persen: 0, min: 10000, aktif: false },
+    { kode: "VIRTUAL_ACCOUNT_DOKU", nama: "VA bank lain", ket: "transfer dari bank mana pun ke Virtual Account DOKU", tetap: 0, persen: 0, min: 10000, aktif: false }
   ],
 
   jatuhTempoMenit: 60,                    // umur halaman pembayaran
@@ -1552,7 +1557,8 @@ function gabungMetode(json) {
     return Object.assign({}, m, {
       aktif: a.aktif === undefined ? m.aktif : !!a.aktif,
       tetap: a.tetap === undefined ? m.tetap : Math.max(0, Math.round(Number(a.tetap) || 0)),
-      persen: a.persen === undefined ? m.persen : Math.max(0, Math.min(10, Number(a.persen) || 0))
+      persen: a.persen === undefined ? m.persen : Math.max(0, Math.min(10, Number(a.persen) || 0)),
+      min: a.min === undefined ? m.min : Math.max(1, Math.round(Number(a.min) || 1))
     });
   });
 }
@@ -1561,10 +1567,25 @@ function pilihMetode(daftar, kode) {
   const aktif = daftar.filter(m => m.aktif);
   return (kode ? aktif.find(m => m.kode === kode) : aktif[0]) || null;
 }
+/* metode yang menyala DAN minimum totalnya (harga + biaya metode itu) terpenuhi */
+function cukupMin(m, harga) { return harga + biayaMetode(m, harga) >= (m.min || 1); }
+function metodeUntuk(daftar, harga) { return daftar.filter(m => m.aktif && cukupMin(m, harga)); }
+/* pilih metode untuk dibayar: kode kosong = metode pertama yang memenuhi minimum.
+   Hasil: { m } atau { salah, status } */
+function metodeBayar(daftar, kode, harga) {
+  if (!kode) {
+    const m = metodeUntuk(daftar, harga)[0];
+    return m ? { m } : { salah: "Total " + rupiah(harga + biayaMetode(pilihMetode(daftar) || { tetap: 0, persen: 0 }, harga)) + " di bawah batas minimum semua metode pembayaran yang tersedia. Hapus atau ganti kode promonya, ya.", status: 400 };
+  }
+  const m = pilihMetode(daftar, kode);
+  if (!m) return { salah: "Metode pembayaran itu sedang tidak tersedia. Pilih yang lain, ya.", status: 503 };
+  if (!cukupMin(m, harga)) return { salah: "Total " + rupiah(harga + biayaMetode(m, harga)) + " di bawah batas minimum " + m.nama + " (" + rupiah(m.min) + "). Pilih metode lain, ya.", status: 400 };
+  return { m };
+}
 /* total yang harus dibayar; pesanan lama (sebelum ada kolom total) memakai biaya QRIS lama */
 function totalPesanan(b) { return b.total != null ? Number(b.total) : (b.jumlah == null ? HARGA : Number(b.jumlah)) + BIAYA_TRANSAKSI; }
 function totalPerpanjangan(row) { return row.total != null ? Number(row.total) : row.jumlah + BIAYA_TRANSAKSI; }
-function untukPublik(m, harga) { return { kode: m.kode, nama: m.nama, ket: m.ket, tetap: m.tetap, persen: m.persen, biaya: biayaMetode(m, harga) }; }
+function untukPublik(m, harga) { return { kode: m.kode, nama: m.nama, ket: m.ket, tetap: m.tetap, persen: m.persen, min: m.min, biaya: biayaMetode(m, harga) }; }
 
 async function simpanPengaturan(db, kunci, nilai) {
   await db.prepare(`INSERT OR REPLACE INTO pengaturan(kunci,nilai) VALUES(?,?)`).bind(kunci, String(nilai)).run();
@@ -1581,7 +1602,9 @@ async function hitungPromo(db, kode, harga) {
   if (!p || !p.aktif) return { ok: false, pesan: "Kode promo tidak dikenal." };
   if (p.sampai && Date.now() > p.sampai) return { ok: false, pesan: "Kode promo ini sudah berakhir." };
   if (p.kuota && p.terpakai >= p.kuota) return { ok: false, pesan: "Kuota kode promo ini sudah habis." };
-  let pot = p.jenis === "persen" ? Math.round(harga * Math.min(100, p.nilai) / 100) : p.nilai;
+  /* persen: harga baru = harga x (1 - persen), dibulatkan ke rupiah; tanpa batas bawah
+     (100% = gratis, lewat jalur tanpa DOKU). Metode yang minimumnya tidak terpenuhi disaring saat bayar. */
+  let pot = p.jenis === "persen" ? harga - Math.round(harga * (100 - Math.min(100, p.nilai)) / 100) : p.nilai;
   pot = Math.max(0, Math.min(pot, harga));
   return { ok: true, kode: k, potongan: pot, harga: harga - pot };
 }
@@ -1886,7 +1909,7 @@ export async function onRequest(ctx) {
     /* ── info publik: harga & tema yang sedang dibuka ───────────── */
     if (jalur === "info") {
       const a = await bacaPengaturan(db);
-      const metodeBuka = a.metode.filter(m => m.aktif);
+      const metodeBuka = metodeUntuk(a.metode, a.harga);
       return new Response(JSON.stringify({ ok: true, harga: a.harga,
         biaya: a.harga <= 0 ? 0 : metodeBuka.length ? biayaMetode(metodeBuka[0], a.harga) : BIAYA_TRANSAKSI,
         metode: metodeBuka.map(m => untukPublik(m, a.harga)), tema_mati: a.temaMati,
@@ -1899,9 +1922,11 @@ export async function onRequest(ctx) {
       const a = await bacaPengaturan(db);
       const pr = await hitungPromo(db, badan.kode, a.harga);
       if (!pr.ok) return salah(pr.pesan, 400);
-      const m0 = pilihMetode(a.metode, teks(badan.metode, 30)) || pilihMetode(a.metode);
+      const bisa = pr.harga > 0 ? metodeUntuk(a.metode, pr.harga) : [];
+      const m0 = bisa.find(m => m.kode === teks(badan.metode, 30)) || bisa[0];
       const bi = pr.harga <= 0 ? 0 : m0 ? biayaMetode(m0, pr.harga) : BIAYA_TRANSAKSI;
-      return jwb({ ok: true, kode: pr.kode, potongan: pr.potongan, harga: pr.harga, biaya: bi, total: pr.harga + bi });
+      return jwb({ ok: true, kode: pr.kode, potongan: pr.potongan, harga: pr.harga, biaya: bi, total: pr.harga + bi,
+        metode: bisa.map(m => untukPublik(m, pr.harga)) });
     }
 
     /* ── perpanjangan masa simpan (pemilik, lewat token edit) ──── */
@@ -1924,8 +1949,9 @@ export async function onRequest(ctx) {
       const kini = await db.prepare(`SELECT simpan_sampai FROM pesanan WHERE kode=?`).bind(b.kode).first();
       return jwb({ ok: true, kode: b.kode, penerima: JSON.parse(b.isi || "{}").penerima || "",
         simpan_sampai: kini.simpan_sampai, harga: a.hargaPerpanjang, bulan: BULAN_PERPANJANG,
-        biaya: (pilihMetode(a.metode) ? biayaMetode(pilihMetode(a.metode), a.hargaPerpanjang) : BIAYA_TRANSAKSI),
-        metode: a.metode.filter(m => m.aktif).map(m => untukPublik(m, a.hargaPerpanjang)),
+        biaya: (metodeUntuk(a.metode, a.hargaPerpanjang)[0] ? biayaMetode(metodeUntuk(a.metode, a.hargaPerpanjang)[0], a.hargaPerpanjang) : BIAYA_TRANSAKSI),
+        metode: metodeUntuk(a.metode, a.hargaPerpanjang).map(m => untukPublik(m, a.hargaPerpanjang)),
+        kurang_min: a.hargaPerpanjang > 0 && !metodeUntuk(a.metode, a.hargaPerpanjang).length && a.metode.some(m => m.aktif),
         menunggu: !!menunggu });
     }
     if (jalur === "perpanjang" && request.method === "POST") {
@@ -1940,8 +1966,9 @@ export async function onRequest(ctx) {
         await lunasiPerpanjangan(env, db, idG);
         return jwb({ ok: true, gratis: true });
       }
-      const mP = pilihMetode(a.metode, teks(badan.metode, 30));
-      if (!mP) return salah("Metode pembayaran itu sedang tidak tersedia. Pilih yang lain, ya.", 503);
+      const pilP = metodeBayar(a.metode, teks(badan.metode, 30), a.hargaPerpanjang);
+      if (pilP.salah) return salah(pilP.salah, pilP.status);
+      const mP = pilP.m;
       const biayaP = biayaMetode(mP, a.hargaPerpanjang);
       const orderId = "FP-" + b.kode + "-" + Date.now().toString(36);
       const isiP = JSON.parse(b.isi || "{}");
@@ -2109,8 +2136,9 @@ export async function onRequest(ctx) {
         await lunasi(env, db, kode, asal);
         return jwb({ ok: true, sudah: true, gratis: true, kode });
       }
-      const mB = pilihMetode(aturB.metode, teks(badan.metode, 30));
-      if (!mB) return salah("Metode pembayaran itu sedang tidak tersedia. Pilih yang lain, ya.", 503);
+      const pilB = metodeBayar(aturB.metode, teks(badan.metode, 30), hargaB);
+      if (pilB.salah) return salah(pilB.salah, pilB.status);
+      const mB = pilB.m;
       const biayaB = biayaMetode(mB, hargaB);
 
       const isi = JSON.parse(b.isi || "{}");
@@ -2458,7 +2486,8 @@ export async function onRequest(ctx) {
           const bersih = {};
           for (const m of DOKU.metodeTersedia) {
             const x = badan.metode[m.kode]; if (!x) continue;
-            bersih[m.kode] = { aktif: !!x.aktif, tetap: Math.max(0, Math.round(Number(x.tetap) || 0)), persen: Math.max(0, Math.min(10, Number(x.persen) || 0)) };
+            bersih[m.kode] = { aktif: !!x.aktif, tetap: Math.max(0, Math.round(Number(x.tetap) || 0)), persen: Math.max(0, Math.min(10, Number(x.persen) || 0)),
+              min: x.min === undefined ? m.min : Math.max(1, Math.round(Number(x.min) || 1)) };
           }
           if (!Object.values(Object.assign({}, ...gabungMetode(JSON.stringify(bersih)).map(m => ({ [m.kode]: m.aktif })))).some(Boolean))
             return salah("Minimal satu metode pembayaran harus dibuka.");
