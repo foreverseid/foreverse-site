@@ -56,6 +56,7 @@ const TEMA = {
   "sampai-ketemu": { nama: "Sampai Ketemu", ringkas: "Tema khas Foreverse untuk yang beda kota. Jarak kalian dalam kilometer sungguhan dia perpendek dengan jarinya, sampai tinggal memutuskan siapa yang datang." },
   "bangku-belakang": { nama: "Kertas dari Bangku Belakang", ringkas: "Kertas yang dioper diam-diam dari bangku belakang sampai ke mejanya, cuma saat guru menghadap papan. Tiap lipatan membawa pesanmu, lalu dia menjawab dengan mencentang kotak." },
   "mesin-capit": { nama: "Mesin Capit", ringkas: "Arcade di mal, versi kalian. Lama hubungan kalian tampil sebagai level, dia mengarahkan capit sendiri untuk mengambil kapsul kenangan, menukar tiket dengan foto-foto kalian, lalu menarik boneka hadiah utama yang membawa suratmu." },
+  "rekap-umurmu": { nama: "Rekap Umurmu", ringkas: "Setahun hidupnya dirangkum seperti rekap tahunan aplikasi musik. Dia memutar rekapnya sendiri, membuka angka umurnya, tiga hal tentang dia yang paling sering kamu putar ulang, foto-foto teratas, lalu menggosok kartu untuk tahu siapa pendengar nomor satunya." },
   "balon-huruf": { nama: "Balon Huruf", ringkas: "Kamarnya didekor balon. Dia memompa balon angka umurnya sampai tersenyum, mengeja namanya dengan balon huruf, menusuk tiga balon berisi harapanmu, lalu menarik tali balon hati yang membawa suratmu." },
   "kapsul-waktu": { nama: "Kapsul Waktu", ringkas: "Kapsul waktu yang dikubur untuk hari ulang tahunnya. Dia mencarinya dengan detektor logam, menggali tiga catatanmu, menggosok ukiran kapsul sampai angka umurnya keluar, lalu membuka amplop berisi suratmu." },
   "buku-kita": { nama: "Buku Kita", ringkas: "Buku kenangan kalian yang dia buka halaman demi halaman. Dia menempel sendiri foto-foto kalian, menarik catatan kecilmu dari saku kertas, lalu membuka suratmu di amplop yang ditempel." },
@@ -73,7 +74,7 @@ export const MOMEN = {
     deskripsi: "Kado ulang tahun digital yang bisa dimainkan: surat interaktif berisi ucapan, foto, dan lagu kalian. Dibuat 5 menit, tautannya langsung jadi.",
     h1: "Kado ulang tahun yang bisa dia mainkan.",
     lede: "Lebih berkesan dari ucapan di chat yang cepat tenggelam. Dia menyalakan lilin, membuka amplop, memainkan permainan kecil, lalu sampai di surat yang kamu tulis sendiri.",
-    tema: ["bait", "kado-riang", "langit-harapan", "balon-huruf", "kapsul-waktu"],
+    tema: ["bait", "kado-riang", "langit-harapan", "balon-huruf", "kapsul-waktu", "rekap-umurmu"],
     ide: [
       "Selamat ulang tahun. Terima kasih sudah jadi bagian paling tenang dari hariku.",
       "Umurmu nambah satu, sabarku ke kamu juga. Semoga tahun ini lebih ramah sama kamu.",

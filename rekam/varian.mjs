@@ -26,7 +26,7 @@ const PEMBUKA = ["Aku masih ingat", "Kamu pernah bilang", "Waktu itu kita", "Yan
 let ke = 0;
 /* tiap teks berbeda (seperti tulisan pembeli sungguhan), tetap sepanjang batasnya */
 const kalimat = () => { const b = PEMBUKA[ke % PEMBUKA.length] + " " + (++ke); return b + " waktu kita kehujanan di depan minimarket, kamu ketawa terus sampai aku ikut ketawa " + PANJANG + " dan rasanya pengin balik ke hari itu lagi. " + b + " lagi, karena kamu selalu sabar nungguin aku pulang kerja"; };
-const NAMA = { penerima: "Ni Luh Ayu D'Angela", pengirim: 'Kiki "Rizky" 🌙 Ana' };
+const NAMA = { penerima: "Amira D'Angela Putri", pengirim: 'Adriel "Adi" 🌙 Sena' };   // nama contoh hanya Amira & Adriel (keputusan Morfhi), diperpanjang untuk uji
 
 function demoData(html){
   const m = html.match(/<script id="foreverse-data" type="application\/json">\n?([\s\S]*?)\n?<\/script>/);

@@ -54,6 +54,7 @@ var TEMA = {
                      tulis: { x: 112, y: 506, rot: -5, font: "600 {u}px Fraunces", u: 60, warna: "#16161A", maks: 300, rata: "left" } },
   "bait":               { nama: "Bait", momen: "birthday", kertas: "#F8F1E7", cahaya: "rgba(62,46,122,.14)", aksen: "#3E2E7A", selotip: "#E8A5B0" },
   "kapsul-waktu":       { nama: "Kapsul Waktu", momen: "birthday", kertas: "#F3EFE4", cahaya: "rgba(180,138,62,.20)", aksen: "#6E5420", selotip: "#B9CF8A" },
+  "rekap-umurmu": { nama: "Rekap Umurmu", momen: "birthday", kertas: "#F6F2FB", cahaya: "rgba(59,49,104,.16)", aksen: "#3B3168", selotip: "#F5C85B" },
   "balon-huruf":        { nama: "Balon Huruf", momen: "birthday", kertas: "#EEF5F2", cahaya: "rgba(30,99,102,.16)", aksen: "#1E6366", selotip: "#F5B99A" },
   "langit-harapan":     { nama: "Langit Harapan", momen: "birthday", kertas: "#F4EFF7", cahaya: "rgba(122,92,158,.18)", aksen: "#5A3E86", selotip: "#F7A25A" },
   "kapal-botol":        { nama: "Kapal dalam Botol", momen: "anniversary", kertas: "#EEF3F6", cahaya: "rgba(31,71,102,.16)", aksen: "#1F4766", selotip: "#E8734A" },

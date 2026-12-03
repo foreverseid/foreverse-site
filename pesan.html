@@ -654,6 +654,11 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
       jelas:"Terbuka satu per satu tiap kali dia berhasil mengambil kapsul dengan capitnya. Tulis momen kecil yang cuma kalian berdua tahu.",
       contoh:["Waktu kita kehujanan dan malah ketawa", "Malam kita begadang ngobrol sampai subuh", "Hari kamu pertama kali masak buat aku"],
       galat:"Bagian ini belum diisi." },
+    "rekap-umurmu": { kunci:"putar", id:"putarRU", n:3, batas:70, label:"Hal",
+      judul:"Tiga hal tentang dia yang paling sering kamu putar ulang",
+      jelas:"Jadi daftar teratas di rekapnya, dibuka dari nomor tiga sampai nomor satu. Isi dengan hal kecil tentang dia yang selalu kamu ingat.",
+      contoh:["Cara kamu ketawa sampai matanya tinggal segaris", "Voice note panjangmu tiap malam", "Kamu yang selalu ingat pesanan kopiku", "Caramu bilang 'hati-hati di jalan'"],
+      galat:"Bagian ini belum diisi." },
     "balon-huruf": { kunci:"pita", id:"pitaB", n:3, batas:70, label:"Kartu",
       judul:"Tiga kartu harapan di dalam balon",
       jelas:"Jatuh satu per satu tiap kali dia menusuk balon dengan jarum. Tulis harapanmu untuk umurnya yang baru.",
@@ -707,6 +712,7 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
   var TEMA_INFO = {
     "bait":              { nama:"Bait",              nfoto:4, foto:"TTRR", mesin:"/surat.html",             momen:"birthday" },
     "kapsul-waktu": { nama:"Kapsul Waktu", nfoto:4, foto:"RTTR", mesin:"/kapsul-waktu.html", momen:"birthday" },
+    "rekap-umurmu": { nama:"Rekap Umurmu", nfoto:4, foto:"TRTT", mesin:"/rekap-umurmu.html", momen:"birthday" },
     "balon-huruf": { nama:"Balon Huruf", nfoto:4, foto:"TRTR", mesin:"/balon-huruf.html", momen:"birthday" },
     "kado-riang":        { nama:"Kado Riang",        nfoto:5, foto:"TTTTR", mesin:"/kado-riang.html",        momen:"birthday" },
     "langit-harapan":    { nama:"Langit Harapan",    nfoto:4, foto:"TTTR", mesin:"/langit-harapan.html",    momen:"birthday" },
@@ -923,6 +929,7 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
     "sampai-ketemu": { nada:[64,67,71,76,74,71,72,69,65,69,72,77,76,72,74,71,67,71,74,79,77,74,72,71], jeda:0.44, gema:2 },
     "bangku-belakang": { nada:[72,72,79,79,81,81,79,77,77,76,76,74,74,72,79,79,77,77,76,76,74,79,79,77], jeda:0.28, gema:1.0 },
     "mesin-capit": { nada:[76,79,84,79,76,72,74,77,81,77,74,71,72,76,79,84,88,84,79,76,74,77,79,83], jeda:0.2, gema:0.8 },
+    "rekap-umurmu": { nada:[72, 76, 79, 76, 74, 77, 81, 77, 76, 79, 84, 79, 77, 74, 71, 74, 72, 76, 79, 84, 83, 79, 76, 74], jeda:0.34, gema:1.3 },
     "balon-huruf": { nada:[67,71,74,79,78,74,76,72,69,72,76,81,79,76,74,71,67,71,74,76,74,72,71,69], jeda:0.3, gema:1.2 },
     "kapsul-waktu": { nada:[62,66,69,74,73,69,71,66,64,67,71,74,76,74,71,69,66,69,71,74,69,66,64,62], jeda:0.42, gema:1.8 },
     "buku-kita": { nada:[67, 71, 74, 72, 71, 69, 67, 69, 71, 72, 74, 76, 74, 72, 71, 69, 67, 66, 67, 69, 71, 67, 64, 67], jeda:0.4, gema:1.2 },
@@ -1470,6 +1477,8 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
       html = "";
     } else if(tema === "mesin-capit"){
       html = "";
+    } else if(tema === "rekap-umurmu"){
+      html = "";
     } else if(tema === "balon-huruf"){
       html = "";
     } else if(tema === "kapsul-waktu"){
@@ -1774,7 +1783,7 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
       penutup: $("penutup").value };
     return { rahasia: $("rahasia").value };
   }
-  var TANPA_KHUSUS = ["radio", "sulam", "persembahan", "studio", "prosesi", "meja-dua", "payung", "tumpeng", "pengumuman", "bubur", "titipan", "tanaman", "cangkir", "bekal", "jemuran", "pesawat", "kunci-cadangan", "seserahan", "lukis", "selamanya", "sampai-ketemu", "bangku-belakang", "mesin-capit", "balon-huruf", "kapsul-waktu", "kalender-kita", "toko-bunga", "gembok", "buku-kita"];
+  var TANPA_KHUSUS = ["radio", "sulam", "persembahan", "studio", "prosesi", "meja-dua", "payung", "tumpeng", "pengumuman", "bubur", "titipan", "tanaman", "cangkir", "bekal", "jemuran", "pesawat", "kunci-cadangan", "seserahan", "lukis", "selamanya", "sampai-ketemu", "bangku-belakang", "mesin-capit", "balon-huruf", "kapsul-waktu", "kalender-kita", "toko-bunga", "gembok", "buku-kita", "rekap-umurmu"];
   function fotoRange(){ var a=[]; for(var i=0;i<NFOTO;i++) a.push(i); return a; }
 
   /* ══ 3 · pratinjau ══
