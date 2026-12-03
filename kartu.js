@@ -1,17 +1,17 @@
 /* ══════════════════════════════════════════════════════════════════
-   FOREVERSE · kartu kenangan
+   FOREVERSE \u00b7 kartu kenangan
 
-   Satu gambar 1080×1920 (pas untuk story) yang dibuat di HP penerima
+   Satu gambar 1080\u00d71920 (pas untuk story) yang dibuat di HP penerima
    dari isi surat: nama tema, visual tema, nama penerima & pengirim, dan
    satu kalimat pilihan pembeli. Isi surat TIDAK pernah ikut ke kartu.
 
    Dipakai di dua tempat:
-   · pesan.html   → fvKartu.KALIMAT (3 kalimat pilihan per momen)
-   · tiap tema    → tema-dasar.js memuat berkas ini saat penutup tema
+   \u00b7 pesan.html   \u2192 fvKartu.KALIMAT (3 kalimat pilihan per momen)
+   \u00b7 tiap tema    \u2192 tema-dasar.js memuat berkas ini saat penutup tema
                     dibangun, lalu memanggil fvKartu.pasang(jangkar)
 
    Tema baru dapat kartu dengan menambah satu baris di TEMA di bawah
-   dan gambar visual tanpa nama orang di /kartu/<tema>.webp (668×610).
+   dan gambar visual tanpa nama orang di /kartu/<tema>.webp (668\u00d7610).
    ══════════════════════════════════════════════════════════════════ */
 (function(){
 'use strict';
@@ -46,13 +46,65 @@ var LABEL = {
 };
 /* tema yang sudah punya visual kartu.
    nama: { x, y, rot, font, warna, maks, rata } = tempat nama penerima ditulis DI ATAS visual
-   (koordinat gambar 668×610), supaya visualnya tidak memuat nama contoh. */
+   (koordinat gambar 668\u00d7610), supaya visualnya tidak memuat nama contoh. */
 var TEMA = {
   "kado-riang":    { nama: "Kado Riang", momen: "birthday", kertas: "#FBF3EA", cahaya: "rgba(240,150,110,.22)", aksen: "#D9603A", selotip: "#F6C86A",
                      tulis: { x: 334, y: 432, rot: -4, font: "800 {u}px 'Baloo 2'", u: 92, warna: "#2A2140", maks: 470, rata: "center" } },
   "sampai-ketemu": { nama: "Sampai Ketemu", momen: "ldr", kertas: "#F4F1F8", cahaya: "rgba(59,49,104,.16)", aksen: "#3B3168", selotip: "#E8A5B0",
-                     tulis: { x: 112, y: 506, rot: -5, font: "600 {u}px Fraunces", u: 60, warna: "#16161A", maks: 300, rata: "left" } }
+                     tulis: { x: 112, y: 506, rot: -5, font: "600 {u}px Fraunces", u: 60, warna: "#16161A", maks: 300, rata: "left" } },
+  "bait":               { nama: "Bait", momen: "birthday", kertas: "#F8F1E7", cahaya: "rgba(62,46,122,.14)", aksen: "#3E2E7A", selotip: "#E8A5B0" },
+  "kapsul-waktu":       { nama: "Kapsul Waktu", momen: "birthday", kertas: "#F3EFE4", cahaya: "rgba(180,138,62,.20)", aksen: "#6E5420", selotip: "#B9CF8A" },
+  "balon-huruf":        { nama: "Balon Huruf", momen: "birthday", kertas: "#EEF5F2", cahaya: "rgba(30,99,102,.16)", aksen: "#1E6366", selotip: "#F5B99A" },
+  "langit-harapan":     { nama: "Langit Harapan", momen: "birthday", kertas: "#F4EFF7", cahaya: "rgba(122,92,158,.18)", aksen: "#5A3E86", selotip: "#F7A25A" },
+  "kapal-botol":        { nama: "Kapal dalam Botol", momen: "anniversary", kertas: "#EEF3F6", cahaya: "rgba(31,71,102,.16)", aksen: "#1F4766", selotip: "#E8734A" },
+  "kalender-kita":      { nama: "Kalender Meja Kita", momen: "anniversary", kertas: "#F1F3F7", cahaya: "rgba(38,52,92,.14)", aksen: "#26345C", selotip: "#E8A5B0" },
+  "mesin-capit":        { nama: "Mesin Capit", momen: "anniversary", kertas: "#F5F0F8", cahaya: "rgba(255,79,154,.16)", aksen: "#3A2366", selotip: "#FF7CB5" },
+  "zona-waktu":         { nama: "Zona Waktu", momen: "ldr", kertas: "#F7F1E8", cahaya: "rgba(138,106,78,.16)", aksen: "#6A4E36", selotip: "#9ED4F2" },
+  "celengan":           { nama: "Celengan Rindu", momen: "ldr", kertas: "#EFF6F2", cahaya: "rgba(200,100,60,.16)", aksen: "#B0532F", selotip: "#F2C14E" },
+  "koper":              { nama: "Koper ke Kotamu", momen: "ldr", kertas: "#F0F4F9", cahaya: "rgba(46,90,168,.15)", aksen: "#2E5AA8", selotip: "#F2C14E" },
+  "sulam":              { nama: "Sulaman Dua Kota", momen: "ldr", kertas: "#F4F1F8", cahaya: "rgba(200,50,62,.12)", aksen: "#A0242E", selotip: "#D8B48A" },
+  "radio":              { nama: "Radio Tengah Malam", momen: "ldr", kertas: "#F2F1F6", cahaya: "rgba(122,30,44,.15)", aksen: "#7A1E2C", selotip: "#FFE27A" },
+  "loker-terakhir":     { nama: "Loker Terakhir", momen: "graduation", kertas: "#F5F1E9", cahaya: "rgba(47,79,122,.15)", aksen: "#2F4F7A", selotip: "#E8A5B0" },
+  "prosesi":            { nama: "Prosesi Wisuda", momen: "graduation", kertas: "#F8F3E8", cahaya: "rgba(122,32,48,.14)", aksen: "#7A2030", selotip: "#D9B45A" },
+  "studio":             { nama: "Studio Foto Wisuda", momen: "graduation", kertas: "#EFF3FA", cahaya: "rgba(61,111,176,.16)", aksen: "#2F5B9A", selotip: "#F28CB1" },
+  "persembahan":        { nama: "Halaman Persembahan", momen: "graduation", kertas: "#F4F0E8", cahaya: "rgba(31,90,68,.15)", aksen: "#1F5A44", selotip: "#D9B45A" },
+  "confess-kunang":     { nama: "Toples Kunang-Kunang", momen: "confess", kertas: "#F2F2F7", cahaya: "rgba(255,229,107,.22)", aksen: "#2A2C5A", selotip: "#FFE56B" },
+  "bangku-belakang":    { nama: "Kertas dari Bangku Belakang", momen: "confess", kertas: "#F6F1E6", cahaya: "rgba(46,90,68,.14)", aksen: "#2E5A44", selotip: "#F2C14E" },
+  "getwell-365":        { nama: "36,5", momen: "getwell", kertas: "#EFF7F4", cahaya: "rgba(95,168,154,.18)", aksen: "#2F6B5F", selotip: "#E8734A" },
+  "titipan":            { nama: "Paket Titipan", momen: "getwell", kertas: "#F7F2EA", cahaya: "rgba(201,149,94,.18)", aksen: "#9A6A3A", selotip: "#F2C14E" },
+  "bubur":              { nama: "Semangkuk Bubur", momen: "getwell", kertas: "#FBF4EA", cahaya: "rgba(242,181,68,.18)", aksen: "#B5632A", selotip: "#4B7BC8" },
+  "pasar-malam":        { nama: "Pasar Malam", momen: "askout", kertas: "#F6EFF2", cahaya: "rgba(242,166,90,.20)", aksen: "#7A3E6E", selotip: "#F2C14E" },
+  "payung":             { nama: "Payung Berdua", momen: "askout", kertas: "#EFF3F6", cahaya: "rgba(94,116,136,.16)", aksen: "#2F5A5E", selotip: "#F28CB1" },
+  "meja-dua":           { nama: "Makan Malam Pertama", momen: "askout", kertas: "#F8F1EA", cahaya: "rgba(200,50,62,.14)", aksen: "#A0242E", selotip: "#FFB84A" },
+  "lewat-duluan":       { nama: "Dia Lewat Sini Duluan", momen: "lovenote", kertas: "#F8F1E9", cahaya: "rgba(181,83,60,.14)", aksen: "#B5533C", selotip: "#F2C14E" },
+  "selamanya":          { nama: "Selamanya", momen: "lovenote", kertas: "#F3F1F8", cahaya: "rgba(59,49,104,.16)", aksen: "#3B3168", selotip: "#E8A5B0" },
+  "jemuran":            { nama: "Tali Jemuran", momen: "lovenote", kertas: "#EFF6F8", cahaya: "rgba(92,184,224,.18)", aksen: "#2E6A8A", selotip: "#E8734A" },
+  "bekal":              { nama: "Bekal Makan Siang", momen: "lovenote", kertas: "#EFF4FA", cahaya: "rgba(127,207,184,.20)", aksen: "#2E7A6A", selotip: "#E8A5B0" },
+  "kasus-pengirim":     { nama: "Kasus Pengirim Tanpa Nama", momen: "confess", kertas: "#F6F0E4", cahaya: "rgba(200,70,60,.12)", aksen: "#8A4A2E", selotip: "#E8D7B8" },
+  "rekonstruksi":       { nama: "Rekonstruksi Hari Pertama", momen: "anniversary", kertas: "#F7F3EC", cahaya: "rgba(194,74,58,.12)", aksen: "#B5432F", selotip: "#F2C14E" },
+  "rumah-contoh":       { nama: "Rumah Contoh", momen: "proposal", kertas: "#F9F1EE", cahaya: "rgba(181,83,60,.14)", aksen: "#B5533C", selotip: "#FFD98A" },
+  "lukis":              { nama: "Melukis Bersama", momen: "proposal", kertas: "#F7F4EE", cahaya: "rgba(124,196,106,.16)", aksen: "#3B3168", selotip: "#F2C14E" },
+  "seserahan":          { nama: "Seserahan", momen: "proposal", kertas: "#EFF4F1", cahaya: "rgba(44,78,68,.16)", aksen: "#2C4E44", selotip: "#D9B45A" },
+  "kotak-musik":        { nama: "Kotak Musik Diservis", momen: "apology", kertas: "#EFF5F3", cahaya: "rgba(36,96,90,.16)", aksen: "#24605A", selotip: "#D9C08A" },
+  "cangkir":            { nama: "Cangkir yang Retak", momen: "apology", kertas: "#F4F2EE", cahaya: "rgba(217,180,90,.20)", aksen: "#2A282C", selotip: "#D9B45A" },
+  "tanaman":            { nama: "Tanaman yang Layu", momen: "apology", kertas: "#F9F6EA", cahaya: "rgba(106,176,76,.18)", aksen: "#4E8A3A", selotip: "#F2B8C6" },
+  "garis-finis":        { nama: "Garis Finis", momen: "congrats", kertas: "#F0F6FA", cahaya: "rgba(200,85,60,.14)", aksen: "#C8553C", selotip: "#F2C14E" },
+  "pengumuman":         { nama: "Papan Pengumuman", momen: "congrats", kertas: "#F6F2EA", cahaya: "rgba(155,227,107,.22)", aksen: "#3A6A2A", selotip: "#FFE27A" },
+  "tumpeng":            { nama: "Tumpeng Syukuran", momen: "congrats", kertas: "#FBF5E6", cahaya: "rgba(242,200,64,.22)", aksen: "#3E7A36", selotip: "#E8734A" },
+  "stasiun-terakhir":   { nama: "Stasiun Terakhir", momen: "parting", kertas: "#F6F1F4", cahaya: "rgba(200,122,134,.18)", aksen: "#5A4A86", selotip: "#F2B06A" },
+  "kunci-cadangan":     { nama: "Kunci Cadangan", momen: "parting", kertas: "#F7F2EA", cahaya: "rgba(217,180,90,.18)", aksen: "#6A5A48", selotip: "#E8A5B0" },
+  "pesawat":            { nama: "Pesawat Kertas", momen: "parting", kertas: "#F0F3F7", cahaya: "rgba(59,49,104,.12)", aksen: "#3B3168", selotip: "#9ED4F2" },
+  "rumah-menyala":      { nama: "Rumah yang Menyala", momen: "spesial", kertas: "#F0F5F1", cahaya: "rgba(242,200,64,.20)", aksen: "#245A40", selotip: "#C8323E" },
+  "hitung-mundur":      { nama: "Hitung Mundur di Atap", momen: "spesial", kertas: "#F0F1F7", cahaya: "rgba(92,195,184,.16)", aksen: "#2A2F60", selotip: "#E8734A" },
+  "pabrik-cokelat":     { nama: "Cokelat Buatan Sendiri", momen: "spesial", kertas: "#FBF2EE", cahaya: "rgba(106,58,34,.14)", aksen: "#6A3A22", selotip: "#E8A5B0" },
+  "gembok":             { nama: "Gembok di Jembatan", momen: "spesial", kertas: "#F3F1F7", cahaya: "rgba(180,154,232,.20)", aksen: "#3E3660", selotip: "#E8734A" },
+  "toko-bunga":         { nama: "Toko Bunga Kecil", momen: "spesial", kertas: "#F4F6EE", cahaya: "rgba(200,50,62,.12)", aksen: "#A0242E", selotip: "#7CB45A" },
+  "malam-takbiran":     { nama: "Malam Takbiran", momen: "spesial", kertas: "#F4F1F7", cahaya: "rgba(224,138,90,.18)", aksen: "#4A3478", selotip: "#8CBF5A" },
+  "herbarium":          { nama: "Herbarium Kecil", momen: "spesial", kertas: "#F6F2F8", cahaya: "rgba(94,62,138,.16)", aksen: "#5E3E8A", selotip: "#F2D06A" },
+  "pemutaran-perdana":  { nama: "Pemutaran Perdana", momen: "anniversary", kertas: "#F8F0EE", cahaya: "rgba(107,26,44,.16)", aksen: "#7A1E30", selotip: "#F2C14E" }
 };
+/* id tema lama yang sekarang dibuka dengan tema penggantinya */
+var ALIAS = { "peta-perjalanan": "kapal-botol", "graduation-benih": "loker-terakhir" };
 var BULAN = ["JAN","FEB","MAR","APR","MEI","JUN","JUL","AGU","SEP","OKT","NOV","DES"];
 var VIOLET = "#3B3168", TINTA = "#16161A";
 
@@ -119,8 +171,8 @@ function label(c, s, x, y, warna){
 /* ── kartu ──
    data: { tema, penerima, pengirim, kartu }. Hasil: Promise<Blob|null> */
 function buat(data){
-  var T = TEMA[data.tema]; if (!T) return Promise.resolve(null);
-  return Promise.all([muatHuruf(), gambar("/kartu/" + data.tema + ".webp?v=1"), gambar("/foreverse-logo.png")]).then(function(h){
+  var id = ALIAS[data.tema] || data.tema, T = TEMA[id]; if (!T) return Promise.resolve(null);
+  return Promise.all([muatHuruf(), gambar("/kartu/" + id + ".webp?v=1"), gambar("/foreverse-logo.png")]).then(function(h){
     var vis = h[1], logo = h[2];
     var W = 1080, H = 1920, kv = document.createElement("canvas"); kv.width = W; kv.height = H;
     var c = kv.getContext("2d");
@@ -137,7 +189,7 @@ function buat(data){
     /* kepala: momen · tanggal, lalu judul + nama */
     var d = new Date(), tgl = d.getDate() + " " + BULAN[d.getMonth()] + " " + d.getFullYear();
     c.fillStyle = VIOLET; c.font = "700 24px 'Plus Jakarta Sans'";
-    var eb = (LABEL[T.momen] || "") + " · " + tgl, lb = teksRenggang(c, eb, 540, 168, 6.2, "center");
+    var eb = (LABEL[T.momen] || "") + " \u00b7 " + tgl, lb = teksRenggang(c, eb, 540, 168, 6.2, "center");
     c.globalAlpha = .35; c.fillRect(540 - lb / 2 - 72, 159, 54, 2); c.fillRect(540 + lb / 2 + 18, 159, 54, 2); c.globalAlpha = 1;
     c.fillStyle = TINTA; c.textAlign = "center";
     pas(c, "500 {u}px Fraunces", 88, JUDUL[T.momen] || "Untukmu,", 960, 56); c.fillText(JUDUL[T.momen] || "Untukmu,", 540, 282);
@@ -153,7 +205,7 @@ function buat(data){
       p.textAlign = tl.rata; pas(p, tl.font, tl.u, penerima, tl.maks, 28); p.fillText(penerima, 0, 0); p.restore();
     }
     p.strokeStyle = "rgba(0,0,0,.06)"; p.lineWidth = 2; p.strokeRect(37, 37, 666, 608);
-    p.fillStyle = VIOLET; p.font = "600 40px Fraunces"; p.textAlign = "left"; p.fillText(T.nama, 44, 36 + 610 + 64);
+    p.fillStyle = VIOLET; p.textAlign = "left"; pas(p, "600 {u}px Fraunces", 40, T.nama, 470, 26); p.fillText(T.nama, 44, 36 + 610 + 64);
     p.globalCompositeOperation = "destination-out";
     for (var x = 19; x < PW; x += 38) { p.beginPath(); p.arc(x, 0, 13, 0, 7); p.arc(x, PH, 13, 0, 7); p.fill(); }
     for (var y = 19; y < PH; y += 38) { p.beginPath(); p.arc(0, y, 13, 0, 7); p.arc(PW, y, 13, 0, 7); p.fill(); }
@@ -215,7 +267,7 @@ function gaya(){
   /* !important: gaya tema (huruf, warna, ukuran p/button) tidak boleh menembus panel */
   var I = " !important";
   s.textContent =
-    ".fvk{box-sizing:border-box" + I + ";display:flex" + I + ";gap:16px;align-items:center;max-width:440px;width:calc(100% - 8px);margin:18px auto 6px" + I + ";padding:16px" + I + ";border-radius:20px" + I + ";background:#FBFAF7" + I + ";color:#16161A" + I + ";box-shadow:0 10px 28px rgba(0,0,0,.14);text-align:left" + I + ";position:relative;z-index:5}" +
+    ".fvk{box-sizing:border-box" + I + ";display:flex" + I + ";flex:none" + I + ";gap:16px;align-items:center;max-width:440px" + I + ";width:calc(100% - 8px)" + I + ";align-self:center;margin:18px auto 6px" + I + ";padding:16px" + I + ";border-radius:20px" + I + ";background:#FBFAF7" + I + ";color:#16161A" + I + ";box-shadow:0 10px 28px rgba(0,0,0,.14);text-align:left" + I + ";position:relative;z-index:5}" +
     ".fvk *{box-sizing:border-box" + I + ";letter-spacing:0" + I + ";text-transform:none" + I + ";text-shadow:none" + I + "}" +
     ".fvk .fvk-pra{flex:0 0 84px;width:84px" + I + ";height:149px" + I + ";border-radius:10px;background:#E4E2DC;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.12);margin:0" + I + "}" +
     ".fvk .fvk-isi{flex:1;min-width:0}" +
@@ -239,14 +291,35 @@ function unduh(blob, nama){
   setTimeout(function(){ URL.revokeObjectURL(u); }, 4000);
 }
 function pasang(jangkar, dataLuar){
-  var data = dataLuar || bacaData(); if (!TEMA[data.tema] || !jangkar || !jangkar.parentNode) return null;
+  var data = dataLuar || bacaData();
+  /* Bait (/s/<kode>) tidak punya blok data: tema dan isinya diambil dari /api/surat */
+  var kode = (location.pathname.match(/^\/s\/([A-Za-z0-9]+)/) || [])[1];
+  if (!data.tema && !dataLuar && kode) {
+    fetch("/api/surat?kode=" + encodeURIComponent(kode)).then(function(r){ return r.json(); })
+      .then(function(j){ if (j && j.ok) pasang(jangkar, Object.assign({ tema: j.tema }, j.isi)); }).catch(function(){});
+    return null;
+  }
+  if (!TEMA[ALIAS[data.tema] || data.tema] || !jangkar || !jangkar.parentNode) return null;
   if (document.querySelector(".fvk")) return document.querySelector(".fvk");
   gaya();
   var p = document.createElement("div"); p.className = "fvk";
   p.innerHTML = '<img class="fvk-pra" alt="Kartu kenangan">' +
     '<div class="fvk-isi"><p class="fvk-j">Simpan surat ini jadi kartu</p><p class="fvk-k">Gambar kenangan yang pas untuk story atau dikirim lewat chat.</p>' +
     '<div class="fvk-tb"><button type="button" class="fvk-u">Simpan kenangan</button><button type="button" class="fvk-d">Bagikan</button></div><p class="fvk-kabar" role="status"></p></div>';
-  jangkar.parentNode.insertBefore(p, jangkar.nextSibling);
+  /* jangkar = tombol balasan (atau tautan WhatsApp). Kalau tombolnya berderet di wadah biasa,
+     panel ditaruh setelah tombol terakhir di deret itu; kalau wadahnya baris (flex/grid), setelah barisnya.
+     Wadah menyamping yang tidak boleh turun baris dilompati ke atas. */
+  function menyamping(e, ketat){
+    var cs = getComputedStyle(e), kolom = (cs.gridTemplateColumns || "none").split(" ").length;
+    return (/flex/.test(cs.display) && /^row/.test(cs.flexDirection) && (!ketat || cs.flexWrap === "nowrap")) ||
+      (/grid/.test(cs.display) && cs.gridTemplateColumns !== "none" && kolom > 1);
+  }
+  var j = jangkar;
+  if (menyamping(j.parentNode, false)) j = j.parentNode;
+  else while (j.nextElementSibling && /^(A|BUTTON)$/.test(j.nextElementSibling.tagName)) j = j.nextElementSibling;
+  while (j.parentNode && j.parentNode !== document.body && menyamping(j.parentNode, true)) j = j.parentNode;
+  j.parentNode.insertBefore(p, j.nextSibling);
+  if (menyamping(j.parentNode, false)) p.style.setProperty("flex-basis", "100%", "important");
   var janji = null, nama = "kenangan-foreverse.jpg";
   function siapkan(){
     if (!janji) janji = buat(data).then(function(b){
@@ -261,7 +334,7 @@ function pasang(jangkar, dataLuar){
   } else siapkan();
   var kabar = p.querySelector(".fvk-kabar");
   function jalan(tb, bagikan){
-    tb.disabled = true; kabar.textContent = "Menyiapkan kartunya…";
+    tb.disabled = true; kabar.textContent = "Menyiapkan kartunya\u2026";
     siapkan().then(function(b){
       if (!b) throw new Error("Kartunya belum bisa dibuat. Coba lagi, ya.");
       var f = new File([b], nama, { type: "image/jpeg" });

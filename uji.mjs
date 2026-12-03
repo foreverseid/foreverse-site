@@ -2944,7 +2944,7 @@ await uji("A3 kotak surat tidak pernah melompat ke paling bawah; adegan baru mul
     const h = await readFile(f, "utf8");
     const lompat = (h.match(/\b(\w+)\.scrollTop\s*=\s*\1\.scrollHeight/g) || []).filter(x => !/^ns\./.test(x));
     harus(!lompat.length, f + ": masih melompat ke bawah: " + lompat[0]);
-    harus(h.includes("tema-dasar.js?v=7"), f + ": memuat tema-dasar.js versi terbaru");
+    harus(h.includes("tema-dasar.js?v=8"), f + ": memuat tema-dasar.js versi terbaru");
   }
 });
 await uji("A4 ukuran ponsel contoh tidak ikut bilah alamat peramban", async () => {
@@ -3087,14 +3087,29 @@ await uji("K2: kalimat bawaan kartu: 3 per momen, maks. 100 huruf, sesuai aturan
     harus(isi && isi.length > 5000, t + ": visual kartu ada");
   }
 });
+await uji("K4: semua tema punya kartu kenangan (visual + warna), tema lama ikut lewat alias", async () => {
+  const K = await muatKartuJs();
+  const api = await readFile("functions/api/[[jalur]].js", "utf8");
+  const semua = [...api.match(/const TEMA_SKEMA = \{([\s\S]*?)\n\};/)[1].matchAll(/^\s*"([\w-]+)":/gm)].map(m => m[1]);
+  harus(semua.length >= 52, "tema terbaca: " + semua.length);
+  const kurang = semua.filter(t => !K.TEMA[t]);
+  harus(!kurang.length, "tema tanpa kartu: " + kurang.join(", "));
+  for (const t of Object.keys(K.TEMA)) harus(/^#[0-9A-F]{6}$/i.test(K.TEMA[t].aksen) && K.TEMA[t].nama, t + ": warna & nama");
+  const k = await readFile("kartu.js", "utf8");
+  harus(/"peta-perjalanan": "kapal-botol"/.test(k) && /"graduation-benih": "loker-terakhir"/.test(k), "alias tema lama");
+  harus(/\/api\/surat\?kode=/.test(k), "Bait sungguhan mengambil data lewat /api/surat");
+  const kodeSaja = k.split("\n").filter(l => !/^\s*(\/\*|\*)/.test(l)).join("\n");
+  harus(![...kodeSaja].some(c => c.charCodeAt(0) > 127 && !"═─".includes(c)), "kode kartu.js hanya ASCII (aman tanpa charset)");
+});
 await uji("K3: penutup tema memasang panel kartu lewat fvBalas; formulir punya kolom kalimat + 3 pilihan", async () => {
   const td = await readFile("tema-dasar.js", "utf8");
   harus(/function kaitKartu/.test(td) && /defineProperty\(W, 'fvBalas'/.test(td) && /\/kartu\.js\?v=/.test(td), "tema-dasar mengait fvBalas");
+  harus(/a\[href\^="https:\/\/wa\.me\/"\]/.test(td) && /__fvkMinta/.test(td), "cadangan lewat tautan WhatsApp penutup, dimuat sekali");
   const k = await readFile("kartu.js", "utf8");
   harus(/navigator\.canShare/.test(k) && /a\.download = nama/.test(k), "bagikan berkas gambar, cadangan unduh");
   harus(!/surat\b[^"]*\.join|D\.surat|data\.surat/.test(k), "isi surat tidak dipakai di kartu");
   const h = await readFile("pesan.html", "utf8");
-  harus(/id="kartuKalimat" maxlength="100"/.test(h) && /id="pilKartu"/.test(h) && /<script src="\/kartu\.js\?v=3"><\/script>/.test(h), "kolom & pilihan");
+  harus(/id="kartuKalimat" maxlength="100"/.test(h) && /id="pilKartu"/.test(h) && /<script src="\/kartu\.js\?v=6" charset="utf-8"><\/script>/.test(h), "kolom & pilihan");
   harus((h.match(/kartu: \$\("kartuKalimat"\)\.value\.trim\(\)/g) || []).length === 2, "dikirim ke server & ke pratinjau");
 });
 

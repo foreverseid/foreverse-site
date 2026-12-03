@@ -245,12 +245,24 @@ function kaitKartu(fb){
   fb.__kartu = true;
   return fb;
 }
-function pasangKartu(tombol){
-  var baris = tombol && tombol.parentNode; if (!baris) return;
-  function jalan(){ W.fvKartu.pasang(baris); }
+function pasangKartu(tombol, coba){
+  /* sebagian tema baru menempelkan tombolnya beberapa saat kemudian: tunggu sampai menempel */
+  var baris = tombol && tombol.parentNode;
+  if (!baris) { if ((coba || 0) < 400) setTimeout(function(){ pasangKartu(tombol, (coba || 0) + 1); }, 500); return; }
+  if (W.__fvkMinta) return; W.__fvkMinta = true;
+  function jalan(){ W.fvKartu.pasang(tombol); }
   if (W.fvKartu) return jalan();
-  var s = D.createElement('script'); s.src = '/kartu.js?v=3'; s.onload = jalan; D.head.appendChild(s);
+  var s = D.createElement('script'); s.charset = 'utf-8'; s.src = '/kartu.js?v=6'; s.onload = jalan; D.head.appendChild(s);
 }
+/* cadangan: penutup yang langsung membuat tautan WhatsApp sendiri (tanpa fvBalas.tombol) */
+if (W.MutationObserver) new MutationObserver(function(daftar){
+  if (D.querySelector('.fvk')) return;
+  for (var i = 0; i < daftar.length; i++) for (var j = 0; j < daftar[i].addedNodes.length; j++) {
+    var n = daftar[i].addedNodes[j]; if (n.nodeType !== 1) continue;
+    var wa = n.matches && n.matches('a[href^="https://wa.me/"]') ? n : n.querySelector && n.querySelector('a[href^="https://wa.me/"]');
+    if (wa) return pasangKartu(wa);
+  }
+}).observe(D.documentElement, { childList: true, subtree: true });
 if (W.fvBalas) kaitKartu(W.fvBalas);
 else {
   var fbSimpan;
