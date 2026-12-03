@@ -85,6 +85,7 @@ const TEMA_SKEMA = {
   "kado-riang":        { nfoto: 5, foto: "TTTTR", momen: "birthday" },
   "langit-harapan":    { nfoto: 4, foto: "TTTR", momen: "birthday" },
   "kapal-botol":       { nfoto: 4, foto: "RTRT", momen: "anniversary" },
+  "buku-kita": { nfoto: 4, foto: "TRRT", momen: "anniversary" },
   "kalender-kita": { nfoto: 4, foto: "TRRT", momen: "anniversary" },
   "mesin-capit": { nfoto: 4, foto: "RRTT", momen: "anniversary" },
   "zona-waktu":        { nfoto: 4, foto: "TTRR", momen: "ldr" },
@@ -171,6 +172,7 @@ const TAMBAHAN = {
   "mesin-capit": { kunci: "kapsul", n: 3, batas: 70, galat: "Ketiga kenangan di kapsul belum diisi." },
   "balon-huruf": { kunci: "pita", n: 3, batas: 70, galat: "Ketiga kartu harapan di balon belum diisi." },
   "kapsul-waktu": { kunci: "temuan", n: 3, batas: 70, galat: "Ketiga catatan yang terkubur belum diisi." },
+  "buku-kita": { kunci: "kecil", n: 3, batas: 70, galat: "Ketiga hal kecil belum diisi." },
   "kalender-kita": { kunci: "catatan", n: 3, batas: 70, galat: "Ketiga catatan kecil di kalender belum diisi." },
   "toko-bunga": { kunci: "arti", n: 3, batas: 70, galat: "Ketiga arti bunga di buket belum diisi." },
   "gembok": { kunci: "janji", n: 3, batas: 70, galat: "Ketiga janji di gembok belum diisi." }
@@ -1026,6 +1028,9 @@ export async function rapikanIsi(env, kode, badan, lamaIsi, tema) {
   } else if (tema === "kapsul-waktu") {
     /* "Kapsul Waktu": isian khasnya lewat TAMBAHAN. */
     isi.waPengirim = teks(badan.whatsapp, BATAS.whatsapp);
+  } else if (tema === "buku-kita") {
+    /* "Buku Kita": isian khasnya lewat TAMBAHAN. */
+    isi.waPengirim = teks(badan.whatsapp, BATAS.whatsapp);
   } else if (tema === "kalender-kita") {
     /* "Kalender Meja Kita": isian khasnya lewat TAMBAHAN. */
     isi.waPengirim = teks(badan.whatsapp, BATAS.whatsapp);
@@ -1329,7 +1334,7 @@ const NAMA_TEMA = {
   "loker-terakhir": "Loker Terakhir", "kotak-musik": "Kotak Musik Diservis", "lewat-duluan": "Dia Lewat Sini Duluan",
   "garis-finis": "Garis Finis", "pasar-malam": "Pasar Malam", "confess-kunang": "Toples Kunang-Kunang",
   "kasus-pengirim": "Kasus Pengirim Tanpa Nama", "getwell-365": "36,5", "stasiun-terakhir": "Stasiun Terakhir",
-  "rumah-contoh": "Rumah Contoh", "rumah-menyala": "Rumah yang Menyala", "hitung-mundur": "Hitung Mundur di Atap", "herbarium": "Herbarium Kecil", "celengan": "Celengan Rindu", "koper": "Koper ke Kotamu", "gembok": "Gembok di Jembatan", "toko-bunga": "Toko Bunga Kecil", "kalender-kita": "Kalender Meja Kita", "kapsul-waktu": "Kapsul Waktu", "balon-huruf": "Balon Huruf", "mesin-capit": "Mesin Capit", "bangku-belakang": "Kertas dari Bangku Belakang", "sampai-ketemu": "Sampai Ketemu", "selamanya": "Selamanya", "lukis": "Melukis Bersama", "seserahan": "Seserahan", "kunci-cadangan": "Kunci Cadangan", "pesawat": "Pesawat Kertas", "jemuran": "Tali Jemuran", "bekal": "Bekal Makan Siang", "cangkir": "Cangkir yang Retak", "tanaman": "Tanaman yang Layu", "titipan": "Paket Titipan", "bubur": "Semangkuk Bubur", "pengumuman": "Papan Pengumuman", "tumpeng": "Tumpeng Syukuran", "payung": "Payung Berdua", "meja-dua": "Makan Malam Pertama", "prosesi": "Prosesi Wisuda", "studio": "Studio Foto Wisuda", "persembahan": "Halaman Persembahan", "sulam": "Sulaman Dua Kota", "radio": "Radio Tengah Malam",
+  "rumah-contoh": "Rumah Contoh", "rumah-menyala": "Rumah yang Menyala", "hitung-mundur": "Hitung Mundur di Atap", "herbarium": "Herbarium Kecil", "celengan": "Celengan Rindu", "koper": "Koper ke Kotamu", "gembok": "Gembok di Jembatan", "toko-bunga": "Toko Bunga Kecil", "buku-kita": "Buku Kita", "kalender-kita": "Kalender Meja Kita", "kapsul-waktu": "Kapsul Waktu", "balon-huruf": "Balon Huruf", "mesin-capit": "Mesin Capit", "bangku-belakang": "Kertas dari Bangku Belakang", "sampai-ketemu": "Sampai Ketemu", "selamanya": "Selamanya", "lukis": "Melukis Bersama", "seserahan": "Seserahan", "kunci-cadangan": "Kunci Cadangan", "pesawat": "Pesawat Kertas", "jemuran": "Tali Jemuran", "bekal": "Bekal Makan Siang", "cangkir": "Cangkir yang Retak", "tanaman": "Tanaman yang Layu", "titipan": "Paket Titipan", "bubur": "Semangkuk Bubur", "pengumuman": "Papan Pengumuman", "tumpeng": "Tumpeng Syukuran", "payung": "Payung Berdua", "meja-dua": "Makan Malam Pertama", "prosesi": "Prosesi Wisuda", "studio": "Studio Foto Wisuda", "persembahan": "Halaman Persembahan", "sulam": "Sulaman Dua Kota", "radio": "Radio Tengah Malam",
   "pabrik-cokelat": "Cokelat Buatan Sendiri", "malam-takbiran": "Malam Takbiran"
 };
 const rupiah = n => "Rp" + Math.round(Number(n) || 0).toLocaleString("id-ID");

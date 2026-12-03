@@ -58,6 +58,7 @@ const TEMA = {
   "mesin-capit": { nama: "Mesin Capit", ringkas: "Arcade di mal, versi kalian. Lama hubungan kalian tampil sebagai level, dia mengarahkan capit sendiri untuk mengambil kapsul kenangan, menukar tiket dengan foto-foto kalian, lalu menarik boneka hadiah utama yang membawa suratmu." },
   "balon-huruf": { nama: "Balon Huruf", ringkas: "Kamarnya didekor balon. Dia memompa balon angka umurnya sampai tersenyum, mengeja namanya dengan balon huruf, menusuk tiga balon berisi harapanmu, lalu menarik tali balon hati yang membawa suratmu." },
   "kapsul-waktu": { nama: "Kapsul Waktu", ringkas: "Kapsul waktu yang dikubur untuk hari ulang tahunnya. Dia mencarinya dengan detektor logam, menggali tiga catatanmu, menggosok ukiran kapsul sampai angka umurnya keluar, lalu membuka amplop berisi suratmu." },
+  "buku-kita": { nama: "Buku Kita", ringkas: "Buku kenangan kalian yang dia buka halaman demi halaman. Dia menempel sendiri foto-foto kalian, menarik catatan kecilmu dari saku kertas, lalu membuka suratmu di amplop yang ditempel." },
   "kalender-kita": { nama: "Kalender Meja Kita", ringkas: "Kalender meja berisi tanggal-tanggal kalian. Dia melingkari tanggal jadian, menebak sudah berapa hari bersama, menempel stiker hati di catatanmu, lalu menemukan suratmu di halaman terakhir." },
   "toko-bunga": { nama: "Toko Bunga Kecil", ringkas: "Toko bunga kecil yang buka khusus untuk Valentine. Dia memetik tiga bunga sesuai kartu pesanan, membaca arti tiap bunga yang kamu tulis, mengikat buketnya, lalu menemukan suratmu di kartu ucapan." },
   "gembok": { nama: "Gembok di Jembatan", ringkas: "Malam Valentine di jembatan gembok cinta. Dia mencari tiga gembok berinisial kalian yang menyimpan janjimu, memasang gembok baru, melempar kuncinya ke sungai, lalu membaca suratmu di label gemboknya." },
@@ -89,7 +90,7 @@ export const MOMEN = {
     deskripsi: "Kado anniversary digital: surat interaktif tentang perjalanan kalian, lengkap dengan foto, tanggal jadian, dan pesan pribadi.",
     h1: "Untuk hari jadi kalian, ceritakan ulang perjalanannya.",
     lede: "Tanggal jadian, tempat-tempat yang pernah kalian datangi, foto-foto yang cuma kalian yang paham. Semuanya dirangkai jadi satu surat yang dia jelajahi sendiri.",
-    tema: ["kapal-botol", "rekonstruksi", "pemutaran-perdana", "mesin-capit", "kalender-kita"],
+    tema: ["kapal-botol", "rekonstruksi", "pemutaran-perdana", "mesin-capit", "kalender-kita", "buku-kita"],
     ide: [
       "Sudah sekian hari, dan aku masih memilih kamu setiap paginya.",
       "Terima kasih sudah bertahan di hari-hari yang tidak gampang. Ayo lanjut jalan.",

@@ -664,6 +664,11 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
       jelas:"Terbaca satu per satu tiap kali detektornya menemukan wadah di dalam tanah. Tulis hal yang mau kamu bilang di umurnya yang baru.",
       contoh:["Kamu masih orang paling sabar yang aku kenal", "Aku masih simpan tiket pertama kita", "Tahun ini kita jadi liburan yang kamu mau"],
       galat:"Bagian ini belum diisi." },
+    "buku-kita": { kunci:"kecil", id:"kecilBK", n:3, batas:70, label:"Hal",
+      judul:"Tiga hal kecil yang kamu catat tentang dia",
+      jelas:"Tersimpan di saku kertas halaman dua, lalu dia tarik satu per satu. Tulis kebiasaan kecilnya yang diam-diam kamu ingat.",
+      contoh:["Kamu selalu ambil kentang goreng terakhir", "Kamu nyanyi paling keras kalau di motor", "Kamu masih simpan struk parkir kencan pertama kita", "Kamu selalu tanya aku sudah makan atau belum"],
+      galat:"Bagian ini belum diisi." },
     "kalender-kita": { kunci:"catatan", id:"catatanK", n:3, batas:70, label:"Catatan",
       judul:"Tiga catatan kecil tentang dia",
       jelas:"Muncul satu per satu tiap kali dia menempel stiker hati di kalender. Tulis kebiasaan kecil atau hal tentang dia yang kamu ingat.",
@@ -706,6 +711,7 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
     "kado-riang":        { nama:"Kado Riang",        nfoto:5, foto:"TTTTR", mesin:"/kado-riang.html",        momen:"birthday" },
     "langit-harapan":    { nama:"Langit Harapan",    nfoto:4, foto:"TTTR", mesin:"/langit-harapan.html",    momen:"birthday" },
     "kapal-botol":       { nama:"Kapal dalam Botol", nfoto:4, foto:"RTRT", mesin:"/kapal-botol.html", momen:"anniversary" },
+    "buku-kita": { nama:"Buku Kita", nfoto:4, foto:"TRRT", mesin:"/buku-kita.html", momen:"anniversary" },
     "kalender-kita": { nama:"Kalender Meja Kita", nfoto:4, foto:"TRRT", mesin:"/kalender-kita.html", momen:"anniversary" },
     "mesin-capit": { nama:"Mesin Capit", nfoto:4, foto:"RRTT", mesin:"/mesin-capit.html", momen:"anniversary" },
     "zona-waktu":        { nama:"Dua Jendela",       nfoto:4, foto:"TTRR", mesin:"/zona-waktu.html",        momen:"ldr" },
@@ -919,6 +925,7 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
     "mesin-capit": { nada:[76,79,84,79,76,72,74,77,81,77,74,71,72,76,79,84,88,84,79,76,74,77,79,83], jeda:0.2, gema:0.8 },
     "balon-huruf": { nada:[67,71,74,79,78,74,76,72,69,72,76,81,79,76,74,71,67,71,74,76,74,72,71,69], jeda:0.3, gema:1.2 },
     "kapsul-waktu": { nada:[62,66,69,74,73,69,71,66,64,67,71,74,76,74,71,69,66,69,71,74,69,66,64,62], jeda:0.42, gema:1.8 },
+    "buku-kita": { nada:[67, 71, 74, 72, 71, 69, 67, 69, 71, 72, 74, 76, 74, 72, 71, 69, 67, 66, 67, 69, 71, 67, 64, 67], jeda:0.4, gema:1.2 },
     "kalender-kita": { nada:[72,69,65,67,69,72,74,72,70,69,67,65,64,65,67,70,69,67,65,64,62,64,65,72], jeda:0.36, gema:1.4 },
     "toko-bunga": { nada:[76,74,73,74,76,81,78,76,74,73,71,73,74,76,74,71,69,71,73,76,78,76,73,69], jeda:0.34, gema:1.3 },
     "gembok": { nada:[64,67,69,72,74,72,69,67,64,62,64,67,69,67,64,62,60,62,64,67,64,62,60,62], jeda:0.38, gema:1.8 },
@@ -1467,6 +1474,8 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
       html = "";
     } else if(tema === "kapsul-waktu"){
       html = "";
+    } else if(tema === "buku-kita"){
+      html = "";
     } else if(tema === "kalender-kita"){
       html = "";
     } else if(tema === "toko-bunga"){
@@ -1765,7 +1774,7 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
       penutup: $("penutup").value };
     return { rahasia: $("rahasia").value };
   }
-  var TANPA_KHUSUS = ["radio", "sulam", "persembahan", "studio", "prosesi", "meja-dua", "payung", "tumpeng", "pengumuman", "bubur", "titipan", "tanaman", "cangkir", "bekal", "jemuran", "pesawat", "kunci-cadangan", "seserahan", "lukis", "selamanya", "sampai-ketemu", "bangku-belakang", "mesin-capit", "balon-huruf", "kapsul-waktu", "kalender-kita", "toko-bunga", "gembok"];
+  var TANPA_KHUSUS = ["radio", "sulam", "persembahan", "studio", "prosesi", "meja-dua", "payung", "tumpeng", "pengumuman", "bubur", "titipan", "tanaman", "cangkir", "bekal", "jemuran", "pesawat", "kunci-cadangan", "seserahan", "lukis", "selamanya", "sampai-ketemu", "bangku-belakang", "mesin-capit", "balon-huruf", "kapsul-waktu", "kalender-kita", "toko-bunga", "gembok", "buku-kita"];
   function fotoRange(){ var a=[]; for(var i=0;i<NFOTO;i++) a.push(i); return a; }
 
   /* ══ 3 · pratinjau ══

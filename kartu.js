@@ -57,6 +57,7 @@ var TEMA = {
   "balon-huruf":        { nama: "Balon Huruf", momen: "birthday", kertas: "#EEF5F2", cahaya: "rgba(30,99,102,.16)", aksen: "#1E6366", selotip: "#F5B99A" },
   "langit-harapan":     { nama: "Langit Harapan", momen: "birthday", kertas: "#F4EFF7", cahaya: "rgba(122,92,158,.18)", aksen: "#5A3E86", selotip: "#F7A25A" },
   "kapal-botol":        { nama: "Kapal dalam Botol", momen: "anniversary", kertas: "#EEF3F6", cahaya: "rgba(31,71,102,.16)", aksen: "#1F4766", selotip: "#E8734A" },
+  "buku-kita": { nama: "Buku Kita", momen: "anniversary", kertas: "#FBF5E8", cahaya: "rgba(47,74,58,.16)", aksen: "#2F4A3A", selotip: "#E2C275" },
   "kalender-kita":      { nama: "Kalender Meja Kita", momen: "anniversary", kertas: "#F1F3F7", cahaya: "rgba(38,52,92,.14)", aksen: "#26345C", selotip: "#E8A5B0" },
   "mesin-capit":        { nama: "Mesin Capit", momen: "anniversary", kertas: "#F5F0F8", cahaya: "rgba(255,79,154,.16)", aksen: "#3A2366", selotip: "#FF7CB5" },
   "zona-waktu":         { nama: "Zona Waktu", momen: "ldr", kertas: "#F7F1E8", cahaya: "rgba(138,106,78,.16)", aksen: "#6A4E36", selotip: "#9ED4F2" },

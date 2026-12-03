@@ -204,7 +204,7 @@ async function tangani(request, env, ctx) {
          langit-harapan.html, kapal-botol.html, zona-waktu.html,
          loker-terakhir.html, confess-kunang.html, getwell-365.html,
          pasar-malam.html, lewat-duluan.html, kasus-pengirim.html, rumah-contoh.html,
-         kotak-musik.html, garis-finis.html, stasiun-terakhir.html, rumah-menyala.html, hitung-mundur.html, pabrik-cokelat.html, malam-takbiran.html, pemutaran-perdana.html, herbarium.html, celengan.html, gembok.html, toko-bunga.html, kalender-kita.html, kapsul-waktu.html, balon-huruf.html, mesin-capit.html, bangku-belakang.html, sampai-ketemu.html, selamanya.html, lukis.html, seserahan.html, kunci-cadangan.html, pesawat.html, jemuran.html, bekal.html, cangkir.html, tanaman.html, titipan.html, bubur.html, pengumuman.html, tumpeng.html, payung.html, meja-dua.html, prosesi.html, studio.html, persembahan.html, sulam.html, radio.html, koper.html,
+         kotak-musik.html, garis-finis.html, stasiun-terakhir.html, rumah-menyala.html, hitung-mundur.html, pabrik-cokelat.html, malam-takbiran.html, pemutaran-perdana.html, herbarium.html, celengan.html, gembok.html, toko-bunga.html, buku-kita.html, buku-kita.html, kalender-kita.html, kapsul-waktu.html, balon-huruf.html, mesin-capit.html, bangku-belakang.html, sampai-ketemu.html, selamanya.html, lukis.html, seserahan.html, kunci-cadangan.html, pesawat.html, jemuran.html, bekal.html, cangkir.html, tanaman.html, titipan.html, bubur.html, pengumuman.html, tumpeng.html, payung.html, meja-dua.html, prosesi.html, studio.html, persembahan.html, sulam.html, radio.html, koper.html,
          rekonstruksi.html)
          berbagi alamat /s/<kode> yang sama. Temanya dilihat dulu di D1,
          baru file yang cocok disajikan. Bait tetap mengambil datanya
@@ -267,6 +267,7 @@ async function tangani(request, env, ctx) {
           : tema === "koper" ? "koper"
           : tema === "gembok" ? "gembok"
           : tema === "toko-bunga" ? "toko-bunga"
+          : tema === "buku-kita" ? "buku-kita"
           : tema === "kalender-kita" ? "kalender-kita"
           : tema === "kapsul-waktu" ? "kapsul-waktu"
           : tema === "balon-huruf" ? "balon-huruf"
