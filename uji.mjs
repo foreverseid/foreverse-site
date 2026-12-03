@@ -2944,7 +2944,7 @@ await uji("A3 kotak surat tidak pernah melompat ke paling bawah; adegan baru mul
     const h = await readFile(f, "utf8");
     const lompat = (h.match(/\b(\w+)\.scrollTop\s*=\s*\1\.scrollHeight/g) || []).filter(x => !/^ns\./.test(x));
     harus(!lompat.length, f + ": masih melompat ke bawah: " + lompat[0]);
-    harus(h.includes("tema-dasar.js?v=5"), f + ": memuat tema-dasar.js versi terbaru");
+    harus(h.includes("tema-dasar.js?v=6"), f + ": memuat tema-dasar.js versi terbaru");
   }
 });
 await uji("A4 ukuran ponsel contoh tidak ikut bilah alamat peramban", async () => {

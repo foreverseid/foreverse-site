@@ -139,11 +139,11 @@ function buat(data){
     /* kepala: momen · tanggal, lalu judul + nama */
     var d = new Date(), tgl = d.getDate() + " " + BULAN[d.getMonth()] + " " + d.getFullYear();
     c.fillStyle = VIOLET; c.font = "700 24px 'Plus Jakarta Sans'";
-    var eb = (LABEL[T.momen] || "") + " · " + tgl, lb = teksRenggang(c, eb, 540, 266, 6.2, "center");
-    c.globalAlpha = .35; c.fillRect(540 - lb / 2 - 72, 257, 54, 2); c.fillRect(540 + lb / 2 + 18, 257, 54, 2); c.globalAlpha = 1;
+    var eb = (LABEL[T.momen] || "") + " · " + tgl, lb = teksRenggang(c, eb, 540, 168, 6.2, "center");
+    c.globalAlpha = .35; c.fillRect(540 - lb / 2 - 72, 159, 54, 2); c.fillRect(540 + lb / 2 + 18, 159, 54, 2); c.globalAlpha = 1;
     c.fillStyle = TINTA; c.textAlign = "center";
-    pas(c, "500 {u}px Fraunces", 84, JUDUL[T.momen] || "Untukmu,", 960, 56); c.fillText(JUDUL[T.momen] || "Untukmu,", 540, 372);
-    c.fillStyle = T.aksen; pas(c, "italic 400 {u}px Fraunces", 84, penerima, 960, 48); c.fillText(penerima, 540, 460);
+    pas(c, "500 {u}px Fraunces", 88, JUDUL[T.momen] || "Untukmu,", 960, 56); c.fillText(JUDUL[T.momen] || "Untukmu,", 540, 282);
+    c.fillStyle = T.aksen; pas(c, "italic 400 {u}px Fraunces", 88, penerima, 960, 48); c.fillText(penerima, 540, 374);
 
     /* prangko bergerigi (digambar terpisah, lalu ditempel dengan bayangan) */
     var PW = 740, PH = 780, pr = document.createElement("canvas"); pr.width = PW; pr.height = PH;
@@ -159,17 +159,17 @@ function buat(data){
     p.globalCompositeOperation = "destination-out";
     for (var x = 19; x < PW; x += 38) { p.beginPath(); p.arc(x, 0, 13, 0, 7); p.arc(x, PH, 13, 0, 7); p.fill(); }
     for (var y = 19; y < PH; y += 38) { p.beginPath(); p.arc(0, y, 13, 0, 7); p.arc(PW, y, 13, 0, 7); p.fill(); }
-    var SK = 0.93;
-    c.save(); c.translate(540, 505 + PH * SK / 2); c.rotate(-2.2 * Math.PI / 180); c.scale(SK, SK);
+    var SK = 1.04;
+    c.save(); c.translate(540, 448 + PH * SK / 2); c.rotate(-2.2 * Math.PI / 180); c.scale(SK, SK);
     c.shadowColor = "rgba(60,30,20,.22)"; c.shadowBlur = 34; c.shadowOffsetY = 26;
     c.drawImage(pr, -PW / 2, -PH / 2); c.restore();
 
     /* selotip */
-    c.save(); c.translate(540, 508); c.rotate(-5 * Math.PI / 180); c.globalAlpha = .82; c.fillStyle = T.selotip;
+    c.save(); c.translate(540, 450); c.rotate(-5 * Math.PI / 180); c.globalAlpha = .82; c.fillStyle = T.selotip;
     c.fillRect(-120, -31, 240, 62); c.restore();
 
     /* cap pos: tanggal kartu dibuat + garis gelombang */
-    c.save(); c.translate(790, 1150); c.rotate(-8 * Math.PI / 180); c.globalAlpha = .82;
+    c.save(); c.translate(812, 1192); c.rotate(-8 * Math.PI / 180); c.globalAlpha = .82;
     c.strokeStyle = VIOLET; c.fillStyle = VIOLET; c.lineWidth = 5;
     c.beginPath(); c.arc(0, 0, 98, 0, 7); c.stroke();
     c.textAlign = "center"; c.font = "600 40px Fraunces"; c.fillText(String(d.getDate()), 0, -6);
@@ -187,7 +187,7 @@ function buat(data){
     c.font = "600 64px Caveat"; var bar = bungkus(c, kal, NW - 100);
     if (bar.length > 3) { u = 54; c.font = "600 54px Caveat"; bar = bungkus(c, kal, NW - 100); }
     var lh = u + 8, NH = 56 + bar.length * lh + 78;
-    c.save(); c.translate(NX + NW / 2, 1298 + NH / 2); c.rotate(1.6 * Math.PI / 180); c.translate(-NW / 2, -NH / 2);
+    c.save(); c.translate(NX + NW / 2, 1372 + NH / 2); c.rotate(1.6 * Math.PI / 180); c.translate(-NW / 2, -NH / 2);
     c.shadowColor = "rgba(60,30,20,.16)"; c.shadowBlur = 30; c.shadowOffsetY = 18;
     c.fillStyle = "#FFFDF8"; c.fillRect(0, 0, NW, NH); c.shadowColor = "transparent";
     c.fillStyle = "rgba(59,49,104,.13)";
@@ -205,9 +205,9 @@ function buat(data){
     /* kaki: logo + foreverse.id + tagline (di atas zona balas story) */
     c.fillStyle = VIOLET; c.font = "400 36px Fraunces"; c.textAlign = "left";
     var lw = c.measureText("foreverse.id").width, x0 = 540 - (44 + 12 + lw) / 2;
-    if (logo) c.drawImage(logo, x0, 1662 - 36, 44, 44 * logo.height / logo.width);
-    c.fillText("foreverse.id", x0 + 56, 1660);
-    c.globalAlpha = .65; c.font = "400 20px 'Plus Jakarta Sans'"; teksRenggang(c, "Surat digital yang bisa dimainkan.", 540, 1700, 1.2, "center"); c.globalAlpha = 1;
+    if (logo) c.drawImage(logo, x0, 1772 - 36, 44, 44 * logo.height / logo.width);
+    c.fillText("foreverse.id", x0 + 56, 1770);
+    c.globalAlpha = .65; c.font = "400 20px 'Plus Jakarta Sans'"; teksRenggang(c, "Surat digital yang bisa dimainkan.", 540, 1810, 1.2, "center"); c.globalAlpha = 1;
 
     return new Promise(function(ok){ kv.toBlob(function(b){ ok(b); }, "image/jpeg", 0.92); });
   });
