@@ -3094,7 +3094,7 @@ await uji("K3: penutup tema memasang panel kartu lewat fvBalas; formulir punya k
   harus(/navigator\.canShare/.test(k) && /a\.download = nama/.test(k), "bagikan berkas gambar, cadangan unduh");
   harus(!/surat\b[^"]*\.join|D\.surat|data\.surat/.test(k), "isi surat tidak dipakai di kartu");
   const h = await readFile("pesan.html", "utf8");
-  harus(/id="kartuKalimat" maxlength="100"/.test(h) && /id="pilKartu"/.test(h) && /<script src="\/kartu\.js\?v=1"><\/script>/.test(h), "kolom & pilihan");
+  harus(/id="kartuKalimat" maxlength="100"/.test(h) && /id="pilKartu"/.test(h) && /<script src="\/kartu\.js\?v=2"><\/script>/.test(h), "kolom & pilihan");
   harus((h.match(/kartu: \$\("kartuKalimat"\)\.value\.trim\(\)/g) || []).length === 2, "dikirim ke server & ke pratinjau");
 });
 
