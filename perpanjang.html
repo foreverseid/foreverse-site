@@ -64,10 +64,11 @@ p{margin:0;color:var(--ink-soft);font-size:.95rem}
     <div class="kartu" id="kartuBayar">
       <div class="baris"><span id="lblPerpanjang">Perpanjang 2 bulan</span><span id="harga"></span></div>
       <div class="metode" id="pilihMetode" role="radiogroup" aria-label="Metode pembayaran" hidden></div>
-      <div class="baris"><span id="lblBiaya">Biaya transaksi QRIS</span><span id="biaya"></span></div>
+      <div class="baris" hidden><span id="lblBiaya">Biaya transaksi QRIS</span><span id="biaya"></span></div>
       <div class="baris total"><span>Yang kamu bayar</span><span id="total"></span></div>
       <button class="tbl" id="tblBayar" type="button">Bayar &amp; perpanjang</button>
       <div class="galat" id="galat" role="alert"></div>
+      <p class="kecil" id="termasuk" hidden>Sudah termasuk semua biaya, tanpa tambahan di halaman pembayaran.</p>
       <p class="kecil">Tautan suratnya tetap sama. Isi, foto, dan lagunya tidak berubah.</p>
     </div>
 
@@ -111,7 +112,8 @@ p{margin:0;color:var(--ink-soft);font-size:.95rem}
     $("lblBiaya").textContent = "Biaya transaksi " + (PILIH ? PILIH.nama : "QRIS");
     if(HARGA <= 0) b = 0;
     $("harga").textContent = HARGA > 0 ? rp(HARGA) : "Gratis"; $("biaya").textContent = rp(b); $("total").textContent = HARGA > 0 ? rp(HARGA + b) : "Gratis";
-    $("biaya").parentNode.hidden = HARGA <= 0;
+    $("biaya").parentNode.hidden = HARGA <= 0 || !b;
+    $("termasuk").hidden = HARGA <= 0 || !!b;
     $("tblBayar").textContent = HARGA > 0 ? "Bayar & perpanjang" : "Perpanjang sekarang";
     var w = $("pilihMetode"); w.hidden = METODE.length < 2 || HARGA <= 0; w.innerHTML = "";
     METODE.forEach(function(m){

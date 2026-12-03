@@ -225,7 +225,7 @@ async function buatPesanan(L) {
   return { kode: j.kode, token: j.token, faktur: jb.order_id, url: jb.url };
 }
 
-function notifSukses(faktur, jumlah = 15560) {
+function notifSukses(faktur, jumlah = 15000) {
   return {
     order: { invoice_number: faktur, amount: jumlah },
     transaction: { status: "SUCCESS", date: new Date().toISOString() },
@@ -279,14 +279,16 @@ await uji("metode pembayaran dikunci ke QRIS saja", async () => {
   sama(JSON.stringify(p.badan.payment.payment_method_types), '["QRIS"]', "daftar metode");
 });
 
-await uji("jumlah yang dikirim ke DOKU adalah harga + biaya transaksi (Rp15.560)", async () => {
+await uji("B1: biaya ditanggung Foreverse: DOKU menagih tepat Rp15.000, tanpa baris biaya", async () => {
   const L = await buatLingkungan();
+  const i = await (await L.panggil("/api/info")).json();
+  sama(i.biaya, 0, "biaya di info");
+  sama(i.metode[0].biaya, 0, "biaya QRIS");
   await buatPesanan(L);
   const p = L.catatan.panggilan.find(x => x.jalur === "/checkout/v1/payment");
-  sama(p.badan.order.amount, 15560, "jumlah");
-  sama(p.badan.order.line_items.length, 2, "jumlah rincian");
+  sama(p.badan.order.amount, 15000, "jumlah");
+  sama(p.badan.order.line_items.length, 1, "jumlah rincian");
   sama(p.badan.order.line_items[0].price, 15000, "harga surat di rincian");
-  sama(p.badan.order.line_items[1].price, 560, "biaya transaksi di rincian");
 });
 
 await uji("DOKU_MODE=sandbox memakai host sandbox", async () => {
@@ -1993,8 +1995,8 @@ await uji("harga diubah dari /developer: draf baru & DOKU memakai harga baru, no
   const d = await buatDrafDengan(L);
   sama(d.jumlah, 20000, "jumlah draf");
   const b = await bayarDraf(L, d.kode);
-  sama((await L.notifikasi(notifSukses(b.order_id, 15560))).status, 403, "harga lama ditolak");
-  sama((await L.notifikasi(notifSukses(b.order_id, 20560))).status, 200, "harga baru diterima");
+  sama((await L.notifikasi(notifSukses(b.order_id, 15000))).status, 403, "harga lama ditolak");
+  sama((await L.notifikasi(notifSukses(b.order_id, 20000))).status, 200, "harga baru diterima");
   sama((await (await L.panggil("/api/status?kode=" + d.kode)).json()).status, "lunas", "lunas");
 });
 
@@ -2015,7 +2017,7 @@ await uji("promo persen & rupiah: potongan benar, bisa sampai Rp0, kuota & tangg
   await admin(L, { aksi: "promo_simpan", kode: "LEWAT", jenis: "rupiah", nilai: 1000, sampai: Date.now() - 1000 });
   const cek = async (k) => (await L.panggil("/api/promo", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kode: k }) })).json();
   const a = await cek("launch-20");
-  harus(a.ok && a.potongan === 3000 && a.harga === 12000 && a.total === 12560, "persen: " + JSON.stringify(a));
+  harus(a.ok && a.potongan === 3000 && a.harga === 12000 && a.total === 12000, "persen: " + JSON.stringify(a));
   const g = await cek("gede");
   sama(g.harga, 0, "potongan sebesar harga → gratis");
   harus(!(await cek("LEWAT")).ok, "promo berakhir ditolak");
@@ -2023,8 +2025,8 @@ await uji("promo persen & rupiah: potongan benar, bisa sampai Rp0, kuota & tangg
   const d = await buatDrafDengan(L, { promo: "LAUNCH20" });
   sama(d.jumlah, 12000, "draf memakai harga promo");
   const b = await bayarDraf(L, d.kode);
-  harus(L.catatan.panggilan.some(x => x.badan && x.badan.order && x.badan.order.amount === 12560), "DOKU menagih 12.560");
-  await L.notifikasi(notifSukses(b.order_id, 12560)); await L.tunggu();
+  harus(L.catatan.panggilan.some(x => x.badan && x.badan.order && x.badan.order.amount === 12000), "DOKU menagih 12.560");
+  await L.notifikasi(notifSukses(b.order_id, 12000)); await L.tunggu();
   const p = (await admin(L, { aksi: "promo_daftar" })).promo.find(x => x.kode === "LAUNCH20");
   sama(p.terpakai, 1, "terpakai bertambah saat lunas");
   harus(!(await cek("LAUNCH20")).ok, "kuota 1 habis");
@@ -2041,10 +2043,10 @@ await uji("perpanjangan: info, bayar ke DOKU, notifikasi FP- menambah 2 bulan & 
   sama((await L.panggil("/api/perpanjang/info?token=salah")).status, 404, "token salah");
   const r = await (await L.panggil("/api/perpanjang", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token: p.token }) })).json();
   harus(r.ok && r.order_id.startsWith("FP-"), "tagihan dibuat");
-  sama((await L.notifikasi(notifSukses(r.order_id, 15560))).status, 403, "jumlah salah ditolak");
+  sama((await L.notifikasi(notifSukses(r.order_id, 15000))).status, 403, "jumlah salah ditolak");
   const nEmail = L.catatan.email.length;
-  sama((await L.notifikasi(notifSukses(r.order_id, 12560))).status, 200, "jumlah benar");
-  await L.notifikasi(notifSukses(r.order_id, 12560));
+  sama((await L.notifikasi(notifSukses(r.order_id, 12000))).status, 200, "jumlah benar");
+  await L.notifikasi(notifSukses(r.order_id, 12000));
   const b = await L.env.DB.prepare("SELECT simpan_sampai,n_panjang FROM pesanan WHERE kode=?").bind(p.kode).first();
   const hari = (b.simpan_sampai - awal) / 86400000;
   harus(hari > 58 && hari < 63, "bertambah ±2 bulan: " + hari);
@@ -2191,7 +2193,7 @@ await uji("program kreator: kode promo mencatat @kreator, jumlah laku, dan penda
   await admin(L, { aksi: "promo_simpan", kode: "AMIRA10", jenis: "persen", nilai: 10, kreator: "amira.kreator" });
   const d = await buatDrafDengan(L, { promo: "AMIRA10" });
   const b = await bayarDraf(L, d.kode);
-  await L.notifikasi(notifSukses(b.order_id, 13500 + 560)); await L.tunggu();
+  await L.notifikasi(notifSukses(b.order_id, 13500)); await L.tunggu();
   const p = (await admin(L, { aksi: "promo_daftar" })).promo[0];
   harus(p.kreator === "@amira.kreator" && p.laku === 1 && p.pendapatan === 13500, JSON.stringify(p));
 });
@@ -2210,7 +2212,7 @@ await uji("metode bayar diatur dari /developer: DANA dibuka dgn biaya 1,5%, dita
   const pg = L.catatan.panggilan.filter(x => x.jalur === "/checkout/v1/payment").pop();
   sama(pg.badan.order.amount, 15225, "jumlah ke DOKU");
   sama(pg.badan.payment.payment_method_types.join(), "EMONEY_DANA", "hanya DANA");
-  sama((await L.notifikasi(notifSukses(b.order_id, 15560))).status, 403, "jumlah QRIS ditolak untuk pesanan DANA");
+  sama((await L.notifikasi(notifSukses(b.order_id, 15000))).status, 403, "jumlah QRIS ditolak untuk pesanan DANA");
   sama((await L.notifikasi(notifSukses(b.order_id, 15225))).status, 200, "jumlah DANA diterima");
 });
 
@@ -2256,6 +2258,77 @@ await uji("M2: API menolak bayar dengan metode yang minimumnya tidak terpenuhi (
   harus(!!(await (await L.panggil("/api/perpanjang", POSJ({ token: p.token }))).json()).order_id, "tanpa pilihan: QRIS");
 });
 
+await uji("B2: biaya 0 → total = harga persis di info, promo, bayar, perpanjangan, dan formulir", async () => {
+  const L = await buatLingkungan();
+  await admin(L, { aksi: "atur", metode: { QRIS: { aktif: true, tetap: 0, persen: 0 }, EMONEY_DANA: { aktif: true, tetap: 0, persen: 0 } } });
+  const i = await (await L.panggil("/api/info")).json();
+  harus(i.biaya === 0 && i.metode.every(m => m.biaya === 0), "info: " + JSON.stringify(i.metode));
+  await admin(L, { aksi: "promo_simpan", kode: "SEPULUH", jenis: "persen", nilai: 10 });
+  const pr = await (await L.panggil("/api/promo", POSJ({ kode: "SEPULUH" }))).json();
+  harus(pr.total === 13500 && pr.biaya === 0, "promo: " + JSON.stringify(pr));
+  const d = await buatDrafDengan(L, {});
+  await L.panggil("/api/bayar", POSJ({ kode: d.kode, metode: "EMONEY_DANA" }));
+  const c = L.catatan.panggilan.filter(x => x.jalur === "/checkout/v1/payment").pop();
+  harus(c.badan.order.amount === 15000 && c.badan.order.line_items.length === 1, "DANA: " + JSON.stringify(c.badan.order));
+  const p = await lunaskan(L);
+  const pi = await (await L.panggil("/api/perpanjang/info?token=" + p.token)).json();
+  sama(pi.biaya, 0, "biaya perpanjangan");
+  await L.panggil("/api/perpanjang", POSJ({ token: p.token }));
+  const cp = L.catatan.panggilan.filter(x => x.jalur === "/checkout/v1/payment").pop();
+  harus(cp.badan.order.amount === pi.harga && cp.badan.order.line_items.length === 1, "perpanjangan: " + JSON.stringify(cp.badan.order));
+  const h = await readFile("pesan.html", "utf8");
+  harus(/BIAYA_KINI = 0,/.test(h) && /id="rpTotal">Rp15\.000</.test(h), "formulir awal Rp15.000 tanpa biaya");
+  harus(/parentNode\.hidden = gratis \|\| !biayaKini\(\)/.test(h) && /id="termasuk"/.test(h), "baris biaya disembunyikan kalau 0, keterangan 'sudah termasuk' tampil");
+  harus(/parentNode\.hidden = HARGA <= 0 \|\| !b;/.test(await readFile("perpanjang.html", "utf8")), "perpanjangan: baris biaya disembunyikan kalau 0");
+});
+
+await uji("B3: teks publik tidak lagi menyebut biaya dibebankan ke pembeli; Rp15.000 sudah termasuk semua biaya", async () => {
+  for (const f of ["index.html", "syarat-ketentuan.html", "pesan.html", "perpanjang.html", "functions/api/[[jalur]].js"]) {
+    const t = await readFile(f, "utf8");
+    harus(!/belum termasuk biaya|ada (tambahan )?biaya transaksi|ada tambahan <strong>biaya|bukan biaya transaksi|ditagihkan ke pembeli/i.test(t), f + " masih menyebut biaya untuk pembeli");
+  }
+  harus(/sudah termasuk semua biaya/.test(await readFile("index.html", "utf8")), "beranda");
+  harus(/sudah termasuk semua biaya/.test(await readFile("syarat-ketentuan.html", "utf8")), "syarat & ketentuan");
+});
+
+await uji("B4: QRIS di urutan pertama dan terpilih otomatis, e-wallet sesudahnya, VA paling akhir", async () => {
+  const L = await buatLingkungan();
+  await admin(L, { aksi: "atur", metode: { VIRTUAL_ACCOUNT_BRI: { aktif: true }, EMONEY_LINKAJA: { aktif: true }, EMONEY_OVO: { aktif: true }, EMONEY_DANA: { aktif: true }, QRIS: { aktif: true } } });
+  const k = (await (await L.panggil("/api/info")).json()).metode.map(m => m.kode);
+  sama(k.join(), "QRIS,EMONEY_DANA,EMONEY_OVO,EMONEY_LINKAJA,VIRTUAL_ACCOUNT_BRI", "urutan");
+  const d = await buatDrafDengan(L, {});
+  await L.panggil("/api/bayar", POSJ({ kode: d.kode }));
+  const c = L.catatan.panggilan.filter(x => x.jalur === "/checkout/v1/payment").pop();
+  sama(JSON.stringify(c.badan.payment.payment_method_types), '["QRIS"]', "tanpa pilihan → QRIS");
+  harus(/METODE_PILIH = METODE\[0\] \|\| null/.test(await readFile("pesan.html", "utf8")), "formulir memilih metode pertama");
+});
+
+await uji("W1: perpanjangan di bawah minimum tidak menyuruh mengganti kode promo", async () => {
+  const L = await buatLingkungan();
+  const p = await lunaskan(L);
+  await admin(L, { aksi: "atur", metode: { QRIS: { aktif: true, tetap: 0, persen: 0, min: 20000 } } });
+  for (const badanP of [{ token: p.token }, { token: p.token, metode: "QRIS" }]) {
+    const r = await L.panggil("/api/perpanjang", POSJ(badanP));
+    sama(r.status, 400, "ditolak");
+    const j = await r.json();
+    harus(!/promo/i.test(j.pesan) && /Tanya kami/.test(j.pesan), "pesan: " + j.pesan);
+  }
+});
+
+await uji("W2: semua metode mati → 503 'Pembayaran sedang tidak tersedia' (pesanan & perpanjangan)", async () => {
+  const L = await buatLingkungan();
+  const p = await lunaskan(L);
+  const d = await buatDrafDengan(L, {});
+  /* /developer menolak menyimpan tanpa metode, jadi keadaan ini dibuat langsung di D1 (mis. pengaturan lama/rusak) */
+  await L.env.DB.prepare("INSERT OR REPLACE INTO pengaturan(kunci,nilai) VALUES('metode',?)").bind(JSON.stringify({ QRIS: { aktif: false } })).run();
+  for (const [alamat, isi] of [["/api/bayar", { kode: d.kode }], ["/api/bayar", { kode: d.kode, metode: "QRIS" }], ["/api/perpanjang", { token: p.token }]]) {
+    const r = await L.panggil(alamat, POSJ(isi));
+    sama(r.status, 503, alamat + " status");
+    const j = await r.json();
+    harus(/Pembayaran sedang tidak tersedia/.test(j.pesan) && !/promo/i.test(j.pesan), "pesan: " + j.pesan);
+  }
+});
+
 await uji("M3: promo 100% gratis tanpa DOKU; promo persen mengikuti persentasenya tanpa batas bawah", async () => {
   const L = await buatLingkungan();
   await admin(L, { aksi: "promo_simpan", kode: "PENUH", jenis: "persen", nilai: 100 });
@@ -2284,7 +2357,7 @@ await uji("kreator: kode referral tanpa potongan + komisi 20%, saldo berkurang s
   const d = await buatDrafDengan(L, { promo: "ADRIEL" });
   sama(d.jumlah, 15000, "harga biasa");
   const b = await bayarDraf(L, d.kode);
-  await L.notifikasi(notifSukses(b.order_id, 15560)); await L.tunggu();
+  await L.notifikasi(notifSukses(b.order_id, 15000)); await L.tunggu();
   let p = (await admin(L, { aksi: "promo_daftar" })).promo[0];
   harus(p.komisi_total === 3000 && p.komisi_sisa === 3000, JSON.stringify(p));
   await admin(L, { aksi: "komisi_bayar", kode: "ADRIEL", jumlah: 3000 });
@@ -2524,7 +2597,7 @@ await uji("L1: notifikasi DOKU serentak hanya melunasi sekali — satu email, pr
     }
     return st;
   };
-  for (let i = 0; i < 3; i++) { await L.notifikasi(notifSukses(b.order_id, d.jumlah + 560)); await L.tunggu(); }
+  for (let i = 0; i < 3; i++) { await L.notifikasi(notifSukses(b.order_id, d.jumlah)); await L.tunggu(); }
   sama(L.catatan.email.filter(e => /sudah jadi/.test(e.subject)).length, 1, "email surat jadi");
   sama((await admin(L, { aksi: "promo_daftar" })).promo.find(x => x.kode === "SERENTAK").terpakai, 1, "terpakai");
 });
@@ -2541,7 +2614,7 @@ await uji("P2: kuota promo dipesan atomik saat bayar, pembayaran kedua tidak bis
   harus(!kalah.ok && /promo/i.test(kalah.pesan || ""), "yang kalah diminta mengisi ulang tanpa promo");
   sama(await terpakai(), 1, "jatah dipesan saat bayar");
   await bayarDraf(L, kodeMenang); sama(await terpakai(), 1, "bayar diulang tidak memesan jatah lagi");
-  await L.notifikasi(notifSukses(menang.order_id, d1.jumlah + 560)); await L.tunggu();
+  await L.notifikasi(notifSukses(menang.order_id, d1.jumlah)); await L.tunggu();
   sama(await terpakai(), 1, "lunas tidak menambah lagi");
   /* jatah draf yang tidak pernah dibayar dilepas saat drafnya dibersihkan */
   await admin(L, { aksi: "promo_simpan", kode: "DUA", jenis: "rupiah", nilai: 2000, kuota: 1 });
@@ -2569,16 +2642,25 @@ await uji("Q1: jatah promo tidak tertahan kalau metode ditolak atau DOKU galat",
   sama(await terpakai(), 1, "jatah dipesan sekali");
 });
 
-await uji("M5: musik bawaan tiap tema berbeda (bukan transposisi melodi tema lain)", async () => {
-  const h = await readFile("pesan.html", "utf8");
+/* Keputusan Morfhi 3 Des: melodi tidak wajib unik, satu pola melodi paling banyak dipakai 2 tema
+   (pola = jarak antar nada, jadi melodi yang ditransposisi dihitung sama). */
+function polaMelodiLebihDari2(h) {
   const blok = h.slice(h.indexOf("KOTAK_MUSIK"));
-  const sidik = {};
+  const pakai = {};
   for (const [, t, n] of blok.matchAll(/"([a-z0-9-]+)":\s*\{\s*nada:\[([\d,\s]+)\]/g)) {
     const a = n.split(",").map(Number), k = a.slice(1).map((x, i) => x - a[i]).join(",");
-    /* meja-dua & prosesi sudah sama sejak 22 Nov: dilaporkan ke Supervisor, belum diputuskan */
-    harus(!sidik[k] || [sidik[k], t].sort().join() === "meja-dua,prosesi", t + " sama polanya dengan " + sidik[k]); sidik[k] = t;
+    (pakai[k] = pakai[k] || []).push(t);
   }
-  harus(Object.keys(sidik).length >= 30, "melodi terbaca: " + Object.keys(sidik).length);
+  return { jumlahTema: Object.values(pakai).flat().length, lebih: Object.values(pakai).filter(x => x.length > 2) };
+}
+await uji("M5: tidak ada pola melodi bawaan yang dipakai lebih dari 2 tema", async () => {
+  const h = await readFile("pesan.html", "utf8");
+  const { jumlahTema, lebih } = polaMelodiLebihDari2(h);
+  harus(jumlahTema >= 30, "melodi terbaca: " + jumlahTema);
+  harus(!lebih.length, "pola dipakai > 2 tema: " + lebih.map(x => x.join("+")).join("; "));
+  /* penjaga: tiga tema dengan pola yang sama harus tertangkap */
+  const uji3 = 'KOTAK_MUSIK = { "a": { nada:[60,62,64] }, "b": { nada:[65,67,69] }, "c": { nada:[50,52,54] }, "d": { nada:[60,59,57] } }';
+  sama(polaMelodiLebihDari2(uji3).lebih.length, 1, "tiga tema sepola tertangkap");
 });
 
 await uji("X2: berkas unggahan /f/ tetap ber-CSP sandbox + nosniff lewat worker", async () => {
@@ -2669,8 +2751,8 @@ await uji("L1 (pengaman): perpanjang berkali-kali tetap bisa — dua pembayaran 
   for (let i = 0; i < 2; i++) {
     const r = await (await L.panggil("/api/perpanjang", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token: p.token }) })).json();
     harus(r.ok, "tagihan ke-" + (i + 1));
-    sama((await L.notifikasi(notifSukses(r.order_id, 5560))).status, 200, "bayar ke-" + (i + 1));
-    await L.notifikasi(notifSukses(r.order_id, 5560));   // notifikasi ulang tidak menambah apa-apa
+    sama((await L.notifikasi(notifSukses(r.order_id, 5000))).status, 200, "bayar ke-" + (i + 1));
+    await L.notifikasi(notifSukses(r.order_id, 5000));   // notifikasi ulang tidak menambah apa-apa
   }
   const b = await L.env.DB.prepare("SELECT simpan_sampai,n_panjang FROM pesanan WHERE kode=?").bind(p.kode).first();
   const hari = (b.simpan_sampai - awal) / 86400000;
@@ -2901,11 +2983,11 @@ await uji("Kode QR di halaman selesai: pustaka dari situs sendiri (lolos CSP), l
   const i = await readFile("index.html", "utf8");
   harus(i.includes("/qr-contoh-hati.webp") && i.includes("Salah ketik? Ubah sendiri."), "beranda menyorot QR dan ubah sendiri");
 });
-await uji("Teks metode bayar tidak ketinggalan: beranda & syarat menyebut e-wallet dan virtual account, bukan daftar lama", async () => {
+await uji("Teks metode bayar tidak ketinggalan: beranda & syarat menyebut QRIS dan e-wallet (VA dimatikan sejak 3 Des), bukan daftar lama", async () => {
   for (const f of ["index.html", "syarat-ketentuan.html"]) {
     const h = await readFile(f, "utf8");
     harus(!/QRIS, OVO,? (atau|dan) LinkAja/.test(h), f + ": daftar lama QRIS/OVO/LinkAja");
-    harus(/virtual account bank/.test(h), f + ": menyebut virtual account bank");
+    harus(/DANA, OVO,? (atau |dan )?LinkAja/.test(h) && !/virtual account bank/.test(h), f + ": QRIS + e-wallet, tanpa virtual account");
   }
 });
 await uji("Header keamanan juga terpasang di berkas statis (_headers sama dengan KEAMANAN di worker.js)", async () => {

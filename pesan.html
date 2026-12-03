@@ -180,7 +180,8 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
 .promo-kabar.ok{color:#1E6B42}.promo-kabar.salah{color:#B33A2B}
 .rincian.potong .rp{color:#1E6B42}
 .tema-tutup{background:#FDECEA;color:#8C2B20;border-radius:12px;padding:12px 14px;font-size:.9rem;margin-bottom:12px}
-.rincian[hidden],.metode[hidden]{display:none}
+.rincian[hidden],.metode[hidden],.termasuk[hidden]{display:none}
+.termasuk{margin:-6px 0 4px;font-size:.82rem;color:var(--ink-faint)}
 .metode{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 10px}
 .metode::before{content:"Bayar pakai";width:100%;font-size:.84rem;color:var(--ink-soft)}
 .metode button{font:inherit;font-size:.86rem;padding:9px 14px;min-height:42px;border-radius:999px;border:1.5px solid var(--stone);background:#fff;color:var(--ink);cursor:pointer}
@@ -418,8 +419,9 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
           <div class="rincian"><span id="labelSurat">Surat digital</span><span class="rp" id="rpHarga">Rp15.000</span></div>
           <div class="rincian potong" id="barisPotong" hidden><span id="lblPotong">Promo</span><span class="rp" id="rpPotong"></span></div>
           <div class="metode" id="pilihMetode" role="radiogroup" aria-label="Metode pembayaran" hidden></div>
-          <div class="rincian"><span id="lblBiaya">Biaya transaksi QRIS</span><span class="rp" id="rpBiaya">Rp1.110</span></div>
-          <div class="rincian total"><span>Yang kamu bayar</span><span class="rp" id="rpTotal">Rp16.110</span></div>
+          <div class="rincian" hidden><span id="lblBiaya">Biaya transaksi QRIS</span><span class="rp" id="rpBiaya">Rp0</span></div>
+          <div class="rincian total"><span>Yang kamu bayar</span><span class="rp" id="rpTotal">Rp15.000</span></div>
+          <p class="termasuk" id="termasuk">Sudah termasuk semua biaya, tanpa tambahan di halaman pembayaran.</p>
         </div>
 
         <button class="tbl tbl-utama tbl-lebar" id="tblKirim" type="submit" style="margin-top:18px">Lanjut ke pembayaran</button>
@@ -2078,7 +2080,7 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
   }
 
   /* ── harga, tema yang dibuka, dan kode promo (diatur dari /developer) ── */
-  var HARGA_KINI = 15000, BIAYA_KINI = 1110, PROMO = { kode:"", potongan:0 }, METODE = [], METODE_SEMUA = [], METODE_PILIH = null, KURANG_MIN = false;
+  var HARGA_KINI = 15000, BIAYA_KINI = 0, PROMO = { kode:"", potongan:0 }, METODE = [], METODE_SEMUA = [], METODE_PILIH = null, KURANG_MIN = false;
   function biayaKini(){
     if(HARGA_KINI - PROMO.potongan <= 0) return 0;
     var m = METODE_PILIH; if(!m) return BIAYA_KINI;
@@ -2124,7 +2126,8 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
     var gratis = HARGA_KINI - PROMO.potongan <= 0;
     $("rpTotal").textContent = gratis ? "Gratis" : rpTeks(HARGA_KINI - PROMO.potongan + biayaKini());
     $("pilihMetode").hidden = gratis || METODE.length < 2;
-    $("rpBiaya").parentNode.hidden = gratis;
+    $("rpBiaya").parentNode.hidden = gratis || !biayaKini();
+    $("termasuk").hidden = gratis || !!biayaKini();
     if(!MODE_EDIT) $("tblKirim").textContent = gratis ? "Buat suratku" : "Lanjut ke pembayaran";
     if(gratis) $("catatanKirim").textContent = "Surat ini gratis, jadi tidak perlu bayar. Tautannya langsung jadi.";
     else if(METODE_PILIH) gambarCatatan();
