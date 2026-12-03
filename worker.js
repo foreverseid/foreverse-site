@@ -302,7 +302,7 @@ async function tangani(request, env, ctx) {
 
         /* semua "<" jadi \u003c: JSON tetap sama artinya, tapi teks pembeli
            ("</script>", "<!--<script>") tidak bisa memotong atau merusak tag skrip */
-        const aman = JSON.stringify(isiUntukPenerima(isiPenuh)).replace(/</g, "\\u003c");
+        const aman = JSON.stringify(Object.assign({ tema }, isiUntukPenerima(isiPenuh))).replace(/</g, "\\u003c");
         const ditulis = html.replace(
           /(<script id="foreverse-data" type="application\/json">\n)[\s\S]*?(\n<\/script>)/,
           "$1" + aman + "$2"

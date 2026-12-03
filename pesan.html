@@ -120,6 +120,11 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
 .hitung{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:5px}
 .hitung .angka{font-size:.78rem;color:var(--ink-faint);font-variant-numeric:tabular-nums;white-space:nowrap}
 .hitung .angka.dekat{color:var(--coral-deep)}
+.ket-kartu{font-size:.84rem;color:var(--ink-soft,#5A566A);margin:2px 0 8px;line-height:1.5}
+.pil-kartu{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.pil-kartu button{text-align:left;border:1.5px solid var(--stone);background:var(--cream);border-radius:14px;padding:11px 14px;font:inherit;font-size:.9rem;color:var(--ink);cursor:pointer}
+.pil-kartu button[aria-pressed="true"]{border-color:var(--violet);background:#F1EFF8;font-weight:600}
+.baris[hidden]{display:none}
 .hitung .angka.penuh{color:var(--merah);font-weight:600}
 .galat{color:var(--merah);font-size:.82rem;margin-top:5px;display:none}
 .salah input,.salah textarea{border-color:var(--merah)}
@@ -302,6 +307,13 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
           <textarea id="surat3" maxlength="220" placeholder="Di umur yang baru, semoga…"></textarea>
           <div class="hitung"><span></span><span class="angka"></span></div>
         </div>
+        <div class="baris" data-f="kartu" id="barisKartu" hidden>
+          <label for="kartuKalimat">Kalimat di kartu kenangan <span style="font-weight:400;color:var(--ink-faint)">boleh kosong</span></label>
+          <p class="ket-kartu">Di akhir surat, dia bisa menyimpan kartu kenangan untuk story atau chat. Isi suratmu tidak ikut, hanya kalimat ini. Kalau kosong, kami pakai pilihan pertama.</p>
+          <textarea id="kartuKalimat" maxlength="100" rows="2" placeholder="Tulis sendiri, atau pilih di bawah"></textarea>
+          <div class="hitung"><span></span><span class="angka"></span></div>
+          <div class="pil-kartu" id="pilKartu" role="group" aria-label="Kalimat pilihan untuk kartu"></div>
+        </div>
       </section>
 
       <section class="blok">
@@ -455,6 +467,7 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
   </div>
 </div>
 
+<script src="/kartu.js?v=1"></script>
 <script>
 (function(){
   "use strict";
@@ -1003,7 +1016,7 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
     el.addEventListener("input", segar); segar();
   }
   [["penerima", BATAS.penerima], ["pengirim", BATAS.pengirim],
-   ["surat1", BATAS.surat], ["surat2", BATAS.surat], ["surat3", BATAS.surat]
+   ["surat1", BATAS.surat], ["surat2", BATAS.surat], ["surat3", BATAS.surat], ["kartuKalimat", 100]
   ].forEach(function(p){ pasangHitung(p[0], p[1]); });
 
   /* ══ 2a½ · blok ke-4: isian dasar, beda per MOMEN (bukan per tema) ══
@@ -1633,7 +1646,25 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
     renderBlokDasar(MOMEN_GRUP); contohSurat(MOMEN_GRUP);
     renderBlokKhusus(TEMA);
     $("labelSurat").textContent = "Surat digital · " + TEMA_INFO[TEMA].nama;
+    renderKartu();
   }
+  /* kalimat kartu kenangan: 3 pilihan per momen dari kartu.js, atau tulis sendiri */
+  function renderKartu(){
+    var K = window.fvKartu, ada = !!(K && K.TEMA[TEMA]);
+    $("barisKartu").hidden = !ada; if(!ada) return;
+    var w = $("pilKartu"); w.innerHTML = "";
+    (K.KALIMAT[MOMEN_GRUP] || K.KALIMAT.lovenote).forEach(function(k){
+      var b = document.createElement("button"); b.type = "button"; b.textContent = k;
+      b.addEventListener("click", function(){ $("kartuKalimat").value = k; $("kartuKalimat").dispatchEvent(new Event("input", { bubbles:true })); });
+      w.appendChild(b);
+    });
+    tandaiKartu();
+  }
+  function tandaiKartu(){
+    var v = $("kartuKalimat").value.trim();
+    Array.prototype.forEach.call($("pilKartu").children, function(b){ b.setAttribute("aria-pressed", b.textContent === v ? "true" : "false"); });
+  }
+  $("kartuKalimat").addEventListener("input", tandaiKartu);
   if(!MODE_EDIT){
     siapkanTema(TEMA);
     try{ navigator.sendBeacon("/api/catat", new Blob([JSON.stringify({tema:TEMA,jenis:"form"})],{type:"application/json"})); }catch(e){}
@@ -1796,6 +1827,7 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
       penerima: $("penerima").value.trim() || "Amira",
       pengirim: $("pengirim").value.trim() || "Adriel",
       surat: [$("surat1").value, $("surat2").value, $("surat3").value],
+      kartu: $("kartuKalimat").value.trim(),
       foto: fotoRange().map(function(i){
         var caption = (document.querySelector('[data-caption="'+i+'"]')||{}).value || "";
         var bentuk = slotTema(TEMA)[i];
@@ -2181,6 +2213,7 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
         penerima: $("penerima").value.trim(),
         pengirim: $("pengirim").value.trim(),
         surat: [$("surat1").value, $("surat2").value, $("surat3").value],
+        kartu: $("kartuKalimat").value.trim(),
         waPengirim: $("wa").value.trim(),
         lagu: laguUntukServer(),
         kunci: kunciUntukServer()
@@ -2346,6 +2379,7 @@ textarea{resize:vertical;min-height:88px;line-height:1.6}
         $("surat1").value = (i.surat||[])[0] || "";
         $("surat2").value = (i.surat||[])[1] || "";
         $("surat3").value = (i.surat||[])[2] || "";
+        $("kartuKalimat").value = i.kartu || ""; $("kartuKalimat").dispatchEvent(new Event("input", { bubbles:true }));
         isiKunciDari(i.kunci);
         /* masa simpan + tautan perpanjangan */
         if(h.j.simpan_sampai && !$("kotakSimpan")){

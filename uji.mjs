@@ -2944,7 +2944,7 @@ await uji("A3 kotak surat tidak pernah melompat ke paling bawah; adegan baru mul
     const h = await readFile(f, "utf8");
     const lompat = (h.match(/\b(\w+)\.scrollTop\s*=\s*\1\.scrollHeight/g) || []).filter(x => !/^ns\./.test(x));
     harus(!lompat.length, f + ": masih melompat ke bawah: " + lompat[0]);
-    harus(h.includes("tema-dasar.js?v=4"), f + ": memuat tema-dasar.js versi terbaru");
+    harus(h.includes("tema-dasar.js?v=5"), f + ": memuat tema-dasar.js versi terbaru");
   }
 });
 await uji("A4 ukuran ponsel contoh tidak ikut bilah alamat peramban", async () => {
@@ -3043,6 +3043,61 @@ await uji("Nama pembeli tidak bisa menyisipkan HTML ke halaman surat", async () 
   }
 });
 
+/* ── kartu kenangan (3 Des): kartu.js, kalimat pembeli, kaitan di penutup tema ── */
+async function muatKartuJs() {
+  const vm = await import("node:vm");
+  const ctx = { window: {}, document: {} };
+  vm.runInNewContext(await readFile("kartu.js", "utf8"), ctx);
+  return ctx.window.fvKartu;
+}
+await uji("K1: kalimat kartu disimpan (maks. 100 huruf) dan surat sungguhan membawa tema + kalimatnya", async () => {
+  const L = await buatLingkungan();
+  const d = isiDrafTema("kado-riang");
+  d.isi.kartu = "  Panjang umur ya, sayang.  ";
+  const j = await (await L.panggil("/api/draf", POSJ(d))).json();
+  harus(j.ok, JSON.stringify(j));
+  const b = await bayarDraf(L, j.kode);
+  await L.notifikasi(notifSukses(b.order_id)); await L.tunggu();
+  const h = await (await L.panggil("/s/" + j.kode)).text();
+  const data = JSON.parse(h.match(/<script id="foreverse-data" type="application\/json">\n([\s\S]*?)\n<\/script>/)[1]);
+  sama(data.tema, "kado-riang", "tema ikut ke halaman surat");
+  sama(data.kartu, "Panjang umur ya, sayang.", "kalimat kartu");
+  const d2 = isiDrafTema("kado-riang"); d2.isi.kartu = "x".repeat(150);
+  const j2 = await (await L.panggil("/api/draf", POSJ(d2))).json();
+  const r2 = await L.env.DB.prepare("SELECT isi FROM pesanan WHERE kode=?").bind(j2.kode).first();
+  sama(JSON.parse(r2.isi).kartu.length, 100, "dipotong 100 huruf");
+});
+await uji("K2: kalimat bawaan kartu: 3 per momen, maks. 100 huruf, sesuai aturan teks; tema berkartu punya visual & momen yang benar", async () => {
+  const K = await muatKartuJs();
+  const api = await readFile("functions/api/[[jalur]].js", "utf8");
+  const skema = Object.fromEntries([...api.match(/const TEMA_SKEMA = \{([\s\S]*?)\n\};/)[1].matchAll(/^\s*"([\w-]+)":\s*\{[^}]*momen:\s*"(\w+)"/gm)].map(m => [m[1], m[2]]));
+  const momen = new Set(Object.values(skema));
+  harus(momen.size >= 13, "momen terbaca: " + momen.size);
+  for (const m of momen) {
+    const k = K.KALIMAT[m];
+    harus(k && k.length === 3, m + ": 3 kalimat");
+    for (const t of k) harus(t.length <= 100 && !/nggak|\bgak\b|—|pelan-pelan|\bAI\b/i.test(t), m + ": " + t);
+    harus(K.JUDUL[m], m + ": judul kartu");
+  }
+  sama(K.kalimatUntuk("birthday", "  "), K.KALIMAT.birthday[0], "kosong → pilihan 1");
+  sama(K.kalimatUntuk("birthday", "Halo  kamu"), "Halo kamu", "isian pembeli dipakai");
+  for (const [t, v] of Object.entries(K.TEMA)) {
+    sama(v.momen, skema[t], t + ": momen sama dengan TEMA_SKEMA");
+    const isi = await readFile("kartu/" + t + ".webp").catch(() => null);
+    harus(isi && isi.length > 5000, t + ": visual kartu ada");
+  }
+});
+await uji("K3: penutup tema memasang panel kartu lewat fvBalas; formulir punya kolom kalimat + 3 pilihan", async () => {
+  const td = await readFile("tema-dasar.js", "utf8");
+  harus(/function kaitKartu/.test(td) && /defineProperty\(W, 'fvBalas'/.test(td) && /\/kartu\.js\?v=/.test(td), "tema-dasar mengait fvBalas");
+  const k = await readFile("kartu.js", "utf8");
+  harus(/navigator\.canShare/.test(k) && /a\.download = nama/.test(k), "bagikan berkas gambar, cadangan unduh");
+  harus(!/surat\b[^"]*\.join|D\.surat|data\.surat/.test(k), "isi surat tidak dipakai di kartu");
+  const h = await readFile("pesan.html", "utf8");
+  harus(/id="kartuKalimat" maxlength="100"/.test(h) && /id="pilKartu"/.test(h) && /<script src="\/kartu\.js\?v=1"><\/script>/.test(h), "kolom & pilihan");
+  harus((h.match(/kartu: \$\("kartuKalimat"\)\.value\.trim\(\)/g) || []).length === 2, "dikirim ke server & ke pratinjau");
+});
+
 /* ═══════════ hasil ═══════════ */
 console.log("\n" + "─".repeat(58));
 console.log(gagal === 0
@@ -3050,3 +3105,4 @@ console.log(gagal === 0
   : `${lulus} lulus, ${gagal} GAGAL:\n  - ` + kegagalan.join("\n  - "));
 console.log("─".repeat(58));
 process.exit(gagal === 0 ? 0 : 1);
+

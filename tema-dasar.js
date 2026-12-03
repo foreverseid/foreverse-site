@@ -228,4 +228,33 @@ if (W.MutationObserver) new MutationObserver(function(daftar){
 /* teks pembeli yang disisipkan ke petunjuk berformat (innerHTML) wajib lewat fvEsc */
 W.fvEsc = function(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); };
 
+/* ── 4 · kartu kenangan ──
+   Setiap penutup tema membuat tombol balasan lewat fvBalas.tombol(). Saat
+   tombol itu dibuat, kartu.js dimuat dan panel "Simpan kenangan" dipasang
+   tepat setelah barisan tombol balasan. fvBalas dari server sudah ada
+   sebelum berkas ini; versi contoh (balas-contoh.js) datang sesudahnya,
+   jadi ditangkap saat dipasang. Tema tanpa visual kartu tidak berubah. */
+function kaitKartu(fb){
+  if (!fb || fb.__kartu || typeof fb.tombol !== 'function') return fb;
+  var asli = fb.tombol;
+  fb.tombol = function(){
+    var b = asli.apply(this, arguments);
+    setTimeout(function(){ pasangKartu(b); }, 0);
+    return b;
+  };
+  fb.__kartu = true;
+  return fb;
+}
+function pasangKartu(tombol){
+  var baris = tombol && tombol.parentNode; if (!baris) return;
+  function jalan(){ W.fvKartu.pasang(baris); }
+  if (W.fvKartu) return jalan();
+  var s = D.createElement('script'); s.src = '/kartu.js?v=1'; s.onload = jalan; D.head.appendChild(s);
+}
+if (W.fvBalas) kaitKartu(W.fvBalas);
+else {
+  var fbSimpan;
+  try { Object.defineProperty(W, 'fvBalas', { configurable: true, get: function(){ return fbSimpan; }, set: function(v){ fbSimpan = kaitKartu(v); } }); } catch (e) {}
+}
+
 })();

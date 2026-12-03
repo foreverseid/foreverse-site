@@ -40,7 +40,7 @@ const MAKS_BADAN = 32 * 1024 * 1024; // batas satu permintaan POST ke /api
    birthday-panduan.md untuk Bait). Isian khas tema (rahasia / kupon /
    kuis+harapan) beda per tema - lihat TEMA_SKEMA di bawah.            */
 const BATAS = {
-  penerima: 20, pengirim: 20,
+  penerima: 20, pengirim: 20, kartu: 100,
   surat: 220, caption: 40, rahasia: 120,
   kupon: 50, harapan: 90, kuisTanya: 70, kuisPilihan: 30,
   dosis: 90, aturanDosis: 40, enakan: 60, airPesan: 80,
@@ -736,6 +736,8 @@ export async function rapikanIsi(env, kode, badan, lamaIsi, tema) {
     penerima: namaAman(teks(p.penerima, BATAS.penerima)),
     pengirim: namaAman(teks(p.pengirim, BATAS.pengirim)),
     surat: [0, 1, 2].map(i => teks((p.surat || [])[i], BATAS.surat)),
+    /* kalimat di kartu kenangan (kartu.js); kosong = kalimat bawaan momen */
+    kartu: teks(p.kartu, BATAS.kartu),
     lagu: null,
     foto: []
   };
