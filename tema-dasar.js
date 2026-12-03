@@ -249,7 +249,7 @@ function pasangKartu(tombol){
   var baris = tombol && tombol.parentNode; if (!baris) return;
   function jalan(){ W.fvKartu.pasang(baris); }
   if (W.fvKartu) return jalan();
-  var s = D.createElement('script'); s.src = '/kartu.js?v=2'; s.onload = jalan; D.head.appendChild(s);
+  var s = D.createElement('script'); s.src = '/kartu.js?v=3'; s.onload = jalan; D.head.appendChild(s);
 }
 if (W.fvBalas) kaitKartu(W.fvBalas);
 else {

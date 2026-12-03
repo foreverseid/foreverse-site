@@ -108,14 +108,12 @@ function kotakBulat(c, x, y, w, h, r){
   c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
   c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
 }
-function label(c, s, x, y, warna, isi){
+function label(c, s, x, y, warna){
   c.font = "800 20px 'Plus Jakarta Sans'";
   var w = 0; for (var i = 0; i < s.length; i++) w += c.measureText(s[i]).width + 3.6;
   kotakBulat(c, x, y, w + 36 - 3.6, 44, 6);
-  if (isi) { c.fillStyle = warna; c.fill(); c.fillStyle = "#fff"; }
-  else { c.strokeStyle = warna; c.lineWidth = 2.5; c.stroke(); c.fillStyle = warna; }
+  c.fillStyle = warna; c.fill(); c.fillStyle = "#fff";
   teksRenggang(c, s, x + 18, y + 29, 3.6, "left");
-  return w + 36;
 }
 
 /* ── kartu ──
@@ -194,12 +192,9 @@ function buat(data){
     for (var gy = 56 + lh - 6; gy < NH - 50; gy += lh) c.fillRect(0, gy, NW, 2);
     c.fillStyle = "#2A2140"; c.textAlign = "left";
     bar.forEach(function(b, n){ c.fillText(b, 50, 56 + (n + 1) * lh - 18); });
-    c.rotate(-2 * Math.PI / 180); label(c, "UNTUK " + penerima.toUpperCase(), 44, -22, T.aksen, true); c.rotate(2 * Math.PI / 180);
-    if (pengirim) {
-      c.font = "800 20px 'Plus Jakarta Sans'"; var teksDari = "DARI " + pengirim.toUpperCase(), wd = 0;
-      for (var q = 0; q < teksDari.length; q++) wd += c.measureText(teksDari[q]).width + 3.6;
-      label(c, teksDari, NW - 50 - (wd + 32.4), NH - 62, VIOLET, false);
-    }
+    c.rotate(-2 * Math.PI / 180); label(c, "UNTUK " + penerima.toUpperCase(), 44, -22, T.aksen); c.rotate(2 * Math.PI / 180);
+    /* nama pengirim bergaya tulisan tangan di pojok kanan bawah catatan (pilihan Morfhi 3 Des) */
+    if (pengirim) { c.fillStyle = T.aksen; c.textAlign = "right"; pas(c, "600 {u}px Caveat", 54, pengirim, 420, 34); c.fillText(pengirim, NW - 50, NH - 26); }
     c.restore();
 
     /* kaki: logo + foreverse.id + tagline (di atas zona balas story) */
