@@ -103,6 +103,7 @@ img{-webkit-user-drag:none;pointer-events:none}
 #lanjut.tampil{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .sc{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 52px);bottom:calc(env(safe-area-inset-bottom) + 84px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3.4);opacity:0;pointer-events:none;z-index:5}
 .sc.aktif{opacity:1;pointer-events:auto}
+.sc:has(.akhir.tampil){justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}.sc:has(.akhir.tampil)>:first-child{margin-top:auto}.sc:has(.akhir.tampil)>:last-child{margin-bottom:auto}
 .judul{margin:0;text-align:center;font:600 calc(var(--u)*6.4)/1.12 var(--serif);color:var(--tinta);opacity:0;transform:translateY(8px);transition:.6s;padding:0 16px}
 .judul small{display:block;margin-top:6px;font:700 calc(var(--u)*5.4) var(--tangan);color:var(--aksen)}
 .judul.tampil{opacity:1;transform:none}
