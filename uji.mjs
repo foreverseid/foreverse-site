@@ -3116,6 +3116,10 @@ await uji("K3: penutup tema memasang panel kartu lewat fvBalas; formulir punya k
 await uji("Folder .git dan alat kerja tidak ikut terunggah sebagai aset publik (build gagal + repo terbuka, 4 Des)", async () => {
   const a = (await readFile(".assetsignore", "utf8")).split("\n").map(x => x.trim());
   for (const x of [".git", ".gitignore", "node_modules", "_maks"]) harus(a.includes(x), ".assetsignore memuat " + x);
+  /* berkas rahasia lokal wrangler (temuan audit G1, 4 Des) */
+  for (const x of [".dev.vars*", ".env*", ".wrangler"]) harus(a.includes(x), ".assetsignore memuat " + x);
+  const g = (await readFile(".gitignore", "utf8")).split("\n").map(x => x.trim());
+  for (const x of [".dev.vars*", ".env*", ".wrangler/"]) harus(g.includes(x), ".gitignore memuat " + x);
 });
 await uji("Penutup di layar mendatar: panel balasan bisa digulir, tidak terpotong di atas (PERIKSA 900x450, 4 Des)", async () => {
   const d = await readFile("tema-dasar.js", "utf8");

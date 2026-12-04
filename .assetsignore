@@ -15,3 +15,6 @@ AGENTS.md
 .gitignore
 node_modules
 _maks
+.dev.vars*
+.env*
+.wrangler
