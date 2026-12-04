@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=10"></script>
+<script src="/tema-dasar.js?v=11"></script>
 <script src="/balas-contoh.js?v=1"></script>
 
 <title>Karcis kereta terakhir untukmu</title>
@@ -355,8 +355,8 @@ function noise(dur,freq,vol){ var a=ac(); if(!a||muted) return;
 function musicBox(){
   var a=ac(); if(!a) return null;
   var gain=a.createGain(); gain.gain.value=.11; gain.connect(a.__out||a.destination);
-  var notes=[72,76,79,84,79,76, 74,77,81,86,81,77, 72,76,79,83,79,76, 71,74,79,83,86,83];
-  var step=.34, t0=a.currentTime+.1, n=0, timer=null, berhenti=false;
+  var notes=[62,69,74,73,71,69,66,69,71,74,73,69,67,71,74,76,74,71,69,73,76,74,69,66];
+  var step=.46, t0=a.currentTime+.1, n=0, timer=null, berhenti=false;
   function ping(midi,t){
     var o=a.createOscillator(), g=a.createGain();
     o.type='sine'; o.frequency.value=440*Math.pow(2,(midi-69)/12);

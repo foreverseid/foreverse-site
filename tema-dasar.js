@@ -257,7 +257,7 @@ function pasangKartu(tombol, coba){
   if (W.__fvkMinta) return; W.__fvkMinta = true;
   function jalan(){ W.fvKartu.pasang(tombol); }
   if (W.fvKartu) return jalan();
-  var s = D.createElement('script'); s.charset = 'utf-8'; s.src = '/kartu.js?v=6'; s.onload = jalan; D.head.appendChild(s);
+  var s = D.createElement('script'); s.charset = 'utf-8'; s.src = '/kartu.js?v=7'; s.onload = jalan; D.head.appendChild(s);
 }
 /* cadangan: penutup yang langsung membuat tautan WhatsApp sendiri (tanpa fvBalas.tombol) */
 if (W.MutationObserver) new MutationObserver(function(daftar){

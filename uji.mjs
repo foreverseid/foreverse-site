@@ -2657,6 +2657,11 @@ await uji("M5: tidak ada pola melodi bawaan yang dipakai lebih dari 2 tema", asy
   const h = await readFile("pesan.html", "utf8");
   const { jumlahTema, lebih } = polaMelodiLebihDari2(h);
   harus(jumlahTema >= 30, "melodi terbaca: " + jumlahTema);
+  /* temuan audit M6 (4 Des): tema yang tidak tercantum di KOTAK_MUSIK memutar melodi "_".
+     Hitung juga mereka, karena itu melodi yang benar-benar diputar. */
+  const tercantum = new Set([...h.matchAll(/"([a-z0-9-]+)":\s*\{\s*nada:/g)].map(x => x[1]));
+  const pakaiBawaan = MESIN_TEMA.map(m => m === "surat" ? "bait" : m).filter(id => !tercantum.has(id));
+  harus(pakaiBawaan.length <= 2, "melodi bawaan \"_\" diputar " + pakaiBawaan.length + " tema (maks. 2): " + pakaiBawaan.join(", "));
   harus(!lebih.length, "pola dipakai > 2 tema: " + lebih.map(x => x.join("+")).join("; "));
   /* penjaga: tiga tema dengan pola yang sama harus tertangkap */
   const uji3 = 'KOTAK_MUSIK = { "a": { nada:[60,62,64] }, "b": { nada:[65,67,69] }, "c": { nada:[50,52,54] }, "d": { nada:[60,59,57] } }';
@@ -2944,7 +2949,7 @@ await uji("A3 kotak surat tidak pernah melompat ke paling bawah; adegan baru mul
     const h = await readFile(f, "utf8");
     const lompat = (h.match(/\b(\w+)\.scrollTop\s*=\s*\1\.scrollHeight/g) || []).filter(x => !/^ns\./.test(x));
     harus(!lompat.length, f + ": masih melompat ke bawah: " + lompat[0]);
-    harus(h.includes("tema-dasar.js?v=10"), f + ": memuat tema-dasar.js versi terbaru");
+    harus(h.includes("tema-dasar.js?v=11"), f + ": memuat tema-dasar.js versi terbaru");
   }
 });
 await uji("A4 ukuran ponsel contoh tidak ikut bilah alamat peramban", async () => {
@@ -3109,7 +3114,7 @@ await uji("K3: penutup tema memasang panel kartu lewat fvBalas; formulir punya k
   harus(/navigator\.canShare/.test(k) && /a\.download = nama/.test(k), "bagikan berkas gambar, cadangan unduh");
   harus(!/surat\b[^"]*\.join|D\.surat|data\.surat/.test(k), "isi surat tidak dipakai di kartu");
   const h = await readFile("pesan.html", "utf8");
-  harus(/id="kartuKalimat" maxlength="100"/.test(h) && /id="pilKartu"/.test(h) && /<script src="\/kartu\.js\?v=6" charset="utf-8"><\/script>/.test(h), "kolom & pilihan");
+  harus(/id="kartuKalimat" maxlength="100"/.test(h) && /id="pilKartu"/.test(h) && /<script src="\/kartu\.js\?v=7" charset="utf-8"><\/script>/.test(h), "kolom & pilihan");
   harus((h.match(/kartu: \$\("kartuKalimat"\)\.value\.trim\(\)/g) || []).length === 2, "dikirim ke server & ke pratinjau");
 });
 

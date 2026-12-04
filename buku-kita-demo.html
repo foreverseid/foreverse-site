@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="/tema-dasar.js?v=10"></script>
+<script src="/tema-dasar.js?v=11"></script>
 <script src="/balas-contoh.js?v=1"></script>
 <meta name="robots" content="noindex, nofollow">
 <title>Ada buku untuk kita</title>
@@ -128,14 +128,14 @@ img{-webkit-user-drag:none;pointer-events:none}
 .dibawa{position:fixed!important;z-index:80!important;margin:0!important;transition:none!important;animation:none!important}
 
 
-/* Palet: meja kayu walnut, buku hardcover kain hijau botol bertulisan emas, halaman krem bertekstur,
+/* Palet: meja kayu walnut, buku hardcover kain merah anggur bertulisan emas, halaman krem bertekstur,
    aksen terakota dan merah muda pudar, selotip kertas. Beda dari Rekonstruksi (buku sketsa krem-merah,
    tanpa membalik halaman) dan Kalender Meja Kita (kalender biru tua). */
-:root{ --kartu:#FFFBF3; --tinta:#2B2420; --redup:#9A8C7E; --aksen:#C2562F; --aksen2:#2F4A3A; --aksen-teks:#FFFBF3; --petunjuk-bg:#2B2420; --petunjuk-tebal:#F2C46B;
-  --hijau:#2F4A3A; --hijau2:#243A2D; --emas:#E2C275; --krem:#FBF5E8; --garis:rgba(120,96,72,.16); --pw:300px; --k:calc(var(--pw)/100) }
+:root{ --kartu:#FFFBF3; --tinta:#2B2420; --redup:#9A8C7E; --aksen:#C2562F; --aksen2:#6E2638; --aksen-teks:#FFFBF3; --petunjuk-bg:#2B2420; --petunjuk-tebal:#F2C46B;
+  --sampul:#6E2638; --sampul2:#561C2B; --emas:#E2C275; --krem:#FBF5E8; --garis:rgba(120,96,72,.16); --pw:300px; --k:calc(var(--pw)/100) }
 body{background:radial-gradient(70% 50% at 50% 38%,rgba(255,214,150,.22),transparent 70%),repeating-linear-gradient(92deg,rgba(0,0,0,.05) 0 3px,transparent 3px 9px),linear-gradient(#5B3F2C,#4A3323)}
 .judul{color:#FFF6E6}.judul small{color:#F2C46B}
-.label-k{background:#FFFBF3;color:#2F4A3A}
+.label-k{background:#FFFBF3;color:#6E2638}
 
 /* panggung: buku + meja (benda lepas) */
 #s0{gap:calc(var(--k)*5)}
@@ -160,7 +160,7 @@ body{background:radial-gradient(70% 50% at 50% 38%,rgba(255,214,150,.22),transpa
 .besar-h{margin:calc(var(--k)*1.5) 0 0;font:600 calc(var(--k)*7.6)/1.08 var(--serif);text-align:center;color:var(--tinta)}
 .tangan{font-family:var(--tangan);color:var(--aksen)}
 /* sampul */
-.sampul{background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 7%),repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 5px),var(--hijau);box-shadow:inset 0 0 0 calc(var(--k)*1.6) var(--hijau2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(var(--k)*10) calc(var(--k)*17)}
+.sampul{background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 7%),repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 5px),var(--sampul);box-shadow:inset 0 0 0 calc(var(--k)*1.6) var(--sampul2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(var(--k)*10) calc(var(--k)*17)}
 .sampul .bingkai{position:absolute;inset:calc(var(--k)*6);border:2px solid rgba(226,194,117,.55);border-radius:calc(var(--k)*1.5);pointer-events:none}
 .sampul .kecil{font:700 calc(var(--k)*3.2) var(--sans);letter-spacing:.3em;color:var(--emas);text-transform:uppercase}
 .sampul h2{margin:calc(var(--k)*4) 0;font:600 calc(var(--k)*13)/1 var(--serif);color:var(--emas);text-shadow:0 1px 0 rgba(0,0,0,.3)}
@@ -466,7 +466,7 @@ function penutup(o){
 
 
 /* ═══════════════════════════════════════════════════════════════
-   Buku Kita (Hari Jadi). Buku tempel kain hijau berisi perjalanan
+   Buku Kita (Hari Jadi). Buku tempel kain merah anggur berisi perjalanan
    kalian. Halamannya dibalik sungguhan (sudut ditarik ke kiri), dan
    penerima ikut menyusunnya: lepas karet buku → tempel foto ke pojok
    foto → tarik tiga catatan dari saku kertas (isian `kecil`) → tempel
@@ -612,7 +612,7 @@ LEMBAR[2].siap=function(){ labelHal(); MEJA.innerHTML=''; var n=0;
         var b=CTT.filter(function(z){ return !z.classList.contains('keluar'); })[0]; if(b) b.classList.add('ajak');
         if(n<CTT.length){ petunjuk('<b>'+(CTT.length-n)+' catatan lagi</b> di saku.'); return; }
         petunjuk('Tiga-tiganya sudah keluar. <b>Baca dulu, ya.</b>');
-        SFX.menang(); var r=DAFTAR.getBoundingClientRect(); konfeti(r.left+r.width/2,r.top,60,['#C2562F','#F2C46B','#E8A5B0','#2F4A3A']);
+        SFX.menang(); var r=DAFTAR.getBoundingClientRect(); konfeti(r.left+r.width/2,r.top,60,['#C2562F','#F2C46B','#E8A5B0','#6E2638']);
         setTimeout(function(){ siapBalik(2,'Semua catatan sudah keluar. <b>Seret sudut halaman ke kiri ‹</b>.'); },Math.max(3200,KECIL.join('').length*45)); } }); }); };
 
 if(m3) LEMBAR[3].siap=function(){ labelHal(); petunjukFoto();
@@ -644,7 +644,7 @@ $('#suratJudul').textContent='Untuk '+PENERIMA; isiSurat($('#isiS')); $('#ttdS')
   CV.addEventListener('pointermove',function(e){ if(!bawah||selesai) return; var p=titik(e); ctx.beginPath(); ctx.moveTo(lx,ly); ctx.lineTo(p[0],p[1]); ctx.stroke(); panjang+=Math.hypot(p[0]-lx,p[1]-ly); lx=p[0]; ly=p[1];
     if(Math.random()<.08) tone(900+Math.random()*300,.03,{type:'sine',vol:.03}); });
   function lepas(){ if(!bawah) return; bawah=false; if(selesai) return;
-    if(panjang>K()*95){ selesai=true; CAP.classList.add('tampil'); SFX.menang(); buzz([15,30,15]); var r=KW.getBoundingClientRect(); konfeti(r.left+r.width/2,r.top+r.height/2,80,['#C2562F','#F2C46B','#E8A5B0','#2F4A3A']);
+    if(panjang>K()*95){ selesai=true; CAP.classList.add('tampil'); SFX.menang(); buzz([15,30,15]); var r=KW.getBoundingClientRect(); konfeti(r.left+r.width/2,r.top+r.height/2,80,['#C2562F','#F2C46B','#E8A5B0','#6E2638']);
       label('halaman kita'); petunjuk('Halaman ini milik kalian berdua sekarang.'); setTimeout(function(){ lanjut(berikut,'Tutup bukunya'); },1800); }
     else petunjuk('Bagus. <b>Gambar sedikit lagi.</b>'); }
   CV.addEventListener('pointerup',lepas); CV.addEventListener('pointercancel',lepas);
@@ -655,7 +655,7 @@ $('#suratJudul').textContent='Untuk '+PENERIMA; isiSurat($('#isiS')); $('#ttdS')
 MASUK[0]=function(){ label('sampul'); petunjuk('Bukunya masih diikat. <b>Ketuk karetnya</b> untuk melepas.'); };
 MASUK[1]=function(){ var w=$('#bukuKecil'); if(!w.firstChild){ var b=el('div','buku-kecil'), s=el('div','sampul'); s.appendChild(el('i','bingkai')); s.appendChild(el('p','kecil',TM&&!SEMBUNYI?'sejak '+TM.y:'kenangan kita')); s.appendChild(el('h2',null,'Buku Kita')); s.appendChild(namaSampul()); b.appendChild(s); w.appendChild(b); }
   judul('#judulAkhir','Bukunya belum selesai','halaman berikutnya kita isi bareng'); label('hari jadi');
-  penutup({ warna:['#C2562F','#F2C46B','#E8A5B0','#2F4A3A'], pilihan:[
+  penutup({ warna:['#C2562F','#F2C46B','#E8A5B0','#6E2638'], pilihan:[
     {k:'Isi halaman berikutnya bareng',s:'mulai minggu ini',b:'Halaman berikutnya kita isi bareng, ya. Aku yang bawa fotonya, kamu yang pilih tempatnya.'},
     {k:'Bukunya aku simpan',s:'baik-baik',b:'Bukunya aku simpan baik-baik. Makasih udah nyimpen semua hal kecil itu, '+PENGIRIM+'.'},
     {k:'Selamat hari jadi juga',s:'untuk kita',b:'Selamat hari jadi juga, '+PENGIRIM+'. Aku sayang kamu.'}] });
