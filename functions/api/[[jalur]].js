@@ -96,10 +96,12 @@ const TEMA_SKEMA = {
   "sampai-ketemu": { nfoto: 4, foto: "RTRT", momen: "ldr" },
   "radio":             { nfoto: 4, foto: "RTTR", momen: "ldr" },
   "loker-terakhir":    { nfoto: 4, foto: "TRTR", momen: "graduation" },
+  "edisi-kamu": { nfoto: 4, foto: "TRTT", momen: "graduation" },
   "prosesi": { nfoto: 4, foto: "TRRT", momen: "graduation" },
   "studio": { nfoto: 4, foto: "TTRR", momen: "graduation" },
   "persembahan": { nfoto: 4, foto: "RTTR", momen: "graduation" },
   "confess-kunang":    { nfoto: 4, foto: "TTRR", momen: "confess" },
+  "komputer-lama": { nfoto: 4, foto: "RTRT", momen: "confess" },
   "bangku-belakang": { nfoto: 4, foto: "RTRT", momen: "confess" },
   "getwell-365":       { nfoto: 4, foto: "TTRR", momen: "getwell" },
   "titipan": { nfoto: 4, foto: "TRRT", momen: "getwell" },
@@ -108,6 +110,7 @@ const TEMA_SKEMA = {
   "payung": { nfoto: 4, foto: "RTTR", momen: "askout" },
   "meja-dua": { nfoto: 4, foto: "TRRT", momen: "askout" },
   "lewat-duluan":      { nfoto: 4, foto: "TTRR", momen: "lovenote" },
+  "episode-kita": { nfoto: 4, foto: "TRRT", momen: "lovenote" },
   "selamanya": { nfoto: 4, foto: "TRTR", momen: "lovenote" },
   "jemuran": { nfoto: 4, foto: "TRRT", momen: "lovenote" },
   "bekal": { nfoto: 4, foto: "TRTR", momen: "lovenote" },
@@ -152,6 +155,7 @@ const TAMBAHAN = {
   "sulam": { kunci: "jahitan", n: 3, batas: 70, galat: "Ketiga hal yang bikin kamu kuat belum diisi." },
   "persembahan": { kunci: "saksi", n: 3, batas: 80, galat: "Ketiga hal yang kamu lihat selama dia berjuang belum diisi." },
   "studio": { kunci: "aba", n: 3, batas: 70, galat: "Ketiga aba-aba fotografernya belum diisi." },
+  "edisi-kamu": { kunci: "sorotan", n: 3, batas: 70, galat: "Ketiga sorotan belum diisi." },
   "prosesi": { kunci: "harapan", n: 3, batas: 70, galat: "Ketiga harapan untuk langkah berikutnya belum diisi." },
   "meja-dua": { kunci: "menu", n: 3, batas: 60, galat: "Ketiga menu untuk malam itu belum diisi." },
   "payung": { kunci: "embun", n: 3, batas: 70, galat: "Ketiga kalimat di kaca berembun belum diisi." },
@@ -167,8 +171,10 @@ const TAMBAHAN = {
   "kunci-cadangan": { kunci: "gantungan", n: 3, batas: 70, galat: "Ketiga ucapan di label kunci belum diisi." },
   "seserahan": { kunci: "hantaran", n: 3, batas: 70, galat: "Ketiga janji di baki belum diisi." },
   "lukis": { kunci: "warna", n: 3, batas: 70, galat: "Ketiga alasan belum diisi." },
+  "episode-kita": { kunci: "adegan", n: 3, batas: 70, galat: "Ketiga dialog adegan belum diisi." },
   "selamanya": { kunci: "bait", n: 4, batas: 60, galat: "Keempat bait belum diisi." },
   "sampai-ketemu": { kunci: "dekat", n: 3, batas: 70, galat: "Ketiga hal yang bikin dekat belum diisi." },
+  "komputer-lama": { kunci: "draf", n: 3, batas: 70, galat: "Ketiga draf pesan belum diisi." },
   "bangku-belakang": { kunci: "oper", n: 3, batas: 70, galat: "Ketiga tulisan di lipatan kertas belum diisi." },
   "mesin-capit": { kunci: "kapsul", n: 3, batas: 70, galat: "Ketiga kenangan di kapsul belum diisi." },
   "rekap-umurmu": { kunci: "putar", n: 3, batas: 70, galat: "Ketiga hal yang paling sering diputar belum diisi." },
@@ -967,6 +973,9 @@ export async function rapikanIsi(env, kode, badan, lamaIsi, tema) {
   } else if (tema === "studio") {
     /* "Studio Foto Wisuda": isian khasnya lewat TAMBAHAN. */
     isi.waPengirim = teks(badan.whatsapp, BATAS.whatsapp);
+  } else if (tema === "edisi-kamu") {
+    /* "Edisi Kamu": isian khasnya lewat TAMBAHAN. */
+    isi.waPengirim = teks(badan.whatsapp, BATAS.whatsapp);
   } else if (tema === "prosesi") {
     /* "Prosesi Wisuda": isian khasnya lewat TAMBAHAN. */
     isi.waPengirim = teks(badan.whatsapp, BATAS.whatsapp);
@@ -1012,11 +1021,17 @@ export async function rapikanIsi(env, kode, badan, lamaIsi, tema) {
   } else if (tema === "lukis") {
     /* "Melukis Bersama": isian khasnya lewat TAMBAHAN. */
     isi.waPengirim = teks(badan.whatsapp, BATAS.whatsapp);
+  } else if (tema === "episode-kita") {
+    /* "Episode Kita": isian khasnya lewat TAMBAHAN. */
+    isi.waPengirim = teks(badan.whatsapp, BATAS.whatsapp);
   } else if (tema === "selamanya") {
     /* "Selamanya": isian khasnya lewat TAMBAHAN. */
     isi.waPengirim = teks(badan.whatsapp, BATAS.whatsapp);
   } else if (tema === "sampai-ketemu") {
     /* "Sampai Ketemu": isian khasnya lewat TAMBAHAN. */
+    isi.waPengirim = teks(badan.whatsapp, BATAS.whatsapp);
+  } else if (tema === "komputer-lama") {
+    /* "Komputer Lama": isian khasnya lewat TAMBAHAN. */
     isi.waPengirim = teks(badan.whatsapp, BATAS.whatsapp);
   } else if (tema === "bangku-belakang") {
     /* "Kertas dari Bangku Belakang": isian khasnya lewat TAMBAHAN. */
@@ -1339,7 +1354,7 @@ const NAMA_TEMA = {
   "loker-terakhir": "Loker Terakhir", "kotak-musik": "Kotak Musik Diservis", "lewat-duluan": "Dia Lewat Sini Duluan",
   "garis-finis": "Garis Finis", "pasar-malam": "Pasar Malam", "confess-kunang": "Toples Kunang-Kunang",
   "kasus-pengirim": "Kasus Pengirim Tanpa Nama", "getwell-365": "36,5", "stasiun-terakhir": "Stasiun Terakhir",
-  "rumah-contoh": "Rumah Contoh", "rumah-menyala": "Rumah yang Menyala", "hitung-mundur": "Hitung Mundur di Atap", "herbarium": "Herbarium Kecil", "celengan": "Celengan Rindu", "koper": "Koper ke Kotamu", "gembok": "Gembok di Jembatan", "toko-bunga": "Toko Bunga Kecil", "buku-kita": "Buku Kita", "kalender-kita": "Kalender Meja Kita", "kapsul-waktu": "Kapsul Waktu", "rekap-umurmu": "Rekap Umurmu", "balon-huruf": "Balon Huruf", "mesin-capit": "Mesin Capit", "bangku-belakang": "Kertas dari Bangku Belakang", "sampai-ketemu": "Sampai Ketemu", "selamanya": "Selamanya", "lukis": "Melukis Bersama", "seserahan": "Seserahan", "kunci-cadangan": "Kunci Cadangan", "pesawat": "Pesawat Kertas", "jemuran": "Tali Jemuran", "bekal": "Bekal Makan Siang", "cangkir": "Cangkir yang Retak", "tanaman": "Tanaman yang Layu", "titipan": "Paket Titipan", "bubur": "Semangkuk Bubur", "pengumuman": "Papan Pengumuman", "tumpeng": "Tumpeng Syukuran", "payung": "Payung Berdua", "meja-dua": "Makan Malam Pertama", "prosesi": "Prosesi Wisuda", "studio": "Studio Foto Wisuda", "persembahan": "Halaman Persembahan", "sulam": "Sulaman Dua Kota", "radio": "Radio Tengah Malam",
+  "rumah-contoh": "Rumah Contoh", "rumah-menyala": "Rumah yang Menyala", "hitung-mundur": "Hitung Mundur di Atap", "herbarium": "Herbarium Kecil", "celengan": "Celengan Rindu", "koper": "Koper ke Kotamu", "gembok": "Gembok di Jembatan", "toko-bunga": "Toko Bunga Kecil", "buku-kita": "Buku Kita", "kalender-kita": "Kalender Meja Kita", "kapsul-waktu": "Kapsul Waktu", "rekap-umurmu": "Rekap Umurmu", "balon-huruf": "Balon Huruf", "mesin-capit": "Mesin Capit", "komputer-lama": "Komputer Lama", "bangku-belakang": "Kertas dari Bangku Belakang", "sampai-ketemu": "Sampai Ketemu", "episode-kita": "Episode Kita", "selamanya": "Selamanya", "lukis": "Melukis Bersama", "seserahan": "Seserahan", "kunci-cadangan": "Kunci Cadangan", "pesawat": "Pesawat Kertas", "jemuran": "Tali Jemuran", "bekal": "Bekal Makan Siang", "cangkir": "Cangkir yang Retak", "tanaman": "Tanaman yang Layu", "titipan": "Paket Titipan", "bubur": "Semangkuk Bubur", "pengumuman": "Papan Pengumuman", "tumpeng": "Tumpeng Syukuran", "payung": "Payung Berdua", "meja-dua": "Makan Malam Pertama", "edisi-kamu": "Edisi Kamu", "prosesi": "Prosesi Wisuda", "studio": "Studio Foto Wisuda", "persembahan": "Halaman Persembahan", "sulam": "Sulaman Dua Kota", "radio": "Radio Tengah Malam",
   "pabrik-cokelat": "Cokelat Buatan Sendiri", "malam-takbiran": "Malam Takbiran"
 };
 const rupiah = n => "Rp" + Math.round(Number(n) || 0).toLocaleString("id-ID");

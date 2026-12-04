@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script src="/tema-dasar.js?v=8"></script>
+<script src="/balas-contoh.js?v=1"></script>
+<meta name="robots" content="noindex, nofollow">
+<title>Serial baru, judulnya nama kita</title>
+<meta property="og:title" content="Serial baru, judulnya nama kita">
+<meta property="og:description" content="Ada serial baru yang tayang khusus untukmu malam ini.">
+<meta property="og:image" content="https://foreverse.id/og-episode-kita.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0D12">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- =====================================================================
+     FOREVERSE · SURAT CINTA · Tema "Episode Kita" (id: episode-kita)
+     Isi pesanan disisipkan server ke blok DATA di bawah.
+     ===================================================================== -->
+<script id="foreverse-data" type="application/json">
+{
+  "tema": "episode-kita",
+  "penerima": "Amira",
+  "pengirim": "Adriel",
+  "foto": [
+    {
+      "src": "/foto-contoh/bukit-p.jpg",
+      "caption": "bukit tempat kita nunggu senja",
+      "bentuk": "T"
+    },
+    {
+      "src": "/foto-contoh/sofa-l.jpg",
+      "caption": "sofa, film, dan kamu yang ketiduran",
+      "bentuk": "R"
+    },
+    {
+      "src": "/foto-contoh/dapur-l.jpg",
+      "caption": "dapur yang berantakan gara-gara kita",
+      "bentuk": "R"
+    },
+    {
+      "src": "/foto-contoh/pantai-p.jpg",
+      "caption": "pantai, waktu kamu lari duluan",
+      "bentuk": "T"
+    }
+  ],
+  "surat": [
+    "Amira, kalau hidup kita serial drama, aku sudah tahu adegan mana yang paling sering aku putar ulang. Semuanya ada kamu.",
+    "Kamu tidak perlu jadi tokoh yang sempurna. Kamu cukup jadi kamu, yang ketawanya keras dan suka ketiduran di tengah film.",
+    "Terima kasih sudah mau jadi pemeran utama di hidupku. Aku sayang kamu, hari ini dan di episode-episode berikutnya."
+  ],
+  "adegan": [
+    "Dari semua orang di ruangan itu, entah kenapa aku cuma lihat kamu.",
+    "Kamu ketiduran di bahuku, dan aku pura-pura filmnya masih seru.",
+    "Aku sayang kamu. Sudah lama, cuma baru sekarang berani bilang."
+  ],
+  "waPengirim": "089512385393",
+  "lagu": {
+    "src": "",
+    "judul": "",
+    "artis": "",
+    "mulai": 0,
+    "selesai": 0
+  },
+  "foreverseUrl": "https://foreverse.id"
+}
+</script>
+<script>
+(function(){ try{ if(location.hash === "#pratinjau" || location.search.indexOf("pratinjau") > -1){
+  var mentah = sessionStorage.getItem("fv-pratinjau"); if(mentah) document.getElementById("foreverse-data").textContent = mentah; } }catch(e){} })();
+</script>
+<style>
+:root{
+  --serif:'Fraunces',Georgia,serif; --sans:'Plus Jakarta Sans',system-ui,sans-serif; --tangan:'Caveat',cursive;
+  --u:min(1vw,.5vh);
+  --kartu:#FDF4FF; --tinta:#2A1E3D; --redup:#9C8FB5; --aksen:#FF7AA2; --aksen2:#9C3A5E; --aksen-teks:#2A1E3D; --petunjuk-bg:#120F26; --petunjuk-tebal:#FFC857;
+}
+@media (min-aspect-ratio:1/1){ :root{ --u:min(.62vw,.92vh); } }
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:var(--sans);color:var(--tinta)}
+body{position:fixed;inset:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none;pointer-events:none}
+.kepala{position:fixed;left:0;right:0;top:0;z-index:40;display:flex;justify-content:center;padding:calc(env(safe-area-inset-top) + 10px) 54px 6px;pointer-events:none}
+.label-k{padding:6px 14px;border-radius:99px;font:700 12px var(--sans);letter-spacing:.04em;background:var(--kartu);color:var(--aksen2);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+#music{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 8px);z-index:41;border:0;width:34px;height:34px;border-radius:50%;background:var(--kartu);color:var(--tinta);font-size:15px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.petunjuk{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:65;max-width:500px;margin:0 auto;background:var(--petunjuk-bg,#1E1E24);color:var(--petunjuk-teks,#F6F2EA);padding:11px 16px 11px 42px;border-radius:12px;font:14px/1.45 var(--sans);box-shadow:0 8px 22px rgba(0,0,0,.25);transition:opacity .25s,transform .25s}
+.petunjuk::before{content:"";position:absolute;left:16px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--aksen);box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+.petunjuk b{color:var(--petunjuk-tebal,#FFD98A)}
+.petunjuk.ganti{opacity:0;transform:translateY(6px)}
+.petunjuk.kedip{animation:kedip .45s}
+@keyframes kedip{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#lanjut{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:70;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:.4s;border:0;border-radius:99px;padding:13px 24px;font:700 15px var(--sans);color:var(--aksen-teks,#fff);background:var(--aksen);box-shadow:0 8px 20px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
+#lanjut::after{content:"  ›"}
+#lanjut.tampil{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.sc{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 52px);bottom:calc(env(safe-area-inset-bottom) + 84px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3.4);opacity:0;pointer-events:none;z-index:5}
+.sc.aktif{opacity:1;pointer-events:auto}
+.judul{margin:0;text-align:center;font:600 calc(var(--u)*6.4)/1.12 var(--serif);color:var(--tinta);opacity:0;transform:translateY(8px);transition:.6s;padding:0 16px}
+.judul small{display:block;margin-top:6px;font:700 calc(var(--u)*5.4) var(--tangan);color:var(--aksen)}
+.judul.tampil{opacity:1;transform:none}
+.akhir{width:min(92vw,calc(var(--u)*86));background:var(--kartu);color:var(--tinta);border-radius:calc(var(--u)*2.4);padding:16px;display:none;flex-direction:column;gap:10px;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.akhir.tampil{display:flex;animation:muncul .7s ease}
+@keyframes muncul{from{opacity:0;transform:translateY(12px)}}
+.akhir h3{margin:0;font:600 20px/1.2 var(--serif);color:var(--aksen2)}
+.akhir textarea{width:100%;min-height:76px;border:1.5px solid rgba(0,0,0,.12);border-radius:10px;padding:10px 12px;font:15px var(--sans);resize:none;background:#fff;color:var(--tinta);user-select:text;-webkit-user-select:text}
+.akhir .aksi{display:flex;flex-direction:column;gap:8px}
+.akhir .aksi a,.akhir .aksi button,.akhir .ulang{border:0;border-radius:99px;padding:12px;font:700 14px var(--sans);text-align:center;text-decoration:none;cursor:pointer}
+.t-utama{background:var(--aksen);color:var(--aksen-teks,#fff)}.t-wa{background:#25D366;color:#073b1c}.ulang{background:transparent;color:var(--aksen2);box-shadow:inset 0 0 0 1.5px var(--aksen2)}
+.dibuat{font-size:12px;color:var(--redup);text-align:center;text-decoration:none}
+@media (prefers-reduced-motion:reduce){ *{animation-duration:.01s!important} }
+.pilihan{display:flex;flex-direction:column;gap:calc(var(--u)*2.4);width:min(84vw,calc(var(--u)*80))}
+.pilihan button{border:0;border-radius:99px;padding:calc(var(--u)*3) calc(var(--u)*5);font:700 clamp(14px,calc(var(--u)*4.2),18px) var(--sans);cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.18);text-align:center}
+.pilihan button small{display:block;font:500 12px var(--sans);opacity:.8;margin-top:2px}
+.pilihan .utama{background:var(--aksen);color:var(--aksen-teks,#fff)}.pilihan .kedua{background:var(--kartu);color:var(--aksen2)}
+.surat-u p{margin:0 0 calc(var(--u)*3);font:500 clamp(15px,calc(var(--u)*4.3),19px)/1.6 var(--serif);opacity:0;transform:translateY(6px);transition:.6s}
+.surat-u p.tampil{opacity:1;transform:none}
+.surat-u .ttd{text-align:right;font:700 calc(var(--u)*6) var(--tangan);color:var(--aksen2);opacity:0;transition:.5s}.surat-u .ttd.tampil{opacity:1}
+.kol{display:contents}
+@media (min-aspect-ratio:1/1){ .kol{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*3)} .sc.baris{flex-direction:row;gap:calc(var(--u)*8)} }
+.dibawa{position:fixed!important;z-index:80!important;margin:0!important;transition:none!important;animation:none!important}
+
+
+
+:root{--kartu:#1A1820;--tinta:#F4F1EC;--redup:#A39FB0;--aksen:#E8734A;--aksen2:#E8734A;--aksen-teks:#fff;--petunjuk-bg:#2A2733;--petunjuk-tebal:#F5E27A;--subt:#F5E27A}
+body{background:#0E0D12;color:#F4F1EC}
+.label-k{background:rgba(255,255,255,.1);color:#F4F1EC;backdrop-filter:blur(6px)}
+#music{background:rgba(255,255,255,.12);color:#fff}
+.lencana{display:inline-block;font:800 10.5px var(--sans);letter-spacing:.14em;color:#0E0D12;background:#F5E27A;padding:4px 9px;border-radius:4px}
+.tonton{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:8px;background:#F4F1EC;color:#0E0D12;font:800 16px var(--sans);padding:13px 26px;cursor:pointer;animation:ajakB 1.6s ease-in-out infinite}
+.tonton i{border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #0E0D12}
+.tonton i.gembok-i{border:0;width:14px;height:12px;background:#0E0D12;border-radius:2px;position:relative;margin-top:6px}
+.tonton i.gembok-i::before{content:"";position:absolute;left:2px;top:-8px;width:6px;height:8px;border:2.5px solid #0E0D12;border-bottom:0;border-radius:6px 6px 0 0}
+@keyframes ajakB{50%{transform:scale(1.04)}}
+/* 0 · beranda */
+#s0{left:0;right:0;top:0;bottom:0}
+.hero{position:absolute;inset:0;transition:opacity .6s,transform .6s}
+.hero.pergi{opacity:0;transform:scale(1.06)}
+.hero-foto{position:absolute;inset:0}
+.hero-foto img{width:100%;height:100%}
+.hero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,13,18,.55),rgba(14,13,18,0) 22%,rgba(14,13,18,.1) 45%,#0E0D12 82%)}
+.hero-isi{position:absolute;left:0;right:0;bottom:92px;padding:0 24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.merek{margin:0 0 4px;font:800 22px var(--sans);letter-spacing:-.03em;color:#F4F1EC}.merek span{color:#E8734A}
+.judul-serial{margin:0;font:600 clamp(30px,calc(var(--u)*10),46px)/1.02 var(--serif);letter-spacing:-.02em;overflow-wrap:anywhere}
+.meta{margin:0;font:600 12.5px var(--sans);color:#C9C5D3}
+.sinopsis{margin:0 0 6px;font:500 14px/1.5 var(--sans);color:#E3E0EA;max-width:34rem}
+/* 1 · pemutar */
+#s1{left:0;right:0}
+.tayangan{position:absolute;inset:0;display:flex;flex-direction:column;overflow-y:auto}
+.pemutar{position:relative;flex:none;width:100%;aspect-ratio:4/5;max-height:62%;background:#000;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.adegan{position:absolute;inset:0;overflow:hidden}
+.adegan img{width:100%;height:100%;transform:scale(1.04);filter:brightness(.55) saturate(.8);transition:filter 1s}
+.pemutar.jalan .adegan img,.pemutar.adegan-fav .adegan img{filter:none;animation:kenburns 14s ease-in-out infinite alternate}
+.pemutar.jeda .adegan img{filter:brightness(.8)}
+.pemutar.lambat .adegan img{animation-duration:40s;filter:saturate(1.2) contrast(1.05)}
+@keyframes kenburns{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.16) translate(-2%,-2%)}}
+.pemutar::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 60%,rgba(0,0,0,.7));opacity:.9}
+.pemutar.adegan-fav .adegan::before,.pemutar.adegan-fav .adegan::after{content:"";position:absolute;left:0;right:0;height:9%;background:#000;z-index:3;animation:sinema .8s}
+.pemutar.adegan-fav .adegan::before{top:0}.pemutar.adegan-fav .adegan::after{bottom:0;animation-name:sinemaB}
+@keyframes sinema{from{transform:translateY(-100%)}}@keyframes sinemaB{from{transform:translateY(100%)}}
+.kartu-ep{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#000;opacity:0;pointer-events:none;transition:opacity .6s;text-align:center;padding:20px}
+.pemutar.judul .kartu-ep{opacity:1}
+.kartu-ep small{font:800 12px var(--sans);letter-spacing:.3em;color:#F5E27A}
+.kartu-ep b{font:600 italic clamp(24px,calc(var(--u)*8),36px)/1.1 var(--serif)}
+.subtitle{position:absolute;left:6%;right:6%;bottom:16%;z-index:4;margin:0;text-align:center;font:700 clamp(17px,calc(var(--u)*5.2),24px)/1.35 var(--sans);color:var(--subt);text-shadow:0 0 3px #000,0 2px 4px #000,0 0 1px #000;overflow-wrap:anywhere;opacity:0;transition:opacity .4s}
+.subtitle.tampil{opacity:1}
+.kontrol{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;gap:12px;padding:10px 14px 12px}
+.tbl-putar{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;padding:0}
+.tbl-putar i{border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent #fff;margin-left:3px}
+.pemutar.jalan .tbl-putar i,.pemutar.adegan-fav .tbl-putar i{width:11px;height:13px;border:0;border-left:3.5px solid #fff;border-right:3.5px solid #fff;margin:0}
+.linimasa{flex:1;height:30px;position:relative;cursor:pointer;touch-action:none}
+.linimasa::before{content:"";position:absolute;left:0;right:0;top:13px;height:4px;border-radius:4px;background:rgba(255,255,255,.28)}
+.linimasa .terisi{position:absolute;left:0;top:13px;height:4px;border-radius:4px;background:#E8734A;width:0}
+.linimasa .kenop{position:absolute;top:6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.linimasa .tanda{position:absolute;top:-14px;margin-left:-9px;font:normal 18px/1 var(--sans);color:#E8A5B0;text-shadow:0 0 8px rgba(232,165,176,.9);transition:transform .2s}
+.linimasa .tanda.kena{transform:scale(1.5);color:#E8734A}
+.linimasa.ajak .kenop{animation:ajakK 1s ease-in-out infinite}
+@keyframes ajakK{50%{box-shadow:0 0 0 8px rgba(255,255,255,.25)}}
+.waktu{flex:none;font:600 12px var(--sans);color:#E3E0EA;font-variant-numeric:tabular-nums}
+.pemutar.ajak-tahan::after,.pemutar.ajak-ketuk::after{background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.12),transparent 40%),linear-gradient(transparent 60%,rgba(0,0,0,.7));animation:napasP 1.6s ease-in-out infinite}
+@keyframes napasP{50%{opacity:.5}}
+.ketuk-hati{position:absolute;inset:0;z-index:6;pointer-events:none}
+.hati-t{position:absolute;font:normal 34px/1 var(--sans);color:#E8A5B0;transform:translate(-50%,-50%);animation:hatiT .9s ease-out forwards;font-style:normal}
+.hati-t.besar{font-size:60px;color:#E8734A}
+@keyframes hatiT{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}30%{transform:translate(-50%,-50%) scale(1.15);opacity:1}100%{transform:translate(-50%,-160%) scale(.9);opacity:0}}
+.info-ep{padding:14px 18px 20px;display:flex;flex-direction:column;gap:6px}
+.no-ep{margin:0;font:800 11px var(--sans);letter-spacing:.14em;color:#E8734A;text-transform:uppercase}
+.judul-ep{margin:0;font:600 clamp(20px,calc(var(--u)*6),28px)/1.15 var(--serif)}
+.ket-ep{margin:0;font:600 13.5px/1.4 var(--sans);color:#C9C5D3;overflow-wrap:anywhere}
+.daftar-ep{display:flex;gap:8px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.ep-b{flex:1 0 0;min-width:70px;display:flex;flex-direction:column;gap:5px;opacity:.55}
+.ep-b .th{display:block;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#2A2733;position:relative}
+.ep-b .th img{width:100%;height:100%}
+.ep-b span{display:flex;flex-direction:column;min-width:0}
+.ep-b b{font:700 11.5px var(--sans)}.ep-b small{font:500 10.5px/1.25 var(--sans);color:#A39FB0}
+.ep-b.kini{opacity:1}.ep-b.kini .th{box-shadow:0 0 0 2px #E8734A}
+.ep-b.selesai{opacity:.9}.ep-b.selesai .th::after{content:"✓";position:absolute;right:4px;top:3px;font:800 12px var(--sans);color:#fff;background:#E8734A;border-radius:50%;width:18px;height:18px;display:grid;place-items:center}
+.ep-b:last-child .th{background:repeating-linear-gradient(45deg,#2A2733 0 8px,#221F29 8px 16px)}
+.berikut-ep{position:absolute;left:14px;right:14px;top:calc(min(62%,(100vw)*1.25) - 120px);z-index:20;display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:16px;border-radius:14px;background:rgba(26,24,32,.94);box-shadow:0 14px 30px rgba(0,0,0,.5);opacity:0;transform:translateY(12px);pointer-events:none;transition:.4s}
+.berikut-ep.tampil{opacity:1;transform:none;pointer-events:auto}
+.berikut-ep small{font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#A39FB0}
+.berikut-ep b{font:600 18px/1.2 var(--serif)}
+.berikut-ep button{margin-top:4px;border:0;border-radius:8px;background:#E8734A;color:#fff;font:800 14px var(--sans);padding:11px 18px;cursor:pointer;animation:ajakB 1.4s ease-in-out infinite}
+/* 2 · episode final */
+.kunci-final{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:28px 22px;border-radius:18px;background:linear-gradient(160deg,#2A2733,#16141B);box-shadow:0 18px 40px rgba(0,0,0,.5);width:min(88vw,calc(var(--u)*86));transition:opacity .5s,transform .5s}
+.kunci-final.pergi{opacity:0;transform:scale(.92);position:absolute;pointer-events:none}
+.kunci-final h2{margin:0;font:600 clamp(22px,calc(var(--u)*7),32px)/1.15 var(--serif);overflow-wrap:anywhere}
+.kunci-final p{margin:0;font:500 14px var(--sans);color:#C9C5D3}
+.naskah{display:none;width:min(92vw,calc(var(--u)*94));max-height:100%;overflow-y:auto;background:#FBFAF7;color:#16161A;border-radius:6px;padding:26px 22px 30px;box-shadow:0 18px 40px rgba(0,0,0,.5);font-family:var(--ketik,'Courier Prime',monospace)}
+.naskah.tampil{display:block;animation:muncul .7s}
+.naskah p{font-family:'Courier Prime','Courier New',monospace!important}
+.kepala-n{margin:0 0 18px;text-align:center;font:700 13px 'Courier Prime',monospace;letter-spacing:.2em;text-decoration:underline}
+.adegan-n{margin:0 0 10px;font:700 14px/1.4 'Courier Prime',monospace;overflow-wrap:anywhere}
+.arah-n{margin:0 0 18px;font:400 14px/1.5 'Courier Prime',monospace;color:#4A4652}
+.tokoh-n{margin:0 0 6px;text-align:center;font:700 14px 'Courier Prime',monospace;overflow-wrap:anywhere}
+.naskah #isiS p{margin:0 auto 14px;max-width:30em;padding:0 6%;font-size:clamp(14px,calc(var(--u)*4.3),17px)!important;line-height:1.6!important;overflow-wrap:anywhere}
+.naskah .ttd{text-align:right;font:700 14px 'Courier Prime',monospace;color:#E8734A}
+/* 3 · kredit */
+#s3{left:0;right:0;background:#000}
+.kredit{position:absolute;inset:0;overflow:hidden;cursor:pointer;-webkit-mask:linear-gradient(transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+.gulir{position:absolute;left:0;right:0;top:100%;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 24px;text-align:center}
+.gulir.jalan{animation:gulirK 12s linear forwards}
+@keyframes gulirK{to{transform:translateY(calc(-100% - 100vh))}}
+.gulir h3{margin:0 0 10px;font:600 italic clamp(30px,calc(var(--u)*10),44px) var(--serif);color:#F5E27A}
+.kr{display:flex;flex-direction:column;gap:3px}
+.kr small{font:700 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#A39FB0;min-height:0}
+.kr b{font:600 clamp(18px,calc(var(--u)*5.6),24px)/1.25 var(--serif);overflow-wrap:anywhere}
+.tamat{margin:24px 0 0;font:600 15px var(--sans);color:#E8734A}
+/* 4 · penutup */
+.judul small{color:#F5E27A}
+.musim{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:calc(var(--u)*46);aspect-ratio:2/3;border-radius:12px;background:linear-gradient(160deg,#E8734A,#3B3168);box-shadow:0 18px 36px rgba(0,0,0,.5);transform:rotate(-4deg)}
+.musim b{font:600 italic calc(var(--u)*7) var(--serif);color:#fff}.musim small{font:800 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#F5E27A}
+.pilihan .kedua{background:#2A2733;color:#F4F1EC}
+.akhir{background:#FBFAF7;color:#16161A}
+@media (min-aspect-ratio:1/1){
+  .hero-isi{bottom:auto;top:50%;transform:translateY(-50%);max-width:48%;padding-left:6vw}
+  .hero-foto::after{background:linear-gradient(90deg,#0E0D12 30%,rgba(14,13,18,.4) 60%,rgba(14,13,18,0)),linear-gradient(transparent 70%,#0E0D12)}
+  .hero-foto{left:30%}
+  .tayangan{flex-direction:row;align-items:stretch}
+  .pemutar{aspect-ratio:auto;max-height:none;width:62%;height:100%}
+  .info-ep{width:38%;overflow-y:auto;justify-content:center}
+  .berikut-ep{top:auto;bottom:16px;left:16px;right:auto;width:min(46%,320px)}
+  .naskah{width:calc(var(--u)*130)}
+}
+.akhir textarea{color:#16161A;background:#fff}
+#s4{overflow-y:auto}
+#s4{align-items:flex-start}
+#s4 .kol{margin-top:auto;margin-bottom:auto;padding:12px 0}
+
+.memuat{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#0E0D12;transition:opacity .4s}
+.memuat.pergi{opacity:0;pointer-events:none}
+.memuat p{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#FFF6E6;font-size:15px;text-align:center;padding:24px;max-width:22rem;line-height:1.6}
+</style>
+</head>
+<body>
+<div id="memuat" class="memuat"><p id="memuatPesan">Menyiapkan tayangan…</p></div>
+<header class="kepala"><div class="label-k" id="labelK">tayang</div></header>
+<button id="music" type="button" aria-label="Suara">🔊</button>
+<div class="petunjuk" id="petunjuk"></div>
+<button id="lanjut" type="button">Lanjut</button>
+<section class="sc layar-app" id="s0">
+  <div class="hero" id="hero">
+    <div class="hero-foto" id="heroFoto"></div>
+    <div class="hero-isi">
+      <p class="merek">tayang<span>.</span></p>
+      <span class="lencana">SERIAL BARU · TAYANG HARI INI</span>
+      <h1 class="judul-serial" id="judulSerial"></h1>
+      <p class="meta" id="metaSerial"></p>
+      <p class="sinopsis" id="sinopsis"></p>
+      <button class="tonton" id="tonton" type="button"><i></i>Tonton</button>
+    </div>
+  </div>
+</section>
+<section class="sc layar-app" id="s1">
+  <div class="tayangan">
+    <div class="pemutar" id="pemutar">
+      <div class="adegan" id="adegan"><img id="fotoAdegan" alt=""></div>
+      <div class="kartu-ep" id="kartuEp"><small id="kartuEpNo"></small><b id="kartuEpJudul"></b></div>
+      <p class="subtitle" id="subtitle"></p>
+      <div class="ketuk-hati" id="ketukHati"></div>
+      <div class="kontrol"><button class="tbl-putar" id="tblPutar" type="button" aria-label="Putar"><i></i></button>
+        <div class="linimasa" id="linimasa"><i class="terisi" id="terisi"></i><i class="tanda" id="tanda">♥</i><i class="kenop" id="kenop"></i></div>
+        <span class="waktu" id="waktu">00.00</span></div>
+    </div>
+    <div class="info-ep">
+      <p class="no-ep" id="noEp"></p>
+      <h2 class="judul-ep" id="judulEp"></h2>
+      <p class="ket-ep" id="ketEp"></p>
+      <div class="daftar-ep" id="daftarEp"></div>
+    </div>
+  </div>
+  <div class="berikut-ep" id="berikutEp"><small>Episode berikutnya</small><b id="berikutJudul"></b><button type="button" id="tblBerikut">Putar sekarang</button></div>
+</section>
+<section class="sc" id="s2">
+  <div class="kunci-final" id="kunciFinal">
+    <span class="lencana">EPISODE FINAL</span>
+    <h2>Tayang khusus untuk <span id="namaFinal"></span></h2>
+    <p>Naskahnya ditulis sendiri oleh <span id="penulisFinal"></span>.</p>
+    <button class="tonton" id="bukaFinal" type="button"><i class="gembok-i"></i>Buka episode final</button>
+  </div>
+  <div class="naskah surat-u" id="naskah">
+    <div class="kepala-n">EPISODE FINAL</div>
+    <div class="adegan-n" id="adeganN"></div>
+    <div class="arah-n" id="arahN"></div>
+    <div class="tokoh-n" id="tokohN"></div>
+    <div id="isiS"></div>
+    <div class="ttd" id="ttdS"></div>
+  </div>
+</section>
+<section class="sc" id="s3">
+  <div class="kredit" id="kredit"><div class="gulir" id="gulir"></div></div>
+</section>
+<section class="sc baris" id="s4">
+  <div class="kol"><p class="judul" id="judulAkhir"></p><div class="musim" id="musim"><b>Season 2</b><small>segera tayang</small></div></div>
+  <div class="kol"><div class="pilihan" id="pilihan"></div>
+  <div class="akhir" id="akhir">
+    <h3 id="akhirJudul"></h3>
+    <textarea id="balasTeks" maxlength="500"></textarea>
+    <div class="aksi" id="balasAksi"></div>
+    <button class="ulang" id="ulang" type="button">Tonton dari awal</button>
+    <a class="dibuat" href="https://foreverse.id/?ref=surat" target="_blank" rel="noopener">dibuat dengan Foreverse</a>
+  </div></div>
+</section>
+
+<script>
+function FV_MULAI(){
+"use strict";
+var D = KADO || {};
+D.lagu = D.lagu || {}; D.lagu.src = D.lagu.src || D.lagu.file || "";
+D.foto = (D.foto || []).map(function(f){ return { src: f && f.src, caption: (f && (f.caption || f.ket)) || "", bentuk: f && f.bentuk === "R" ? "R" : "T", fx: f && f.fx, fy: f && f.fy }; });
+var $=function(s,r){ return (r||document).querySelector(s); };
+var $$=function(s,r){ return [].slice.call((r||document).querySelectorAll(s)); };
+var rand=function(a,b){ return a+Math.random()*(b-a); };
+var klem=function(v,a,b){ return Math.max(a,Math.min(b,v)); };
+var buzz=function(ms){ try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} };
+var el=function(t,c,x){ var e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e; };
+var pusat=function(n){ var r=n.getBoundingClientRect(); return { x:r.left+r.width/2, y:r.top+r.height/2, r:r }; };
+var U=(function(){ var p=el('div'); p.style.cssText='position:fixed;visibility:hidden;pointer-events:none;width:calc(var(--u)*100)'; document.body.appendChild(p); return function(){ return p.getBoundingClientRect().width/100; }; })();
+var FOTO=(D.foto||[]).filter(function(f){ return f && f.src; }).slice(0,6);
+/* standar foto: T = tegak 3:4, R = mendatar 4:3, fx/fy = titik fokus (%) */
+var FOTO_T=FOTO.filter(function(f){ return f.bentuk!=='R'; }), FOTO_R=FOTO.filter(function(f){ return f.bentuk==='R'; });
+function pasFoto(img,f){ img.src=f.src; img.style.objectFit='cover'; img.style.objectPosition=(f.fx==null?50:f.fx)+'% '+(f.fy==null?50:f.fy)+'%'; return img; }
+var SURAT=(D.surat||[]).map(function(s){ return String(s||''); }).filter(function(s){ return s.trim(); });
+var PENERIMA=D.penerima||'kamu', PENGIRIM=D.pengirim||'aku';
+$$('[data-f]').forEach(function(n){ var v=D[n.dataset.f]; if(v!=null) n.textContent=v; });
+
+var AC=null, muted=false;
+function ac(){ if(!AC){ var C=window.AudioContext||window.webkitAudioContext; if(C){ try{ AC=new C({latencyHint:'playback'}); }catch(e){ AC=new C(); } (function(c){ try{ var k=c.createDynamicsCompressor(); k.threshold.value=-12; k.knee.value=8; k.ratio.value=12; k.attack.value=.003; k.release.value=.2; var m=c.createGain(); m.gain.value=.85; m.connect(k); k.connect(c.__out||c.destination); c.__out=m; }catch(e){} })(AC); } } if(AC && AC.state !== 'running' && !muted) AC.resume(); return AC; }
+function tone(f,dur,o){ o=o||{}; var a=ac(); if(!a||muted) return;
+  var t=a.currentTime+(o.when||0), v=o.vol||.14, osc=a.createOscillator(), g=a.createGain();
+  osc.type=o.type||'triangle'; osc.frequency.setValueAtTime(f,t);
+  if(o.slide) osc.frequency.exponentialRampToValueAtTime(o.slide,t+dur);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  osc.connect(g); g.connect(a.__out||a.destination); osc.start(t); osc.stop(t+dur+.05);
+}
+function noise(dur,freq,vol){ var a=ac(); if(!a||muted) return;
+  var n=a.createBufferSource(), b=a.createBuffer(1,a.sampleRate*dur,a.sampleRate), d=b.getChannelData(0);
+  for(var i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.5)*Math.min(1,i/(a.sampleRate*.006));
+  var f=a.createBiquadFilter(); f.type='lowpass'; f.frequency.value=freq;
+  var g=a.createGain(); g.gain.value=vol; n.buffer=b; n.connect(f); f.connect(g); g.connect(a.__out||a.destination); n.start();
+}
+/* ---- lagu latar: lagu unggahan pembeli, atau kotak musik bawaan ----
+   Kalau tidak ada berkas lagu, surat TIDAK pernah diam — ini aturan
+   produk (Project Instructions, Bagian 5), bukan selera tampilan. */
+function musicBox(){
+  var a=ac(); if(!a) return null;
+  var gain=a.createGain(); gain.gain.value=.11; gain.connect(a.__out||a.destination);
+  var notes=[64,67,71,72,71,67,64,62,64,67,69,67,64,62,60,62,64,59,60,62,64,67,64,64];
+  var step=0.46, t0=a.currentTime+.1, n=0, timer=null, berhenti=false;
+  function ping(midi,t){
+    var o=a.createOscillator(), g=a.createGain();
+    o.type='sine'; o.frequency.value=440*Math.pow(2,(midi-69)/12);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.9,t+.01); g.gain.exponentialRampToValueAtTime(.001,t+1.4);
+    o.connect(g); g.connect(gain); o.start(t); o.stop(t+1.5);
+  }
+  (function loop(){
+    if(berhenti) return;
+    if(t0<a.currentTime) t0=a.currentTime+.05; while(t0 < a.currentTime + 2){ ping(notes[n%notes.length],t0); t0+=step; n++; }
+    timer=setTimeout(loop,300);
+  })();
+  return { gain:gain, stop:function(){ berhenti=true; clearTimeout(timer); } };
+}
+var MU=(function(){
+  var L=D.lagu||{}, has=!!(L.src&&String(L.src).trim()), audio=has?new Audio():null;
+  var st=+L.mulai||0, en=+L.selesai||0, vol=.72, playing=false, synth=null;
+  if(audio){ audio.src=L.src; audio.preload='auto'; audio.loop=!en;
+    audio.addEventListener('timeupdate',function(){ if(en>st&&audio.currentTime>=en) audio.currentTime=st; });
+    audio.addEventListener('ended',function(){ audio.currentTime=st; audio.play().catch(function(){}); }); }
+  return { has:has, audio:audio,
+    play:function(){
+      if(audio){
+        try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+        if(!playing){ try{ audio.currentTime=st; }catch(e){} }
+        audio.volume=0; audio.muted=muted;
+        audio.play().then(function(){ playing=true; var v=0, t=setInterval(function(){ v+=.05; if(v>=vol){v=vol;clearInterval(t);} audio.volume=v; },90); }).catch(function(){});
+        return;
+      }
+      if(!synth) synth=musicBox();
+    },
+    duck:function(on){ if(audio) audio.volume=on?.12:vol; else if(synth) synth.gain.gain.setTargetAtTime(on?.03:.11,AC.currentTime,.08); } };
+})();
+function duck(on){ MU.duck(on); }
+$('#music').onclick=function(){ muted=!muted; this.textContent=muted?'🔇':'🔊'; if(MU.audio) MU.audio.muted=muted; try{ if(AC) muted?AC.suspend():AC.resume(); }catch(e){} };
+if(MU.has) $('#music').classList.add('on');
+
+
+var SFX={
+  klik:function(){ tone(1400,.05,{type:'square',vol:.06}); },
+  kertas:function(){ noise(.22,4200,.14); },
+  tutup:function(){ tone(110,.16,{type:'square',vol:.14}); noise(.18,700,.28); },
+  pop:function(){ tone(620,.08,{type:'sine',vol:.2}); tone(940,.1,{type:'sine',vol:.1,when:.05}); },
+  benar:function(){ tone(660,.13); tone(880,.18,{when:.09}); },
+  salah:function(){ tone(185,.2,{type:'sawtooth',vol:.06}); },
+  dentang:function(){ [523,659,784,1046].forEach(function(f,i){ tone(f,.45,{when:i*.08,vol:.11}); }); },
+  menang:function(){ [523,659,784,659,784,1046].forEach(function(f,i){ tone(f,.26,{when:i*.11}); }); }
+};
+
+function noMenu(n){ n.addEventListener('contextmenu',function(e){ e.preventDefault(); }); }
+document.addEventListener('contextmenu',function(e){ if(!e.target.closest('textarea')) e.preventDefault(); });
+/* satu gestur seret: down / move(dx,dy) / up(dx,dy); boleh() mengunci */
+/* satu seretan sekaligus di seluruh halaman: jari kedua yang menyentuh benda lain
+   diabaikan, supaya tidak ada benda yang tertinggal melayang */
+var seretAktif=null;
+function seret(node,o){
+  var pid=null,sx=0,sy=0; noMenu(node);
+  node.addEventListener('pointerdown',function(e){
+    if(pid!==null || (seretAktif && seretAktif!==node && seretAktif.isConnected) || (o.boleh && !o.boleh())) return;
+    pid=e.pointerId; seretAktif=node; sx=e.clientX; sy=e.clientY;
+    try{ node.setPointerCapture(pid); }catch(_){}
+    e.preventDefault(); ac(); if(o.down) o.down(e);
+  });
+  node.addEventListener('pointermove',function(e){ if(e.pointerId===pid && o.move) o.move(e,e.clientX-sx,e.clientY-sy); });
+  function lepas(e){ if(e.pointerId!==pid) return; pid=null; if(seretAktif===node) seretAktif=null; if(o.up) o.up(e,e.clientX-sx,e.clientY-sy); }
+  node.addEventListener('pointerup',lepas); node.addEventListener('pointercancel',lepas);
+}
+/* benda dibawa jari ke mana saja (pindah ke lapisan atas selama diseret) */
+function bawa(node,o){
+  var ox=0,oy=0,ruang=null,lw='',lh='';
+  seret(node,{ boleh:o.boleh,
+    down:function(e){ var r=node.getBoundingClientRect(); ox=e.clientX-r.left; oy=e.clientY-r.top; lw=node.style.width; lh=node.style.height;
+      ruang=el('div'); ruang.style.cssText='visibility:hidden;flex:none;width:'+r.width+'px;height:'+r.height+'px;margin:'+getComputedStyle(node).margin;
+      node.parentNode.insertBefore(ruang,node); node.style.width=r.width+'px'; node.style.height=r.height+'px';
+      node.classList.add('dibawa'); document.body.appendChild(node); try{ node.setPointerCapture(e.pointerId); }catch(_){} node.style.left=r.left+'px'; node.style.top=r.top+'px'; if(o.down) o.down(e); },
+    move:function(e){ node.style.left=(e.clientX-ox)+'px'; node.style.top=(e.clientY-oy)+'px'; if(o.move) o.move(e); },
+    up:function(e){ var hasil=o.up?o.up(e):false;
+      if(!hasil){ node.classList.remove('dibawa'); node.style.left=node.style.top=''; node.style.width=lw; node.style.height=lh; ruang.parentNode.insertBefore(node,ruang); }
+      ruang.remove(); }
+  });
+}
+function dekat(a,b,jarak){ var p=pusat(a),q=pusat(b); return Math.hypot(p.x-q.x,p.y-q.y)<jarak; }
+
+var konfeti=(function(){
+  var cv=el('canvas'); cv.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:90'; document.body.appendChild(cv);
+  var ctx=cv.getContext('2d'), P=[], jalan=false, W=0, H=0;
+  function ukur(){ var d=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0); }
+  function langkah(){ ctx.clearRect(0,0,W,H);
+    P=P.filter(function(p){ p.vy+=.12; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; return p.y<H+20; });
+    P.forEach(function(p){ ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle=p.c; ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); ctx.restore(); });
+    if(P.length) requestAnimationFrame(langkah); else jalan=false; }
+  return function(x,y,n,warna){ ukur(); var C=warna||['#E8734A','#E8A5B0','#F5C85B','#3B3168','#FBFAF7'];
+    for(var i=0;i<(n||90);i++) P.push({x:x,y:y,vx:rand(-6,6),vy:rand(-11,-3),r:rand(0,6),vr:rand(-.3,.3),s:rand(6,11),c:C[i%C.length]});
+    if(!jalan){ jalan=true; requestAnimationFrame(langkah); } };
+})();
+
+/* petunjuk & tombol lanjut — bentuknya diatur CSS tiap tema */
+var ptj=$('#petunjuk'), ptjT=null, tLanjut=$('#lanjut'), lanjutFn=null;
+function petunjuk(h){ ptj.classList.add('ganti'); clearTimeout(ptjT); ptjT=setTimeout(function(){ ptj.innerHTML=h; ptj.classList.remove('ganti'); },200); ptj.hidden=false; }
+function kedip(){ ptj.classList.remove('kedip'); void ptj.offsetWidth; ptj.classList.add('kedip'); }
+/* LANJUT_OTOMATIS (ms): tema yang adegannya berjalan sendiri (kereta, lomba, hitung mundur)
+   tidak menunggu ketukan; tombolnya jadi penanda yang terisi lalu berpindah sendiri. */
+var LANJUT_OTOMATIS=0, tOto=null;
+function lanjut(fn,label){ lanjutFn=fn; tLanjut.textContent=label||'Lanjut'; ptj.hidden=true; tLanjut.classList.add('tampil');
+  if(LANJUT_OTOMATIS){ tLanjut.classList.remove('otomatis'); void tLanjut.offsetWidth; tLanjut.style.setProperty('--oto',LANJUT_OTOMATIS+'ms'); tLanjut.classList.add('otomatis'); clearTimeout(tOto); tOto=setTimeout(function(){ tLanjut.onclick(); },LANJUT_OTOMATIS); } }
+tLanjut.onclick=function(){ clearTimeout(tOto); if(!lanjutFn) return; var f=lanjutFn; lanjutFn=null; tLanjut.classList.remove('tampil','otomatis'); SFX.klik(); f(); };
+
+/* penutup: tombol balasan ke email pembeli (fvBalas), WhatsApp kedua */
+function pasangBalasan(wadah, teks, kelasUtama, kelasWa){
+  var wa=String(D.waPengirim||'').replace(/\D/g,''); if(wa.charAt(0)==='0') wa='62'+wa.slice(1);
+  var ada=false;
+  if(window.fvBalas){ wadah.appendChild(fvBalas.tombol(teks,el('button',kelasUtama),'Kirim balasan ke '+PENGIRIM)); ada=true; }
+  if(wa.length>=10){ var a=el('a',kelasWa,ada?'atau lewat WhatsApp':'Balas lewat WhatsApp'); a.href='https://wa.me/'+wa; a.target='_blank'; a.rel='noopener';
+    a.addEventListener('click',function(){ a.href='https://wa.me/'+wa+'?text='+encodeURIComponent(teks.value); }); wadah.appendChild(a); ada=true; }
+  return ada;
+}
+
+/* ── pembantu bersama tema batch 23 Nov (disisipkan rakit-tema.py di tempat penanda umum) ── */
+var MASUK={}, kini=-1, URUT=[];
+function ke(no){ if(kini>=0) $('#s'+kini).classList.remove('aktif'); kini=no; $('#s'+no).classList.add('aktif'); if(MASUK[no]) MASUK[no](); }
+function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
+function label(t){ $('#labelK').textContent=t; }
+function judul(id,a,b){ var j=$(id); j.classList.remove('tampil'); j.innerHTML=''; j.appendChild(document.createTextNode(a)); if(b) j.appendChild(el('small',null,b)); setTimeout(function(){ j.classList.add('tampil'); },300); }
+function daftar(v,n){ return (Array.isArray(v)?v:[]).map(function(t){ return String(t||'').trim(); }).filter(Boolean).slice(0,n||3); }
+/* paragraf surat muncul satu per satu; wadah boleh di-scroll */
+function bacaSurat(wadah,isi,ttd,selesai){ var p=$$('p',isi), k=0;
+  (function satu(){ if(k<p.length){ p[k].classList.add('tampil'); fvIkuti(wadah); var lama=Math.max(1600,p[k].textContent.length*30); k++; return setTimeout(satu,lama); }
+    if(ttd){ ttd.classList.add('tampil'); fvIkuti(wadah); } SFX.dentang(); setTimeout(selesai,1800); })(); }
+function isiSurat(isi){ (SURAT.length?SURAT:['Hai.']).forEach(function(p){ isi.appendChild(el('p',null,p)); }); }
+/* penutup: pilihan jawaban (opsional) mengisi kotak balasan, lalu fvBalas / WhatsApp */
+function penutup(o){
+  var ak=$('#akhir'), t=$('#balasTeks');
+  function buka(teks,judulAkhir){ t.value=teks; $('#akhirJudul').textContent=judulAkhir||('Balas '+PENGIRIM+'?');
+    if(!pasangBalasan($('#balasAksi'),t,'t-utama','t-wa')){ t.style.display='none'; $('#akhirJudul').textContent=o.tanpaBalas||'Terima kasih sudah membaca.'; }
+    ak.classList.add('tampil'); ptj.hidden=true; }
+  if(!o.pilihan){ buka(o.bawaan); return; }
+  var pb=$('#pilihan'), dipilih=false; pb.innerHTML=''; pb.style.display='';
+  o.pilihan.forEach(function(p,i){ var b=el('button',i?'kedua':'utama'); b.type='button'; b.appendChild(document.createTextNode(p.k)); if(p.s) b.appendChild(el('small',null,p.s)); pb.appendChild(b);
+    b.addEventListener('click',function(){ if(dipilih) return; dipilih=true; buzz([15,30,15]); if(i===0){ SFX.menang(); var r=b.getBoundingClientRect(); konfeti(r.left+r.width/2,r.top,80,o.warna); } else SFX.klik();
+      label('dijawab'); if(o.dipilih) o.dipilih(i);
+      setTimeout(function(){ pb.style.display='none'; buka(p.b,'Kirim jawabanmu ke '+PENGIRIM+'?'); },900); }); noMenu(b); });
+  ptj.hidden=true;
+}
+
+
+
+/* ═══════════════════════════════════════════════════════════════
+   Episode Kita (Surat Cinta). Kisah kalian tayang sebagai serial drama
+   di aplikasi streaming rekaan "tayang.". Tonton → tiga episode, tiap
+   episode berhenti di adegan favorit dan dibuka dengan gerakan berbeda
+   (geser linimasa ke tanda hati, tahan untuk gerak lambat, ketuk dua
+   kali untuk menyukai) lalu subtitle-nya tampil (isian `adegan`) →
+   episode final terkunci berisi surat bergaya naskah → kredit → balasan.
+   ═══════════════════════════════════════════════════════════════ */
+var ADEGAN=daftar(D.adegan); if(!ADEGAN.length) ADEGAN=['Aku sayang kamu.'];
+var JUDUL_EP=['Pertama kali','Hal-hal kecil','Yang belum pernah kubilang'];
+var GERAK=['seret','tahan','ketuk'];
+var TANDA=[.72,.56,.4];
+function fotoKe(i){ return FOTO.length?FOTO[(i+1)%FOTO.length]:null; }
+var EP=ADEGAN.map(function(t,i){ return { no:i+1, judul:JUDUL_EP[i]||('Bagian '+(i+1)), teks:t, foto:fotoKe(i), gerak:GERAK[i%3], tanda:TANDA[i%3] }; });
+var WARNA_K=['#E8734A','#F5E27A','#E8A5B0','#FBFAF7'];
+
+/* 0 · beranda aplikasi */
+MASUK[0]=function(){ label('tayang');
+  var hf=$('#heroFoto'); if(FOTO[0]&&!hf.firstChild) hf.appendChild(pasFoto(el('img'),FOTO[0]));
+  $('#judulSerial').textContent=PENERIMA+' & '+PENGIRIM;
+  $('#metaSerial').textContent=new Date().getFullYear()+' · Romansa · '+EP.length+' episode + final · Semua umur';
+  $('#sinopsis').textContent='Dua orang, satu cerita, dan banyak hal kecil yang belum pernah diceritakan. Sebuah serial dari '+PENGIRIM+', khusus untuk '+PENERIMA+'.';
+  petunjuk('Ada serial baru, judulnya nama kalian. <b>Tekan Tonton</b>.');
+  $('#tonton').onclick=function(){ if(this.disabled) return; this.disabled=true; MU.play(); buzz(20); SFX.dentang(); $('#hero').classList.add('pergi'); setTimeout(berikut,650); };
+};
+
+/* 1 · pemutar episode */
+var epKini=0;
+MASUK[1]=function(){ label('episode'); var dEp=$('#daftarEp'); dEp.innerHTML='';
+  EP.concat([{ no:'F', judul:'Episode final', kunci:true }]).forEach(function(e,i){ var b=el('div','ep-b'); var th=el('i','th'); if(e.foto) th.appendChild(pasFoto(el('img'),e.foto)); b.appendChild(th);
+    var t=el('span'); t.appendChild(el('b',null,e.kunci?e.judul:'Episode '+e.no)); t.appendChild(el('small',null,e.kunci?'terkunci':e.judul)); b.appendChild(t); dEp.appendChild(b); });
+  mulaiEp(0); };
+
+function mulaiEp(i){ epKini=i; var e=EP[i], P=$('#pemutar'), img=$('#fotoAdegan'), sub=$('#subtitle'), ter=$('#terisi'), ken=$('#kenop'), tanda=$('#tanda'), lin=$('#linimasa');
+  $$('.ep-b').forEach(function(b,k){ b.classList.toggle('kini',k===i); b.classList.toggle('selesai',k<i); });
+  $('#noEp').textContent='Episode '+e.no+' dari '+EP.length; $('#judulEp').textContent=e.judul;
+  $('#ketEp').textContent=e.foto&&e.foto.caption?'Adegan: '+e.foto.caption:'';
+  P.className='pemutar'; if(e.foto) pasFoto(img,e.foto); P.classList.toggle('tanpa-foto',!e.foto); sub.textContent=''; sub.classList.remove('tampil'); $('#berikutEp').classList.remove('tampil');
+  tanda.style.left=(e.tanda*100)+'%'; tanda.classList.remove('kena'); set(0);
+  $('#kartuEpNo').textContent='EPISODE '+e.no; $('#kartuEpJudul').textContent=e.judul; P.classList.add('judul');
+  tone(220,.9,{type:'sine',vol:.07}); tone(330,.9,{type:'sine',vol:.05,when:.2});
+  ptj.hidden=true;
+  setTimeout(function(){ P.classList.remove('judul'); P.classList.add('jalan'); jalankan(0,e.gerak==='seret'?.22:e.tanda,2600,berhenti); },2200);
+  function set(p){ ter.style.width=(p*100)+'%'; ken.style.left=(p*100)+'%'; var d=Math.round(p*24*60); $('#waktu').textContent=String(Math.floor(d/60)).padStart(2,'0')+'.'+String(d%60).padStart(2,'0'); set.p=p; }
+  function jalankan(a,b,ms,fn){ var t0=performance.now(); (function f(){ var k=Math.min(1,(performance.now()-t0)/ms); set(a+(b-a)*k); if(k<1) requestAnimationFrame(f); else if(fn) fn(); })(); }
+  function berhenti(){ P.classList.remove('jalan'); P.classList.add('jeda'); buzz(15);
+    if(e.gerak==='seret'){ lin.classList.add('ajak'); petunjuk('Videonya berhenti. <b>Geser penanda waktunya ke tanda hati</b>, di situ adegan favoritnya.');
+      seret(lin,{ boleh:function(){ return !P.classList.contains('adegan-fav'); },
+        move:function(ev){ var r=lin.getBoundingClientRect(); var p=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width)); set(p); if(Math.abs(p-e.tanda)<.05) tanda.classList.add('kena'); else tanda.classList.remove('kena'); },
+        up:function(){ if(Math.abs(set.p-e.tanda)<.05){ set(e.tanda); lin.classList.remove('ajak'); putarAdegan(); } else { kedip(); petunjuk('Sedikit lagi. <b>Berhenti tepat di tanda hati</b>.'); } } }); }
+    else if(e.gerak==='tahan'){ P.classList.add('ajak-tahan'); petunjuk('Adegan ini terlalu cepat. <b>Tahan videonya</b> untuk memutarnya lambat.');
+      var tm=0, sudah=false;
+      P.onpointerdown=function(ev){ if(sudah) return; ac(); P.classList.add('lambat'); tone(196,1.6,{type:'sine',vol:.05});
+        tm=setTimeout(function(){ sudah=true; P.classList.remove('ajak-tahan'); P.onpointerdown=P.onpointerup=P.onpointercancel=null; putarAdegan(); },1600); };
+      P.onpointerup=P.onpointercancel=function(){ if(sudah) return; clearTimeout(tm); P.classList.remove('lambat'); kedip(); petunjuk('Tahan lebih lama, <b>sampai adegannya melambat</b>.'); }; }
+    else { P.classList.add('ajak-ketuk'); petunjuk('Kalau kamu suka adegan ini, <b>ketuk videonya dua kali</b>.'); var akhir=0, sudah2=false;
+      P.onpointerdown=function(ev){ if(sudah2) return; ac(); var t=performance.now(); var r=P.getBoundingClientRect(); var h=el('i','hati-t','♥'); h.style.left=(ev.clientX-r.left)+'px'; h.style.top=(ev.clientY-r.top)+'px'; $('#ketukHati').appendChild(h); setTimeout(function(){ h.remove(); },900);
+        if(t-akhir<420){ sudah2=true; P.classList.remove('ajak-ketuk'); P.onpointerdown=null; SFX.pop(); for(var k=0;k<6;k++) (function(k){ setTimeout(function(){ var h2=el('i','hati-t besar','♥'); h2.style.left=(ev.clientX-r.left+rand(-40,40))+'px'; h2.style.top=(ev.clientY-r.top+rand(-30,30))+'px'; $('#ketukHati').appendChild(h2); setTimeout(function(){ h2.remove(); },1100); },k*70); })(k); putarAdegan(); }
+        else { tone(880,.05,{vol:.05}); } akhir=t; }; } }
+  function putarAdegan(){ P.classList.remove('jeda','lambat'); P.classList.add('adegan-fav'); SFX.menang(); buzz([20,40,20]); ptj.hidden=true;
+    [523,659,784].forEach(function(f,k){ tone(f,1.2,{type:'sine',vol:.05,when:k*.25}); });
+    var t=e.teks, n=0; sub.classList.add('tampil'); setTimeout(function ketik(){ n++; sub.textContent=t.slice(0,n); if(n<t.length) setTimeout(ketik,t[n-1]===','||t[n-1]==='.'?240:48); else selesai(); },700);
+    function selesai(){ setTimeout(function(){ P.classList.remove('adegan-fav'); P.classList.add('jalan'); jalankan(set.p,1,2400,akhiri); },Math.max(2600,t.length*45)); } }
+  function akhiri(){ P.classList.remove('jalan'); var b=$('#berikutEp'), tb=$('#tblBerikut');
+    if(i<EP.length-1){ $('#berikutJudul').textContent='Episode '+(i+2)+' · '+EP[i+1].judul; tb.textContent='Putar sekarang'; }
+    else { $('#berikutJudul').textContent='Episode final · terkunci'; tb.textContent='Lihat episode final'; }
+    b.classList.add('tampil'); SFX.dentang(); petunjuk(i<EP.length-1?'Episode '+e.no+' selesai. <b>Putar episode berikutnya</b>.':'Tinggal episode final. <b>Buka sekarang</b>.');
+    tb.onclick=function(){ tb.onclick=null; b.classList.remove('tampil'); if(i<EP.length-1) setTimeout(function(){ mulaiEp(i+1); },400); else berikut(); }; }
+}
+
+/* 2 · episode final: surat bergaya naskah */
+MASUK[2]=function(){ label('episode final'); $('#namaFinal').textContent=PENERIMA; $('#penulisFinal').textContent=PENGIRIM;
+  petunjuk('Episode terakhirnya dikunci khusus untukmu. <b>Buka episode final</b>.');
+  $('#bukaFinal').onclick=function(){ if(this.disabled) return; this.disabled=true; SFX.menang(); buzz([20,40,20]); $('#kunciFinal').classList.add('pergi');
+    var nk=$('#naskah'), isi=$('#isiS'); $('#adeganN').textContent='INT. KAMAR '+PENGIRIM.toUpperCase()+' · MALAM';
+    $('#arahN').textContent=PENGIRIM+' menatap layar lama, lalu akhirnya mengetik.'; $('#tokohN').textContent=PENGIRIM.toUpperCase();
+    if(!isi.firstChild) isiSurat(isi); $('#ttdS').textContent='untuk '+PENERIMA+', selalu';
+    setTimeout(function(){ nk.classList.add('tampil'); ptj.hidden=true; setTimeout(function(){ bacaSurat(nk,isi,$('#ttdS'),function(){ lanjut(berikut,'Lihat kredit'); }); },800); },600); };
+};
+
+/* 3 · kredit penutup bergulir */
+MASUK[3]=function(){ label('kredit'); var g=$('#gulir'); g.innerHTML='';
+  function baris(peran,nama){ var b=el('div','kr'); b.appendChild(el('small',null,peran)); b.appendChild(el('b',null,nama)); g.appendChild(b); }
+  g.appendChild(el('h3',null,'Episode Kita'));
+  baris('Pemeran utama',PENERIMA); baris('Pemeran utama',PENGIRIM); baris('Ditulis dan disutradarai',PENGIRIM);
+  FOTO.forEach(function(f,i){ if(f.caption) baris(i?'':'Lokasi syuting',f.caption); });
+  if(D.lagu&&D.lagu.judul) baris('Lagu tema',D.lagu.judul+(D.lagu.artis?' · '+D.lagu.artis:''));
+  baris('Penonton paling penting',PENERIMA);
+  g.appendChild(el('p','tamat','Terima kasih sudah menonton.'));
+  var dur=Math.max(9,g.children.length*1.15); g.style.animationDuration=dur+'s'; g.classList.remove('jalan'); void g.offsetWidth; g.classList.add('jalan');
+  petunjuk('Kreditnya bergulir. <b>Ketuk layar</b> untuk mempercepat.'); var cepat=false;
+  $('#kredit').onclick=function(){ if(cepat) return; cepat=true; g.style.animationDuration=(dur/3)+'s'; var a=g.getAnimations?g.getAnimations()[0]:null; if(a) a.playbackRate=3; };
+  g.onanimationend=function(){ berikut(); };
+};
+
+/* 4 · penutup */
+MASUK[4]=function(){ label('season 2');
+  judul('#judulAkhir','Lanjut ke season 2?','pemerannya masih sama');
+  penutup({ warna:WARNA_K, pilihan:[
+    {k:'Lanjut season 2',s:'sama kamu',b:'Lanjut season 2, ya. Pemerannya tetap kita berdua, '+PENGIRIM+'.'},
+    {k:'Tonton ulang bareng',s:'malam ini',b:'Malam ini kita tonton ulang bareng, ya. Aku mau lihat mukamu waktu bagian favoritku.'},
+    {k:'Aku juga sayang kamu',s:'dari aku',b:'Aku juga sayang kamu, '+PENGIRIM+'. Ini serial paling bagus yang pernah aku tonton.'}] });
+  petunjuk('<b>Pilih salah satu</b>, lalu kirim balasanmu.'); };
+$('#ulang').onclick=function(){ location.reload(); };
+URUT=[0,1,2,3,4];
+ke(0);
+
+}
+window.FV_MULAI=FV_MULAI;
+</script>
+<script>
+(function(){
+  "use strict";
+  var tirai=document.getElementById("memuat");
+  var data=null; try{ data=JSON.parse(document.getElementById("foreverse-data").textContent||"{}"); }catch(e){ data={}; }
+  if(!data||!data.penerima){ document.getElementById("memuatPesan").textContent="Suratnya tidak bisa dibuka sekarang. Minta tautan yang benar ke pengirimnya, ya."; return; }
+  window.KADO=data;
+  var tugas=(data.foto||[]).filter(function(f){ return f&&f.src; }).map(function(f){ return new Promise(function(b){ var im=new Image(); im.onload=im.onerror=b; im.src=f.src; }); });
+  Promise.race([Promise.all(tugas),new Promise(function(r){ setTimeout(r,12000); })]).then(function(){ FV_MULAI(); tirai.classList.add("pergi"); setTimeout(function(){ tirai.remove(); },420); });
+})();
+</script>
+</body>
+</html>
