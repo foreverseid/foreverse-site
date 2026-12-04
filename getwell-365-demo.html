@@ -115,6 +115,9 @@
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);font-family:var(--sans);color:var(--ink)}
 body{position:fixed;inset:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:radial-gradient(90% 60% at 50% 0%,#eef4f0,var(--bg) 60%,var(--bg2));transition:background 1.6s}
 body.redup{background:radial-gradient(70% 50% at 50% 40%,#3b4a52,#1d272d 70%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 3px,transparent 3px 52px);transition:opacity 1.6s}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:26vh;pointer-events:none;background:linear-gradient(180deg,rgba(150,180,165,.0),rgba(150,180,165,.28));border-top:3px solid rgba(255,255,255,.55);transition:opacity 1.6s}
+body.redup::before,body.redup::after{opacity:.15}
 img{-webkit-user-drag:none;pointer-events:none}
 .kepala{position:fixed;left:0;right:0;top:0;z-index:40;display:flex;flex-direction:column;align-items:center;gap:2px;padding:calc(env(safe-area-inset-top) + 10px) 14px 4px}
 .termo{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 10px;border-radius:99px;background:var(--putih);box-shadow:0 2px 8px rgba(34,49,58,.12)}
@@ -185,8 +188,14 @@ body.redup .judul{color:var(--putih)}
 @media (min-aspect-ratio:1/1){.resep-dosis{width:calc(var(--u)*70)}}
 
 /* 4 · gelas */
-.gelas{position:relative;width:calc(var(--u)*40);height:calc(var(--u)*56);border-radius:6px 6px calc(var(--u)*6) calc(var(--u)*6);background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 3px rgba(255,255,255,.9),0 14px 30px rgba(34,49,58,.15);overflow:hidden;touch-action:none;cursor:grab;transform-origin:50% 100%}
-.gelas .air{position:absolute;left:0;right:0;bottom:0;height:var(--h,82%);background:linear-gradient(180deg,rgba(143,184,216,.85),rgba(94,146,189,.9));transition:height .2s}
+.gelas{position:relative;width:calc(var(--u)*46);height:calc(var(--u)*64);border-radius:6px 6px calc(var(--u)*6) calc(var(--u)*6);background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 3px rgba(255,255,255,.9),0 14px 30px rgba(34,49,58,.15);overflow:hidden;touch-action:none;cursor:grab;transform-origin:50% 100%}
+.gelas .air{position:absolute;left:-60%;right:-60%;bottom:-30%;height:calc(var(--h,82%) + 30%);background:linear-gradient(180deg,rgba(143,184,216,.85),rgba(94,146,189,.9));transition:height .2s;transform-origin:50% 100%;transform:rotate(var(--r,0deg))}
+.gelas .air::before{content:"";position:absolute;left:0;right:0;top:-6px;height:12px;background:radial-gradient(ellipse 22px 7px at 50% 100%,rgba(143,184,216,.85) 98%,transparent) 0 0/44px 12px repeat-x;opacity:0;transition:opacity .3s}
+.gelas.minum .air::before{opacity:1;animation:ombak .7s linear infinite}
+@keyframes ombak{to{background-position-x:44px}}
+.gelas .gelembung{position:absolute;bottom:6%;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.8);z-index:1;animation:naik 1.2s ease-in forwards;pointer-events:none}
+@keyframes naik{to{transform:translateY(calc(var(--u)*-40));opacity:0}}
+.gelas::after{content:"";position:absolute;left:12%;top:6%;width:10%;height:70%;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0));z-index:2;pointer-events:none}
 .pesan-air{position:absolute;left:10%;right:10%;bottom:8%;margin:0;z-index:0;text-align:center;font:700 calc(var(--u)*4.6)/1.15 var(--tangan);color:var(--ink)}
 
 /* 5 · jendela & tirai */
@@ -201,8 +210,11 @@ body.redup .judul{color:var(--putih)}
 .jendela p{position:absolute;left:8%;right:8%;bottom:6%;margin:0;z-index:3;padding:6px 10px;background:rgba(251,250,247,.92);border-radius:6px;text-align:center;font:700 calc(var(--u)*4.4)/1.15 var(--tangan);opacity:0;transition:opacity .5s .6s}
 .jendela.buka p.isi{opacity:1}
 .tali{position:relative;width:calc(var(--u)*10);height:calc(var(--u)*58);touch-action:none;cursor:grab}
-.tali::before{content:"";position:absolute;left:50%;top:0;height:70%;width:2px;background:#9a8a70}
-.tali i{position:absolute;left:50%;top:68%;width:calc(var(--u)*7);height:calc(var(--u)*10);margin-left:calc(var(--u)*-3.5);border-radius:40%;background:var(--kayu);box-shadow:0 3px 6px rgba(0,0,0,.2);transform:translateY(var(--y,0));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.tali::before{content:"";position:absolute;left:50%;top:0;height:70%;width:5px;margin-left:-2.5px;background:radial-gradient(circle at 50% 50%,#b9a98c 2.2px,transparent 2.6px) 0 0/5px 7px repeat-y}
+.tali::after{content:"↓";position:absolute;left:50%;top:calc(68% + var(--u)*16);transform:translateX(-50%);font:800 calc(var(--u)*6)/1 var(--sans);color:var(--biru2);animation:ajakT 1.1s ease-in-out infinite;pointer-events:none}
+.tali.sudah::after{display:none}
+@keyframes ajakT{50%{transform:translate(-50%,6px)}}
+.tali i{position:absolute;left:50%;top:68%;width:calc(var(--u)*8);height:calc(var(--u)*13);margin-left:calc(var(--u)*-4);border-radius:45% 45% 30% 30%/30% 30% 70% 70%;background:linear-gradient(90deg,#a87a4f,#d2a575 45%,#a87a4f);border:2px solid #8a6240;box-shadow:0 3px 6px rgba(0,0,0,.2);transform:translateY(var(--y,0));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .tali.tarik i{transition:none}
 
 /* 6 · blok resep */
@@ -548,12 +560,12 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
   /* air berkurang selama gelasnya miring, walaupun jari diam: penerima cukup
      menggeser ke atas lalu menahannya, tidak perlu menggoyang-goyang */
   var miring=0, minum=null;
-  function teguk(){ if(beres) return; if(miring>.6){ lv=Math.max(0,lv-1.6); a.style.setProperty('--h',lv+'%'); if(Math.random()<.1) SFX.glek(); }
+  function teguk(){ if(beres) return; if(miring>.6){ lv=Math.max(0,lv-1.6); a.style.setProperty('--h',lv+'%'); if(Math.random()<.1) SFX.glek(); if(Math.random()<.12){ var b=el('i','gelembung'); b.style.left=(25+Math.random()*50)+'%'; g.appendChild(b); setTimeout(function(){ b.remove(); },1300); } }
     if(lv<=3){ habis(); return; } minum=requestAnimationFrame(teguk); }
   seret(g,{ boleh:function(){ return !beres; }, down:function(){ g.style.transition='none'; miring=0; cancelAnimationFrame(minum); minum=requestAnimationFrame(teguk); },
-    move:function(e,dx,dy){ miring=klem(-dy/(U()*24),0,1); g.style.transform='rotate('+(-miring*38)+'deg) translateY('+(-miring*U()*6)+'px)'; },
-    up:function(){ miring=0; cancelAnimationFrame(minum); g.style.transition='transform .5s'; g.style.transform=''; if(!beres && lv>78){ kedip(); petunjuk('<b>Geser gelasnya ke atas</b>, lalu tahan sampai airnya habis.'); } } });
-  function habis(){ if(beres) return; beres=true; g.style.transition='transform .5s'; g.style.transform=''; SFX.benar(); suhu(37.1);
+    move:function(e,dx,dy){ miring=klem(-dy/(U()*24),0,1); g.style.transform='translate('+(miring*U()*10)+'px,'+(-miring*U()*16)+'px) rotate('+(-miring*40)+'deg) scale('+(1+miring*.05)+')'; a.style.setProperty('--r',(miring*40)+'deg'); g.classList.toggle('minum',miring>.6); },
+    up:function(){ miring=0; cancelAnimationFrame(minum); g.classList.remove('minum'); a.style.setProperty('--r','0deg'); g.style.transition='transform .5s'; g.style.transform=''; if(!beres && lv>78){ kedip(); petunjuk('<b>Geser gelasnya ke atas</b>, lalu tahan sampai airnya habis.'); } } });
+  function habis(){ if(beres) return; beres=true; g.classList.remove('minum'); a.style.setProperty('--r','0deg'); g.style.transition='transform .5s'; g.style.transform=''; SFX.benar(); suhu(37.1);
     var j=$('#judulAir'); j.textContent='Habis. 37,1.'; j.classList.add('tampil'); petunjuk('Ada tulisan di dasar gelas.'); setTimeout(function(){ lanjut(berikut,FOTO.length?'Buka tirainya':'Lanjut'); },2200); }
 })();
 
@@ -564,7 +576,7 @@ function berikut(){ ke(URUT[URUT.indexOf(kini)+1]); }
   MASUK[4]=function(){ petunjuk('Kamarnya terlalu gelap. <b>Tarik tali tirainya ke bawah</b>.'); };
   seret(tl,{ boleh:function(){ return !beres && !sibuk; }, down:function(){ tl.classList.add('tarik'); },
     move:function(e,dx,dy){ tl.style.setProperty('--y',klem(dy,0,U()*16)+'px'); },
-    up:function(e,dx,dy){ tl.classList.remove('tarik'); tl.style.setProperty('--y','0px'); if(dy<U()*10){ kedip(); return; } tampil(); } });
+    up:function(e,dx,dy){ tl.classList.remove('tarik'); tl.style.setProperty('--y','0px'); if(dy<U()*10){ kedip(); return; } tl.classList.add('sudah'); tampil(); } });
   function tampil(){ sibuk=true; SFX.klik(); var f=FOTO[i]; jd.classList.remove('buka');
     setTimeout(function(){ jd.classList.toggle('rebah',f.bentuk==='R'); pasFoto(im,f); im.classList.add('ada'); kt.textContent=f.caption||''; kt.className=f.caption?'isi':''; jd.classList.add('buka'); SFX.pop(); i++; sibuk=false;
       if(i>=FOTO.length){ beres=true; suhu(36.8); petunjuk('36,8. Cahaya masuk.'); setTimeout(function(){ lanjut(berikut,'Baca resepnya'); },2600); }

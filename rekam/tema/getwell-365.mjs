@@ -26,13 +26,14 @@ export async function main(a){
   const g = await page.locator("#gelas").boundingBox(), gx = g.x + g.width/2, gy = g.y + g.height/2;
   a.stat.aksi++; await page.mouse.move(gx, gy, { steps:4 }); await page.mouse.down();
   await page.mouse.move(gx, gy - U*32, { steps:10 });
-  for (let i = 0; i < 160 && !(await page.locator("#judulAir.tampil").isVisible()); i++){ await page.mouse.move(gx + (i % 2 ? 2 : -2), gy - U*32); await jeda(20); }
+  for (let i = 0; i < 160 && !(await page.locator("#judulAir.tampil").isVisible()); i++){ await page.mouse.move(gx + (i % 2 ? 2 : -2), gy - U*32); await jeda(20); if (i === 6) await a.jepret("minum"); }
   await page.mouse.up(); await jeda(600);
   await a.baca("#pesanAir");
   await a.lanjut();
 
   if (await page.locator("#s4").count() && await page.evaluate(() => JSON.parse(document.getElementById("foreverse-data").textContent).foto.length)){
     a.bagian("tirai-jendela");
+    await jeda(900); await a.jepret("tali");
     for (let i = 0; i < 6 && !(await page.locator("#lanjut.tampil").isVisible()); i++){
       await a.seretEl("#tali", { dx:0, dy:U*22 }, { tunggu:1300 });
       await a.baca("#jdKet");
