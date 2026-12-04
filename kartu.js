@@ -61,7 +61,7 @@ var TEMA = {
   "buku-kita": { nama: "Buku Kita", momen: "anniversary", kertas: "#FBF5E8", cahaya: "rgba(110,38,56,.16)", aksen: "#6E2638", selotip: "#E2C275" },
   "kalender-kita":      { nama: "Kalender Meja Kita", momen: "anniversary", kertas: "#F1F3F7", cahaya: "rgba(38,52,92,.14)", aksen: "#26345C", selotip: "#E8A5B0" },
   "mesin-capit":        { nama: "Mesin Capit", momen: "anniversary", kertas: "#F5F0F8", cahaya: "rgba(255,79,154,.16)", aksen: "#3A2366", selotip: "#FF7CB5" },
-  "zona-waktu":         { nama: "Zona Waktu", momen: "ldr", kertas: "#F7F1E8", cahaya: "rgba(138,106,78,.16)", aksen: "#6A4E36", selotip: "#9ED4F2" },
+  "zona-waktu":         { nama: "Dua Jendela", momen: "ldr", kertas: "#F7F1E8", cahaya: "rgba(138,106,78,.16)", aksen: "#6A4E36", selotip: "#9ED4F2" },
   "celengan":           { nama: "Celengan Rindu", momen: "ldr", kertas: "#EFF6F2", cahaya: "rgba(200,100,60,.16)", aksen: "#B0532F", selotip: "#F2C14E" },
   "koper":              { nama: "Koper ke Kotamu", momen: "ldr", kertas: "#F0F4F9", cahaya: "rgba(46,90,168,.15)", aksen: "#2E5AA8", selotip: "#F2C14E" },
   "sulam":              { nama: "Sulaman Dua Kota", momen: "ldr", kertas: "#F4F1F8", cahaya: "rgba(200,50,62,.12)", aksen: "#A0242E", selotip: "#D8B48A" },

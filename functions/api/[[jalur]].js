@@ -1350,7 +1350,7 @@ async function lunasi(env, db, kode, asal) {
    membuat email kedua. Tidak memuat isi surat, email, atau nomor pembeli. */
 const NAMA_TEMA = {
   "bait": "Bait", "kado-riang": "Kado Riang", "langit-harapan": "Langit Harapan", "kapal-botol": "Kapal dalam Botol",
-  "rekonstruksi": "Rekonstruksi Hari Pertama", "pemutaran-perdana": "Pemutaran Perdana", "zona-waktu": "Zona Waktu",
+  "rekonstruksi": "Rekonstruksi Hari Pertama", "pemutaran-perdana": "Pemutaran Perdana", "zona-waktu": "Dua Jendela",
   "loker-terakhir": "Loker Terakhir", "kotak-musik": "Kotak Musik Diservis", "lewat-duluan": "Dia Lewat Sini Duluan",
   "garis-finis": "Garis Finis", "pasar-malam": "Pasar Malam", "confess-kunang": "Toples Kunang-Kunang",
   "kasus-pengirim": "Kasus Pengirim Tanpa Nama", "getwell-365": "36,5", "stasiun-terakhir": "Stasiun Terakhir",
