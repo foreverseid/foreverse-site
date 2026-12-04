@@ -24,7 +24,7 @@ Tujuannya: tiap video terasa dari merek yang sama, bentuknya bervariasi, dan pen
 | A | Chat pasangan | chat buatan sendiri + rekaman tema + bunyi ketik | tidak | `video/obrolan.mjs` (sudah ada) |
 | B | POV | teks layar pendek + rekaman + musik | tidak | `video/pov.mjs` (sudah ada) |
 | C | Kado dunia nyata | QR hati dicetak, diselipkan di buket, dipindai kamera | tidak | Morfhi mencetak dan merekam tangannya (tanpa wajah); tampilan di kamera harus asli |
-| D | Tebak / pilih akhirnya | video berhenti, penonton memilih di komentar | tidak | templat jeda |
+| D | Tebak / pilih akhirnya | video berhenti, penonton memilih di komentar | tidak | `video/pov.mjs` dengan adegan `jeda` (sudah ada, K08) |
 | E | Foto geser | 5–7 slide | tidak | templat slide |
 | F | Main tanpa kata | gerakan close-up yang memuaskan + bunyi asli tema | tidak | rekaman dengan `SUARA=1` |
 | G | Narasi sahabat | label, judul, bingkai HP, suara Achernar | ya | `video/susun.mjs` (sudah ada) |
@@ -146,6 +146,8 @@ Perintah gaya B (POV):
 2. `video/konten/<id>.json`: `tema`, `adegan` (`t`, `teks` dengan sorotan `*…*` dan awalan `POV:`, `rekaman {dari, laju}`, opsional `zoom`, `kocok` = detik layar bergetar, `bunyiTema`), adegan QR tanpa `rekaman`, `qr` (`t`, `tautan` ke `foreverse.id/tema/<id>?ref=video`, `tampil`), `tutup`, `selesai`, `slogan`, `musik` (`lagu`, opsional `volume`). Teks satu baris pendek, huruf biasa (awal kalimat kapital).
 3. `SAMPEL=0,3,12 node video/pov.mjs video/konten/<id>.json` → periksa `lembar.jpg`
 4. `node video/pov.mjs video/konten/<id>.json` → `rekaman/video/<id>.mp4` + sampul (`SUARA_SAJA=1` untuk mencampur ulang suara). Bunyi asli tema hanya di adegan berlaju ≤1,2×.
+
+Gaya D (tebak / pilih akhirnya) memakai penyusun yang sama (`video/pov.mjs`): adegan jeda diberi `"jeda": {"hitung": 3}` dan `rekaman.beku: true` (gambar berhenti di satu frame, hitung mundur 3-2-1 di bawah pilihan jawaban, detak tiap angka). Adegan sesudahnya yang meneruskan gambar diberi `"sambung": true`. Momen pertanyaan dipatok ke tanda di skrip rekam (mis. `kuis`, `kuis-jawab` di Kalender Meja Kita). Tanpa awalan `POV:`. Contoh: `video/konten/k08-kalender-tebak.json`.
 
 ## 9. Periksa sebelum dikirim
 

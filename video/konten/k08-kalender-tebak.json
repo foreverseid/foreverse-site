@@ -1,0 +1,59 @@
+{
+  "id": "k08-kalender-tebak",
+  "tema": "kalender-kita",
+  "slogan": "Surat digital yang bisa dimainkan.",
+  "adegan": [
+    {
+      "t": 0,
+      "teks": "Udah *berapa hari* kalian bareng?",
+      "rekaman": { "patok": "sampul", "dari": 1.0, "laju": 1.4 }
+    },
+    {
+      "t": 3.0,
+      "teks": "Dia lingkari *tanggal jadian kalian*.",
+      "rekaman": { "patok": "kuis", "dari": -6.3, "laju": 1.8 }
+    },
+    {
+      "t": 6.6,
+      "teks": "Tebak dulu, *jawab di komentar*.",
+      "rekaman": { "patok": "kuis", "dari": 1.2, "laju": 1, "beku": true },
+      "zoom": { "x": 0.5, "y": 0.62, "s": 1.35, "mulai": 0, "lama": 0.6 },
+      "jeda": { "hitung": 3 }
+    },
+    {
+      "t": 10.4,
+      "teks": "Kamu bener *nggak*?",
+      "sambung": true,
+      "rekaman": { "patok": "kuis-jawab", "dari": -0.2, "laju": 1 },
+      "zoom": { "x": 0.5, "y": 0.62, "s": 1.35, "mulai": 0, "lama": 0.01 }
+    },
+    {
+      "t": 14.0,
+      "teks": "Tiap stiker, *satu catatan*.",
+      "rekaman": { "patok": "stiker", "dari": 2.5, "laju": 3.4 }
+    },
+    {
+      "t": 17.4,
+      "teks": "Lembar fotonya *ditarik satu-satu*.",
+      "rekaman": { "patok": "foto", "dari": 1.0, "laju": 3.5 }
+    },
+    {
+      "t": 21.0,
+      "teks": "Halaman terakhirnya *suratmu*.",
+      "rekaman": { "patok": "amplop", "dari": -1.5, "laju": 1.6 }
+    },
+    {
+      "t": 25.0,
+      "teks": "Kirimnya lewat *kode QR*, bentuknya kamu pilih."
+    }
+  ],
+  "qr": {
+    "t": 25.0,
+    "tautan": "https://foreverse.id/tema/kalender-kita?ref=video",
+    "tampil": "foreverse.id/tema/kalender-kita"
+  },
+  "tutup": 28.2,
+  "selesai": 31.4,
+  "musik": { "lagu": "arcade" },
+  "tanpaTeks": []
+}
