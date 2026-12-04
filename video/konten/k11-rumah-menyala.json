@@ -1,0 +1,42 @@
+{
+  "id": "k11-rumah-menyala",
+  "tema": "rumah-menyala",
+  "slogan": "Surat digital yang bisa dimainkan.",
+  "adegan": [
+    {
+      "t": 0,
+      "teks": "Rumahnya masih gelap. *Dia yang nyalain*.",
+      "rekaman": { "patok": "pintu", "dari": 0.5, "laju": 1.2 }
+    },
+    {
+      "t": 4.0,
+      "rekaman": { "patok": "lampu", "dari": -0.2, "laju": 1.2 },
+      "zoom": { "x": 0.5, "y": 0.42, "s": 1.18, "mulai": 0, "lama": 0.8 }
+    },
+    {
+      "t": 9.0,
+      "rekaman": { "patok": "lampu", "dari": 6.6, "laju": 1 }
+    },
+    {
+      "t": 11.2,
+      "rekaman": { "patok": "perapian", "dari": 0.5, "laju": 2.2 }
+    },
+    {
+      "t": 14.4,
+      "rekaman": { "patok": "kereta-rusa", "dari": 0, "laju": 1.8 }
+    },
+    {
+      "t": 16.8,
+      "rekaman": { "patok": "kado", "dari": 0, "laju": 1.8 }
+    },
+    {
+      "t": 19.8,
+      "rekaman": { "patok": "bintang", "dari": -1.6, "laju": 1 },
+      "zoom": { "x": 0.5, "y": 0.3, "s": 1.2, "mulai": 2.0, "lama": 1.2 }
+    }
+  ],
+  "tutup": 23.4,
+  "selesai": 26.6,
+  "musik": { "tema": true },
+  "tanpaTeks": []
+}

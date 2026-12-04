@@ -77,10 +77,12 @@ function susunTeks(teks){
 window.siapkan = async (konten, qrData) => {
   K = konten;
   $("#slogan").textContent = K.slogan;
-  $("#qr .alamat").textContent = K.qr.tampil;
-  const g = new Image(); g.src = qrData; await g.decode();
-  $("#qr canvas").getContext("2d").drawImage(g, 0, 0);
-  kata = K.adegan.map(a => susunTeks(a.teks));
+  if (K.qr){
+    $("#qr .alamat").textContent = K.qr.tampil;
+    const g = new Image(); g.src = qrData; await g.decode();
+    $("#qr canvas").getContext("2d").drawImage(g, 0, 0);
+  }
+  kata = K.adegan.map(a => susunTeks(a.teks || ""));
   await document.fonts.ready;
 };
 
@@ -125,7 +127,7 @@ window.gambar = async (t, frame) => {
 
   /* kode QR hati */
   /* QR tetap di bawah penutup sampai penutup menutup penuh, supaya layar tema tidak muncul lagi di sela */
-  const q = K.qr, tq = t >= q.t && t < K.tutup + .6;
+  const q = K.qr, tq = !!q && t >= q.t && t < K.tutup + .6;
   $("#qr").style.display = tq ? "block" : "none";
   if (tq){ const p = keluar((t - q.t) / .5); const kartu = $("#qr .kartu");
     kartu.style.opacity = p; kartu.style.transform = `translateY(${(1 - p) * 120}px) scale(${.9 + .1 * p}) rotate(${(1 - p) * -4}deg)`;

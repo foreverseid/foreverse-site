@@ -3025,13 +3025,15 @@ await uji("Isian pembeli sepanjang batas tidak terpotong atau membuat tema buntu
     harus(/\.surat\{[^}]*max-height:100%;overflow-y:auto/.test(await readFile(f, "utf8")), f + ": surat panjang bisa digulir di layar mendatar");
   harus((await readFile("rekam/varian.mjs", "utf8")).includes("rapikanIsi"), "data uji pembeli dibuat lewat aturan API yang sama");
 });
-await uji("Video konten: musik latar ada dan tidak sama dengan video sebelumnya", async () => {
+await uji("Video konten: musik latar ada (lagu video atau musik asli tema) dan tidak sama dengan video sebelumnya", async () => {
   const W = {}; new Function("window", await readFile("video/lagu.js", "utf8"))(W);
   const daftar = (await readdir("video/konten")).filter(f => f.endsWith(".json")).sort();
   let lalu = null;
   for (const f of daftar){
-    const k = JSON.parse(await readFile("video/konten/" + f, "utf8")), lagu = k.lagu || (k.musik && k.musik.lagu);
-    harus(W.FvLagu.daftar[lagu], f + ": lagu tidak dikenal: " + lagu);
+    const k = JSON.parse(await readFile("video/konten/" + f, "utf8"));
+    /* gaya F: musik.tema = kotak musik asli tema itu sendiri, jadi "lagunya" = nama temanya */
+    const lagu = k.musik && k.musik.tema ? "tema:" + k.tema : k.lagu || (k.musik && k.musik.lagu);
+    harus(k.musik && k.musik.tema || W.FvLagu.daftar[lagu], f + ": lagu tidak dikenal: " + lagu);
     harus(lagu !== lalu, f + ": lagunya sama dengan video sebelumnya (" + lagu + ")");
     lalu = lagu;
   }
