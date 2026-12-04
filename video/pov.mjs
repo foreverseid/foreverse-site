@@ -7,7 +7,10 @@
      SAMPEL=0,3,12 node video/pov.mjs …                  → hanya lembar frame di detik-detik itu
      SUARA_SAJA=1 node video/pov.mjs …                   → gambar tetap, hanya suara dicampur ulang
    Berkas konten: tema, tanpaTeks? [kata terlarang, dibaca OCR], adegan [{t, teks, rekaman{patok, dari, laju, beku?}, zoom?, kocok?, bunyiTema?, jeda?, sambung?}], qr {t, tautan, tampil},
-   tutup, selesai, slogan, musik {lagu, volume?}. Adegan QR tidak punya "rekaman".
+   tutup, selesai, slogan, musik {lagu, volume?} atau musik {tema: true}. Adegan QR tidak punya "rekaman"; tanpa "qr" berarti tanpa adegan QR.
+   musik.tema (gaya F, main tanpa kata): tanpa lagu dari video/lagu.js; tiap adegan memakai bunyi asli tema
+   (kotak musik + bunyi sentuhan). Adegan berlaju ≤1,2× dipercepat seperti gambarnya; adegan lebih cepat
+   memakai bunyi tema dari titik yang sama dengan laju normal, disambung dengan pudar pendek.
    Gaya D (tebak): adegan dengan "jeda": {"hitung": 3} + rekaman.beku = true → gambar berhenti di satu frame
    rekaman, hitung mundur 3-2-1 tampil, bunyi detak tiap angka; penonton menjawab di komentar. */
 import { chromium } from "playwright";
@@ -62,8 +65,8 @@ const srv = await new Promise(ok => { const s = createServer(async (q, r) => {
     r.end(await readFile(p)); } catch { r.writeHead(404); r.end(); } }).listen(0, () => ok(s)); });
 const asal = `http://localhost:${srv.address().port}`;
 const browser = await chromium.launch();
-const qrData = await qrHati(browser, AKAR, K.qr.tautan);
-await writeFile(join(KERJA, "qr.png"), Buffer.from(qrData.split(",")[1], "base64"));
+const qrData = K.qr ? await qrHati(browser, AKAR, K.qr.tautan) : null;
+if (qrData) await writeFile(join(KERJA, "qr.png"), Buffer.from(qrData.split(",")[1], "base64"));
 
 const page = await browser.newPage({ viewport:{ width:1080, height:1920 }, deviceScaleFactor:1 });
 await page.goto(asal + "/video/pov.html", { waitUntil:"networkidle" });
@@ -104,7 +107,7 @@ if (!process.env.SUARA_SAJA){
   await rename(sementara, bisu);
 }
 const musik = join(KERJA, "musik.wav");
-await renderLagu(browser, K.musik.lagu, K.selesai, musik);
+if (!K.musik.tema) await renderLagu(browser, K.musik.lagu, K.selesai, musik);
 await browser.close(); srv.close();
 
 /* 3. suara: "wus" tiap pergantian adegan, nada penutup, bunyi asli tema di adegan berlaju normal */
@@ -116,19 +119,23 @@ await writeFile(join(KERJA, "kejadian.json"), JSON.stringify(kejadian));
 const bunyi = join(KERJA, "bunyi.wav");
 execFileSync("python3", [join(AKAR, "video/bunyi.py"), join(KERJA, "kejadian.json"), bunyi, String(K.selesai)]);
 
-const masuk = ["-i", bunyi, "-i", musik], saring = [], campur = ["[b]", "[m]"];
-saring.push(`[1]aresample=44100,pan=stereo|c0=c0|c1=c0[b]`,
-  `[2]volume=${K.musik.volume ?? .3},afade=t=in:d=1,apad[m]`);
-let n = 3;
+const masuk = ["-i", bunyi], saring = [`[1]aresample=44100,pan=stereo|c0=c0|c1=c0[b]`], campur = ["[b]"];
+if (!K.musik.tema){
+  masuk.push("-i", musik); campur.push("[m]");
+  saring.push(`[2]volume=${K.musik.volume ?? .3},afade=t=in:d=1,apad[m]`);
+}
+let n = masuk.length / 2 + 1;
 for (const a of K.adegan){
   const laju = a.rekaman && (a.rekaman.laju || 1);
-  if (!a.rekaman || a.rekaman.beku || !(a.bunyiTema ?? laju <= 1.2)) continue;
-  const mulai = a.rekaman.dari - suaraTema.mulai, tunda = Math.max(0, -mulai) / laju, lama = a.akhir - a.t - tunda;
+  if (!a.rekaman || a.rekaman.beku || !(a.bunyiTema ?? (laju <= 1.2 || K.musik.tema))) continue;
+  const ikut = laju <= 1.2 || a.bunyiTema ? laju : 1;               // laju bunyi: ikut gambar, atau normal di adegan cepat (musik.tema)
+  const pudar = K.musik.tema ? .25 : .12;
+  const mulai = a.rekaman.dari - suaraTema.mulai, tunda = Math.max(0, -mulai) / ikut, lama = a.akhir - a.t - tunda;
   if (lama <= .2) continue;
   const ms = Math.round((a.t + tunda) * 1000);
   masuk.push("-i", join(AKAR, "rekaman", suaraTema.berkas));
-  saring.push(`[${n}]atrim=${Math.max(0, mulai).toFixed(3)}:${(Math.max(0, mulai) + lama * laju).toFixed(3)},asetpts=PTS-STARTPTS,` +
-    `${laju !== 1 ? `atempo=${laju},` : ""}aresample=44100,afade=t=in:d=0.05,afade=t=out:st=${(lama - .12).toFixed(3)}:d=0.12,volume=1.25,adelay=${ms}|${ms},apad[t${n}]`);
+  saring.push(`[${n}]atrim=${Math.max(0, mulai).toFixed(3)}:${(Math.max(0, mulai) + lama * ikut).toFixed(3)},asetpts=PTS-STARTPTS,` +
+    `${ikut !== 1 ? `atempo=${ikut},` : ""}aresample=44100,afade=t=in:d=${K.musik.tema && n > 2 ? pudar : .05},afade=t=out:st=${(lama - pudar).toFixed(3)}:d=${pudar},volume=1.25,adelay=${ms}|${ms},apad[t${n}]`);
   campur.push(`[t${n}]`); n++;
 }
 saring.push(`${campur.join("")}amix=inputs=${campur.length}:normalize=0,afade=t=out:st=${(K.selesai - .6).toFixed(2)}:d=0.6,atrim=0:${K.selesai}[c]`);

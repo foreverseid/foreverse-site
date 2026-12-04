@@ -26,7 +26,7 @@ Tujuannya: tiap video terasa dari merek yang sama, bentuknya bervariasi, dan pen
 | C | Kado dunia nyata | QR hati dicetak, diselipkan di buket, dipindai kamera | tidak | Morfhi mencetak dan merekam tangannya (tanpa wajah); tampilan di kamera harus asli |
 | D | Tebak / pilih akhirnya | video berhenti, penonton memilih di komentar | tidak | `video/pov.mjs` dengan adegan `jeda` (sudah ada, K08) |
 | E | Foto geser | 5–7 slide | tidak | templat slide |
-| F | Main tanpa kata | gerakan close-up yang memuaskan + bunyi asli tema | tidak | rekaman dengan `SUARA=1` |
+| F | Main tanpa kata | gerakan close-up yang memuaskan + bunyi asli tema | tidak | `video/pov.mjs` dengan `musik.tema` (sudah ada, K11) |
 | G | Narasi sahabat | label, judul, bingkai HP, suara Achernar | ya | `video/susun.mjs` (sudah ada) |
 | H | Sebelum vs sesudah | layar belah: chat panjang vs surat dimainkan | tidak | templat belah |
 | I | Mini drama dua suara | Amira & Adriel bersambung | ya | suara kedua di AI Studio (belum dicoba) |
@@ -148,6 +148,8 @@ Perintah gaya B (POV):
 4. `node video/pov.mjs video/konten/<id>.json` → `rekaman/video/<id>.mp4` + sampul (`SUARA_SAJA=1` untuk mencampur ulang suara). Bunyi asli tema hanya di adegan berlaju ≤1,2×.
 
 Gaya D (tebak / pilih akhirnya) memakai penyusun yang sama (`video/pov.mjs`): adegan jeda diberi `"jeda": {"hitung": 3}` dan `rekaman.beku: true` (gambar berhenti di satu frame, hitung mundur 3-2-1 di bawah pilihan jawaban, detak tiap angka). Adegan sesudahnya yang meneruskan gambar diberi `"sambung": true`. Momen pertanyaan dipatok ke tanda di skrip rekam (mis. `kuis`, `kuis-jawab` di Kalender Meja Kita). Tanpa awalan `POV:`. Contoh: `video/konten/k08-kalender-tebak.json`.
+
+Gaya F (main tanpa kata) juga lewat `video/pov.mjs`: hanya adegan pertama yang punya `teks` (hook), adegan lain tanpa teks, tanpa `qr`, dan `"musik": {"tema": true}`. Bunyinya kotak musik + bunyi sentuhan asli tema (rekaman `SUARA=1`), tanpa lagu dari `video/lagu.js`, supaya tidak bertabrakan dengan melodi tema. Adegan berlaju ≤1,2× bunyinya ikut dipercepat; adegan lebih cepat memakai bunyi dari titik yang sama dengan laju normal, disambung pudar 0,25 s. Contoh: `video/konten/k11-rumah-menyala.json`.
 
 ## 9. Periksa sebelum dikirim
 
