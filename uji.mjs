@@ -3113,6 +3113,10 @@ await uji("K3: penutup tema memasang panel kartu lewat fvBalas; formulir punya k
   harus((h.match(/kartu: \$\("kartuKalimat"\)\.value\.trim\(\)/g) || []).length === 2, "dikirim ke server & ke pratinjau");
 });
 
+await uji("Folder .git dan alat kerja tidak ikut terunggah sebagai aset publik (build gagal + repo terbuka, 4 Des)", async () => {
+  const a = (await readFile(".assetsignore", "utf8")).split("\n").map(x => x.trim());
+  for (const x of [".git", ".gitignore", "node_modules", "_maks"]) harus(a.includes(x), ".assetsignore memuat " + x);
+});
 /* ═══════════ hasil ═══════════ */
 console.log("\n" + "─".repeat(58));
 console.log(gagal === 0

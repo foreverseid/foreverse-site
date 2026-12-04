@@ -11,3 +11,7 @@ rekam/
 rekaman/
 video/
 AGENTS.md
+.git
+.gitignore
+node_modules
+_maks
