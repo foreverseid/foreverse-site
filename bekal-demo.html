@@ -132,18 +132,29 @@ body{background:repeating-linear-gradient(0deg,rgba(255,255,255,.55) 0 18px,tran
 .judul{color:var(--tinta);text-shadow:0 1px 0 rgba(255,255,255,.7)}.judul small{color:var(--pink2)}
 .label-k{color:var(--mint2)}
 .ket-k{font:700 calc(var(--u)*4.8) var(--tangan);color:var(--pink2);text-align:center;text-shadow:0 1px 0 #fff}
+/* cahaya siang dari atas + bayangan halus di tepi taplak */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(90% 55% at 50% 0%,rgba(255,255,255,.5),transparent 70%),radial-gradient(140% 100% at 50% 50%,transparent 60%,rgba(36,52,62,.14))}
 /* kotak bekal */
-.bento{position:relative;width:calc(var(--u)*82);height:calc(var(--u)*58);flex:none;perspective:900px}
+.bento{position:relative;width:calc(var(--u)*82);height:calc(var(--u)*58);flex:none;perspective:900px;margin:calc(var(--u)*3) 0 calc(var(--u)*7)}
+.bento::before{content:"";position:absolute;left:calc(var(--u)*-3.4);right:calc(var(--u)*-3);top:calc(var(--u)*-2.6);bottom:calc(var(--u)*-6.4);z-index:-1;border-radius:calc(var(--u)*1.6);transform:rotate(-3.5deg);background:repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0 calc(var(--u)*2.2),transparent calc(var(--u)*2.2) calc(var(--u)*4.4)),repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 calc(var(--u)*2.2),transparent calc(var(--u)*2.2) calc(var(--u)*4.4)),#F2A0B2;box-shadow:0 6px 14px rgba(40,70,90,.18)}
+.bento::after{content:"";position:absolute;left:12%;right:6%;bottom:calc(var(--u)*-6.2);height:calc(var(--u)*3);z-index:7;transform:rotate(-2deg);pointer-events:none;background:linear-gradient(180deg,#D9B98A 0 38%,transparent 38% 62%,#C9A574 62%);border-radius:99px 3px 3px 99px;filter:drop-shadow(0 3px 3px rgba(40,70,90,.25))}
 .bento .wadah{position:absolute;inset:0;border-radius:calc(var(--u)*5);background:#FFFDF8;box-shadow:inset 0 0 0 calc(var(--u)*2.2) var(--mint),0 10px 22px rgba(40,70,90,.25);display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:calc(var(--u)*1.6);padding:calc(var(--u)*3.6)}
 .sekat{position:relative;border-radius:calc(var(--u)*2.4);background:#F5EFE3;display:grid;place-items:center;overflow:visible}
 .sekat.nasi{grid-row:1/3;background:#FFFFFF;box-shadow:inset 0 0 0 2px #EEE}
+/* sekat daun plastik bergerigi di antara lauk */
+.sekat:not(.nasi)::before{content:"";position:absolute;left:8%;right:8%;bottom:calc(var(--u)*-1.6);height:calc(var(--u)*2.4);background:linear-gradient(135deg,#7DBB5A 50%,transparent 50%) 0 0/calc(var(--u)*2.4) 100%,linear-gradient(225deg,#7DBB5A 50%,transparent 50%) 0 0/calc(var(--u)*2.4) 100%;z-index:1}
+.sekat:last-child::before{display:none}
 .nasi .muka{width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#FFF 0 60%,#F2F2F2 61%);position:relative}
 .nasi .muka::before{content:"";position:absolute;left:8%;right:8%;bottom:6%;height:36%;background:#1F3A2E;border-radius:0 0 50% 50%/0 0 100% 100%}
 .nasi .muka::after{content:"";position:absolute;left:26%;top:34%;width:12%;height:12%;border-radius:50%;background:#2B2B2B;box-shadow:calc(var(--u)*8) 0 0 #2B2B2B,calc(var(--u)*-1) calc(var(--u)*4) 0 calc(var(--u)*.6) #F7B6C4,calc(var(--u)*9) calc(var(--u)*4) 0 calc(var(--u)*.6) #F7B6C4}
-.telur{width:76%;height:44%;border-radius:calc(var(--u)*2);background:repeating-linear-gradient(90deg,#F7D25A 0 calc(var(--u)*6),#F0C040 calc(var(--u)*6) calc(var(--u)*7))}
-.sosis{width:70%;height:56%;background:radial-gradient(ellipse at 30% 40%,#F26B5B 0 26%,transparent 27%),radial-gradient(ellipse at 70% 60%,#F26B5B 0 26%,transparent 27%),radial-gradient(circle at 50% 50%,#7DBB5A 0 18%,transparent 19%)}
-.tutup-b{position:absolute;inset:0;border-radius:calc(var(--u)*5);background:linear-gradient(135deg,#9ED9C8,var(--mint) 60%);box-shadow:0 10px 22px rgba(40,70,90,.25);transform-origin:50% 0;transition:transform .9s cubic-bezier(.4,.1,.3,1),opacity .9s;z-index:5;display:grid;place-items:center}
-.tutup-b::before{content:"";width:40%;height:16%;border-radius:99px;background:rgba(255,255,255,.4)}
+.telur{width:78%;height:46%;border-radius:calc(var(--u)*2.4);background:radial-gradient(60% 40% at 50% 20%,rgba(255,255,255,.35),transparent),repeating-linear-gradient(90deg,#F7D25A 0 calc(var(--u)*5.2),#E6B536 calc(var(--u)*5.2) calc(var(--u)*5.8),#F9DC70 calc(var(--u)*5.8) calc(var(--u)*7));box-shadow:inset 0 calc(var(--u)*-1) 0 #E3AE33,0 2px 3px rgba(0,0,0,.08)}
+/* dua sosis berkerat, brokoli, tomat ceri */
+.sosis{position:relative;width:80%;height:66%;background:radial-gradient(circle at 16% 76%,#7DBB5A 0 10%,transparent 11%),radial-gradient(circle at 27% 70%,#5E9C40 0 10%,transparent 11%),radial-gradient(circle at 20% 60%,#8CC766 0 9%,transparent 10%),linear-gradient(#5E8A3A,#5E8A3A) 21% 92%/5% 18% no-repeat,radial-gradient(circle at 86% 20%,#F0604C 0 11%,transparent 12%)}
+.sosis::before,.sosis::after{content:"";position:absolute;height:28%;border-radius:99px;background:repeating-linear-gradient(110deg,#E85C4E 0 calc(var(--u)*2.4),#C4443A calc(var(--u)*2.4) calc(var(--u)*2.9));box-shadow:inset 0 calc(var(--u)*-.8) 0 rgba(0,0,0,.12)}
+.sosis::before{left:6%;top:14%;width:58%;transform:rotate(-8deg)}.sosis::after{right:2%;top:50%;width:56%;transform:rotate(10deg)}
+.tutup-b{position:absolute;inset:0;border-radius:calc(var(--u)*5);background:radial-gradient(circle,rgba(255,255,255,.22) 0 calc(var(--u)*.7),transparent calc(var(--u)*.8)) 0 0/calc(var(--u)*6) calc(var(--u)*6),linear-gradient(135deg,#9ED9C8,var(--mint) 60%);box-shadow:inset 0 0 0 calc(var(--u)*1.2) rgba(255,255,255,.35),inset 0 calc(var(--u)*-1.6) 0 rgba(0,0,0,.08),0 10px 22px rgba(40,70,90,.25);transform-origin:50% 0;transition:transform .9s cubic-bezier(.4,.1,.3,1),opacity .9s;z-index:5;display:grid;place-items:center}
+.tutup-b::before{content:"";width:40%;height:16%;border-radius:99px;background:rgba(255,255,255,.45);box-shadow:inset 0 -2px 0 rgba(0,0,0,.06)}
+.tutup-b::after{content:"";position:absolute;left:66%;top:-1.5%;bottom:-1.5%;width:calc(var(--u)*4.4);border-radius:calc(var(--u)*.8);background:linear-gradient(90deg,#E58FA3,#F4A6B8 45%,#E58FA3);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .bento.buka .tutup-b{transform:translateY(-70%) rotateX(70deg);opacity:0;pointer-events:none}
 .kancing{position:absolute;top:44%;width:calc(var(--u)*7);height:calc(var(--u)*10);border:0;border-radius:calc(var(--u)*1.4);background:var(--pink);cursor:pointer;z-index:6;transition:transform .3s;box-shadow:0 2px 4px rgba(0,0,0,.2)}
 .kancing.l{left:calc(var(--u)*-3)}.kancing.r{right:calc(var(--u)*-3)}
@@ -168,7 +179,7 @@ body{background:repeating-linear-gradient(0deg,rgba(255,255,255,.55) 0 18px,tran
 .lapis::after{content:"";position:absolute;left:0;bottom:0;width:calc(var(--u)*10);height:calc(var(--u)*10);background:linear-gradient(45deg,#fff 50%,rgba(0,0,0,.12) 50%);border-radius:0 calc(var(--u)*1) 0 calc(var(--u)*3)}
 .st.bebas .lapis{transform:translate(40%,-30%) rotate(30deg);opacity:0;pointer-events:none}
 /* tutup kotak dibalik: surat */
-.tutup2{position:relative;width:calc(var(--u)*60);height:calc(var(--u)*40);border:0;cursor:pointer;flex:none;border-radius:calc(var(--u)*5);background:linear-gradient(135deg,#9ED9C8,var(--mint) 60%);box-shadow:0 10px 22px rgba(40,70,90,.25);transition:transform .8s}
+.tutup2{position:relative;width:calc(var(--u)*60);height:calc(var(--u)*40);border:0;cursor:pointer;flex:none;border-radius:calc(var(--u)*5);background:radial-gradient(circle,rgba(255,255,255,.22) 0 calc(var(--u)*.7),transparent calc(var(--u)*.8)) 0 0/calc(var(--u)*6) calc(var(--u)*6),linear-gradient(135deg,#9ED9C8,var(--mint) 60%);box-shadow:inset 0 0 0 calc(var(--u)*1.2) rgba(255,255,255,.35),0 10px 22px rgba(40,70,90,.25);transition:transform .8s}
 .tutup2::before{content:"balik ↻";position:absolute;inset:0;display:grid;place-items:center;font:700 calc(var(--u)*5) var(--tangan);color:#fff}
 .tutup2.ajak{animation:ajakTs 1.3s infinite}
 .tutup2.balik{transform:rotateY(180deg)}
