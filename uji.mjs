@@ -2949,7 +2949,7 @@ await uji("A3 kotak surat tidak pernah melompat ke paling bawah; adegan baru mul
     const h = await readFile(f, "utf8");
     const lompat = (h.match(/\b(\w+)\.scrollTop\s*=\s*\1\.scrollHeight/g) || []).filter(x => !/^ns\./.test(x));
     harus(!lompat.length, f + ": masih melompat ke bawah: " + lompat[0]);
-    harus(h.includes("tema-dasar.js?v=11"), f + ": memuat tema-dasar.js versi terbaru");
+    harus(h.includes("tema-dasar.js?v=12"), f + ": memuat tema-dasar.js versi terbaru");
   }
 });
 await uji("A4 ukuran ponsel contoh tidak ikut bilah alamat peramban", async () => {
@@ -3126,9 +3126,10 @@ await uji("Folder .git dan alat kerja tidak ikut terunggah sebagai aset publik (
   const g = (await readFile(".gitignore", "utf8")).split("\n").map(x => x.trim());
   for (const x of [".dev.vars*", ".env*", ".wrangler/"]) harus(g.includes(x), ".gitignore memuat " + x);
 });
-await uji("Penutup di layar mendatar: panel balasan bisa digulir, tidak terpotong di atas (PERIKSA 900x450, 4 Des)", async () => {
+await uji("Penutup di HP tegak dan layar mendatar: panel balasan bisa digulir, tidak terpotong (PERIKSA 900x450 + 390x800, 4 Des)", async () => {
   const d = await readFile("tema-dasar.js", "utf8");
-  harus(/min-aspect-ratio:1\/1\)\{\.sc:has\(\.akhir\.tampil\),\.sc:has\(\.balas\.tampil\)\{overflow-y:auto/.test(d), "aturan gulir penutup ada di tema-dasar.js (juga tema tanpa .akhir)");
+  harus(/'\.sc:has\(\.akhir\.tampil\),\.sc:has\(\.balas\.tampil\)\{overflow-y:auto/.test(d), "aturan gulir penutup ada di tema-dasar.js (juga tema tanpa .akhir)");
+  harus(!/@media[^']*\{\.sc:has\(\.akhir/.test(d), "berlaku juga di HP tegak, bukan hanya layar mendatar (PERIKSA 390x800, 4 Des)");
   for (const f of ["loker-terakhir.html", "loker-terakhir-demo.html"]) harus((await readFile(f, "utf8")).includes(".akhir{width:min(64vw,calc(var(--u)*110));margin:auto 0}"), "Loker Terakhir: penutup mendatar mulai dari atas kalau tidak muat");
   harus(d.includes("justify-content:safe center") && d.includes("align-items:safe center"), "isi mulai dari atas kalau tidak muat");
 });

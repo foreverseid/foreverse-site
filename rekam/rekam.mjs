@@ -276,6 +276,20 @@ async function rekam(tema, ukur = false){
         else if (besar && r.top < -20 && cs.position !== "fixed") window.__gulir.push(nama(e) + " muncul " + Math.round(-r.top) + "px di atas layar (halaman tergulir " + Math.round(scrollY) + ")");
       }
       lalu = kini;
+      /* penutup: panel balasan tidak boleh keluar dari adegannya kalau adegan itu tidak bisa digulir */
+      for (const pn of document.querySelectorAll(".akhir.tampil, .balas.tampil")){
+        const sc = pn.closest(".sc"); if (!sc) continue;
+        const cs = getComputedStyle(sc), rs = sc.getBoundingClientRect(), rp = pn.getBoundingClientRect();
+        if (pn.getAnimations().some(x => x.playState === "running")) continue;   // masih beranimasi muncul
+        if (/(auto|scroll)/.test(cs.overflowY)){
+          /* bisa digulir: bagian atasnya harus tetap terjangkau (tidak terpotong di atas saat scrollTop 0) */
+          let atas = Infinity; for (const k of sc.children){ const r = k.getBoundingClientRect(); if (r.height) atas = Math.min(atas, r.top); }
+          if (sc.scrollTop < 2 && atas < rs.top - 4) window.__gulir.push("isi penutup terpotong " + Math.round(rs.top - atas) + "px di atas adegan yang bisa digulir");
+          continue;
+        }
+        const luar = Math.max(rs.top - rp.top, rp.bottom - rs.bottom, rp.bottom - innerHeight);
+        if (luar > 4) window.__gulir.push("panel balasan keluar " + Math.round(luar) + "px dari adegan yang tidak bisa digulir");
+      }
       /* teks pembeli: tidak boleh tampil "undefined"/"NaN"/"null", tidak boleh membuat
          halaman bergeser ke samping, dan ujung teksnya ("titikakhir") tidak boleh terpotong */
       if (!document.body) return;
