@@ -108,7 +108,9 @@ img{-webkit-user-drag:none;pointer-events:none}
 
 /* Palet: dapur hangat, mangkuk porselen bergaris merah, kuah kuning, kayu.
    Beda dari 36,5 (sage, biru, putih) dan Paket Titipan (kardus, lakban, label oranye). */
-body{background:linear-gradient(180deg,#F7E9D7,#EBD3B8)}
+body{background:radial-gradient(60% 38% at 18% 0%,rgba(255,249,234,.95),transparent 70%),linear-gradient(180deg,#F7E9D7,#EBD3B8)}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:40vh;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(90,55,25,.1) 118px 120px),linear-gradient(180deg,#F4E2C8 0 9px,#C99B6C 9px,#B8875A);box-shadow:0 -1px 0 rgba(120,80,40,.18)}
+@media (min-aspect-ratio:1/1){body::after{height:30vh}}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background:linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px) 0 0/48px 48px}
 .judul{color:var(--tinta)}.judul small{color:var(--merah)}
 .label-k{color:var(--merah)}

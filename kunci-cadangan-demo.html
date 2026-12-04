@@ -128,7 +128,10 @@ img{-webkit-user-drag:none;pointer-events:none}
 
 /* Palet: dinding krem, kayu, kuningan, hijau zaitun.
    Beda dari Stasiun Terakhir (senja jingga, ungu, marun) dan Pesawat Kertas (atap pagi, beton, biru laut). */
-body{background:linear-gradient(180deg,#F3EBDD,#E6DAC5)}
+body{background:radial-gradient(55% 35% at 80% 0%,rgba(255,253,240,.9),transparent 70%),linear-gradient(180deg,#F3EBDD,#E6DAC5)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.6;background:radial-gradient(circle,rgba(110,123,58,.16) 1.6px,transparent 2.2px) 0 0/30px 30px}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:30vh;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 92px,rgba(82,92,42,.14) 92px 94px),linear-gradient(180deg,#FFFDF6 0 6px,#BDB394 6px 9px,#D9CFB5 9px,#CFC3A6)}
+@media (min-aspect-ratio:1/1){body::after{height:24vh}}
 .judul{color:var(--tinta)}.judul small{color:var(--zaitun)}
 .label-k{color:var(--zaitun)}
 .ket-k{font:700 calc(var(--u)*4.8) var(--tangan);color:var(--zaitun);text-align:center}
