@@ -24,7 +24,11 @@ var W = window, D = document;
 
 /* ── 1 · layar ── */
 var gaya = D.createElement('style');
-gaya.textContent = 'html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}';
+/* Layar mendatar: panel balasan di penutup bisa lebih tinggi dari layar. Adegan
+   penutupnya dibuat bisa digulir dan isinya mulai dari atas kalau tidak muat
+   ("safe center": tetap di tengah kalau muat). Temuan PERIKSA 900x450, 4 Des. */
+gaya.textContent = 'html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}'
+  + '@media (min-aspect-ratio:1/1){.sc:has(.akhir.tampil){overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;justify-content:safe center;align-items:safe center}}';
 (D.head || D.documentElement).appendChild(gaya);
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(function(n){
   D.addEventListener(n, function(e){ e.preventDefault(); }, { passive: false });

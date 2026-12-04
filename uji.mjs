@@ -2944,7 +2944,7 @@ await uji("A3 kotak surat tidak pernah melompat ke paling bawah; adegan baru mul
     const h = await readFile(f, "utf8");
     const lompat = (h.match(/\b(\w+)\.scrollTop\s*=\s*\1\.scrollHeight/g) || []).filter(x => !/^ns\./.test(x));
     harus(!lompat.length, f + ": masih melompat ke bawah: " + lompat[0]);
-    harus(h.includes("tema-dasar.js?v=8"), f + ": memuat tema-dasar.js versi terbaru");
+    harus(h.includes("tema-dasar.js?v=9"), f + ": memuat tema-dasar.js versi terbaru");
   }
 });
 await uji("A4 ukuran ponsel contoh tidak ikut bilah alamat peramban", async () => {
@@ -3116,6 +3116,11 @@ await uji("K3: penutup tema memasang panel kartu lewat fvBalas; formulir punya k
 await uji("Folder .git dan alat kerja tidak ikut terunggah sebagai aset publik (build gagal + repo terbuka, 4 Des)", async () => {
   const a = (await readFile(".assetsignore", "utf8")).split("\n").map(x => x.trim());
   for (const x of [".git", ".gitignore", "node_modules", "_maks"]) harus(a.includes(x), ".assetsignore memuat " + x);
+});
+await uji("Penutup di layar mendatar: panel balasan bisa digulir, tidak terpotong di atas (PERIKSA 900x450, 4 Des)", async () => {
+  const d = await readFile("tema-dasar.js", "utf8");
+  harus(/min-aspect-ratio:1\/1\)\{\.sc:has\(\.akhir\.tampil\)\{overflow-y:auto/.test(d), "aturan gulir penutup ada di tema-dasar.js");
+  harus(d.includes("justify-content:safe center") && d.includes("align-items:safe center"), "isi mulai dari atas kalau tidak muat");
 });
 /* ═══════════ hasil ═══════════ */
 console.log("\n" + "─".repeat(58));
