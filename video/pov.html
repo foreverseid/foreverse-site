@@ -24,6 +24,11 @@
   #teks em{ font-style:normal; color:var(--coral); white-space:nowrap; }
   #teks .pov{ color:var(--blush); font-weight:800; }
 
+  /* hitung mundur gaya D (tebak): gambar berhenti, angka 3-2-1 di lingkaran */
+  #jeda{ position:absolute; left:455px; top:1480px; width:170px; height:170px; display:none; z-index:15; }
+  #jeda svg{ position:absolute; inset:0; transform:rotate(-90deg); }
+  #jeda b{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font:600 92px/1 Fraunces; color:var(--cream); }
+
   /* kode QR hati */
   #qr{ display:none; z-index:20; }
   #qr .kartu{ position:absolute; left:190px; top:520px; width:700px; height:780px; border-radius:48px; background:var(--cream);
@@ -41,6 +46,7 @@
 <body>
 <div id="layar"><img id="rek" alt=""></div>
 <div id="teks"></div>
+<div id="jeda"><svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="76" fill="rgba(22,22,26,.55)" stroke="rgba(251,250,247,.18)" stroke-width="10"/><circle id="jedaCincin" cx="85" cy="85" r="76" fill="none" stroke="#E8734A" stroke-width="10" stroke-linecap="round" stroke-dasharray="477.5" stroke-dashoffset="0"/></svg><b id="jedaAngka"></b></div>
 <div class="penuh" id="qr"><div class="kartu"><canvas width="1080" height="1080"></canvas><div class="alamat"></div></div></div>
 <div class="penuh" id="tutup"><img src="/foreverse-logo.png" alt=""><div id="merek">foreverse</div><div id="slogan"></div><div id="web">foreverse.id</div></div>
 <script>
@@ -90,7 +96,7 @@ window.gambar = async (t, frame) => {
     x = jepit((443 - S * 1080 * z.x) * p, 886 - S * 1080, 0); y = jepit((787 - S * 1920 * z.y) * p, 1575 - S * 1920, 0); s = S; }
   img.style.transform = `translate(${x}px,${y}px) scale(${s})`;
   const kocok = A.kocok != null ? Math.max(0, 1 - Math.abs(u - A.kocok) / .45) : 0;
-  const masuk = i ? keluar(u / .35) : 1;
+  const masuk = i && !A.sambung && !A.jeda ? keluar(u / .35) : 1;   // jeda dan adegan "sambung" meneruskan gambar sebelumnya
   $("#layar").style.transform = `translateY(${(1 - masuk) * 60}px) translateX(${Math.sin(u * 55) * 18 * kocok}px) rotate(${Math.sin(u * 47) * 1.4 * kocok}deg)`;
   $("#layar").style.opacity = .55 + .45 * masuk;
 
@@ -103,6 +109,19 @@ window.gambar = async (t, frame) => {
   });
   const tekan = A.kocok != null ? Math.max(0, 1 - Math.abs(u - A.kocok) / .3) : 0;
   w.style.transform = `scale(${1 + .06 * tekan})`; w.style.transformOrigin = "0 100%";
+
+  /* jeda tebak: angka hitung mundur, cincin menyusut, layar berdenyut halus */
+  const J = A.jeda;
+  $("#jeda").style.display = J ? "block" : "none";
+  if (J){
+    const n = J.hitung || 3, lama = akhir - .6, p = jepit((u - .6) / lama), sisa = Math.max(1, n - Math.floor(p * n));
+    const muncul = keluar((u - .3) / .3);                                  // sesudah zoom ke pilihan jawaban selesai
+    $("#jedaAngka").textContent = sisa;
+    const dalam = ((p * n) % 1);
+    $("#jedaAngka").style.transform = `scale(${1 + .18 * Math.max(0, 1 - dalam / .25)})`;
+    $("#jedaCincin").style.strokeDashoffset = String(477.5 * p);
+    $("#jeda").style.opacity = muncul * (1 - halus((u - (akhir - .2)) / .2)); $("#jeda").style.transform = `scale(${.7 + .3 * muncul})`;
+  }
 
   /* kode QR hati */
   /* QR tetap di bawah penutup sampai penutup menutup penuh, supaya layar tema tidak muncul lagi di sela */

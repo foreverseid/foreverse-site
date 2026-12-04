@@ -16,7 +16,9 @@ export async function main(a){
   await a.baca("#catatTgl");
   if (await page.locator("#kuis.tampil").count() || await page.locator("#opsi button").count()){
     await page.locator("#kuis.tampil").waitFor({ timeout:5000 });
+    a.tanda("kuis");                               // pertanyaan + tiga pilihan terlihat (jeda tebak gaya D)
     await a.baca("#tanyaKuis");
+    a.tanda("kuis-jawab");                         // jawaban benar diketuk, angka hari mulai menghitung
     await a.ketuk("#opsi button[data-benar]", { tunggu:1600 });
     await a.baca("#catatTgl");
   }
@@ -48,6 +50,7 @@ export async function main(a){
 
   a.bagian("surat");
   await jeda(1000); await a.baca("#judulAmp");
+  a.tanda("amplop");
   await a.ketuk("#amp", { tunggu:1200 });
   await page.locator("#ttdS.tampil").waitFor({ timeout:40000 });
   for (let i = 0; i < await page.locator("#isiS p").count(); i++) await a.baca(`#isiS p >> nth=${i}`);

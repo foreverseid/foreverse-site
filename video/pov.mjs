@@ -1,4 +1,4 @@
-/* Penyusun video gaya POV (gaya B, tanpa narasi): rekaman tema asli + satu baris teks per adegan,
+/* Penyusun video gaya POV (gaya B) dan tebak (gaya D), tanpa narasi: rekaman tema asli + satu baris teks per adegan,
    lalu kode QR hati (dari kode halaman selesai yang asli) dan penutup. Bunyinya: bunyi asli tema di
    adegan yang diputar dengan laju normal, "wus" tiap pergantian dari video/bunyi.py, dan lagu dari video/lagu.js.
    Pakai:
@@ -6,8 +6,10 @@
      node video/pov.mjs video/konten/<id>.json           → rekaman/video/<id>.mp4 + <id>-sampul.jpg
      SAMPEL=0,3,12 node video/pov.mjs …                  → hanya lembar frame di detik-detik itu
      SUARA_SAJA=1 node video/pov.mjs …                   → gambar tetap, hanya suara dicampur ulang
-   Berkas konten: tema, tanpaTeks? [kata terlarang, dibaca OCR], adegan [{t, teks, rekaman{patok, dari, laju}, zoom?, kocok?, bunyiTema?}], qr {t, tautan, tampil},
-   tutup, selesai, slogan, musik {lagu, volume?}. Adegan QR tidak punya "rekaman". */
+   Berkas konten: tema, tanpaTeks? [kata terlarang, dibaca OCR], adegan [{t, teks, rekaman{patok, dari, laju, beku?}, zoom?, kocok?, bunyiTema?, jeda?, sambung?}], qr {t, tautan, tampil},
+   tutup, selesai, slogan, musik {lagu, volume?}. Adegan QR tidak punya "rekaman".
+   Gaya D (tebak): adegan dengan "jeda": {"hitung": 3} + rekaman.beku = true → gambar berhenti di satu frame
+   rekaman, hitung mundur 3-2-1 tampil, bunyi detak tiap angka; penonton menjawab di komentar. */
 import { chromium } from "playwright";
 import { createServer } from "node:http";
 import { readFile, mkdir, rm, readdir, rename, writeFile } from "node:fs/promises";
@@ -46,7 +48,8 @@ for (const [i, a] of K.adegan.entries()){
   if (laju > 3.5) throw new Error(`adegan ${i + 1}: laju ${laju}, maks. 3,5`);
   a.dir = join(KERJA, "f" + i);
   await rm(a.dir, { recursive:true, force:true }); await mkdir(a.dir);
-  ff("-ss", String(a.rekaman.dari), "-t", String((a.akhir - a.t) * laju + .4), "-i", rekamanTema,
+  if (a.rekaman.beku) ff("-ss", String(a.rekaman.dari), "-i", rekamanTema, "-frames:v", "1", "-q:v", "3", join(a.dir, "%05d.jpg"));
+  else ff("-ss", String(a.rekaman.dari), "-t", String((a.akhir - a.t) * laju + .4), "-i", rekamanTema,
      "-vf", `setpts=PTS/${laju},fps=${FPS}`, "-q:v", "3", join(a.dir, "%05d.jpg"));
   a.frame = (await readdir(a.dir)).sort();
 }
@@ -106,6 +109,8 @@ await browser.close(); srv.close();
 
 /* 3. suara: "wus" tiap pergantian adegan, nada penutup, bunyi asli tema di adegan berlaju normal */
 const kejadian = K.adegan.slice(1).map(a => ({ t:a.t, jenis:"geser" }));
+for (const a of K.adegan) if (a.jeda) for (let j = 0; j < (a.jeda.hitung || 3); j++)
+  kejadian.push({ t:a.t + .6 + j * (a.akhir - a.t - .6) / (a.jeda.hitung || 3), jenis:"ketuk" });
 kejadian.push({ t:K.tutup + .15, jenis:"penutup" });
 await writeFile(join(KERJA, "kejadian.json"), JSON.stringify(kejadian));
 const bunyi = join(KERJA, "bunyi.wav");
@@ -117,7 +122,7 @@ saring.push(`[1]aresample=44100,pan=stereo|c0=c0|c1=c0[b]`,
 let n = 3;
 for (const a of K.adegan){
   const laju = a.rekaman && (a.rekaman.laju || 1);
-  if (!a.rekaman || !(a.bunyiTema ?? laju <= 1.2)) continue;
+  if (!a.rekaman || a.rekaman.beku || !(a.bunyiTema ?? laju <= 1.2)) continue;
   const mulai = a.rekaman.dari - suaraTema.mulai, tunda = Math.max(0, -mulai) / laju, lama = a.akhir - a.t - tunda;
   if (lama <= .2) continue;
   const ms = Math.round((a.t + tunda) * 1000);
