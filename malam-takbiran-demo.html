@@ -403,8 +403,8 @@ function noise(dur,freq,vol){ var a=ac(); if(!a||muted) return;
 function musicBox(){
   var a=ac(); if(!a) return null;
   var gain=a.createGain(); gain.gain.value=.11; gain.connect(a.__out||a.destination);
-  var notes=[72,76,79,84,79,76, 74,77,81,86,81,77, 72,76,79,83,79,76, 71,74,79,83,86,83];
-  var step=.34, t0=a.currentTime+.1, n=0, timer=null, berhenti=false;
+  var notes=[62,65,67,69,72,69,67,65,62,60,62,65,67,72,74,72,69,67,65,67,69,67,65,62];
+  var step=.42, t0=a.currentTime+.1, n=0, timer=null, berhenti=false;
   function ping(midi,t){
     var o=a.createOscillator(), g=a.createGain();
     o.type='sine'; o.frequency.value=440*Math.pow(2,(midi-69)/12);
