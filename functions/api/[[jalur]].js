@@ -1604,12 +1604,12 @@ function metodeBayar(daftar, kode, harga, untuk) {
     if (m) return { m };
     const total = "Total " + rupiah(harga + biayaMetode(pilihMetode(daftar), harga));
     return { salah: untuk === "perpanjang"
-      ? total + " di bawah batas minimum metode pembayaran yang tersedia. Hubungi kami lewat tombol Tanya kami, ya."
+      ? total + " di bawah batas minimum metode pembayaran yang tersedia. Kabari kami lewat WhatsApp 0895-1238-5393, ya."
       : total + " di bawah batas minimum semua metode pembayaran yang tersedia. Hapus atau ganti kode promonya, ya.", status: 400 };
   }
   const m = pilihMetode(daftar, kode);
   if (!m) return { salah: "Metode pembayaran itu sedang tidak tersedia. Pilih yang lain, ya.", status: 503 };
-  if (!cukupMin(m, harga)) return { salah: "Total " + rupiah(harga + biayaMetode(m, harga)) + " di bawah batas minimum " + m.nama + " (" + rupiah(m.min) + ")." + (metodeUntuk(daftar, harga).length ? " Pilih metode lain, ya." : untuk === "perpanjang" ? " Hubungi kami lewat tombol Tanya kami, ya." : " Hapus atau ganti kode promonya, ya."), status: 400 };
+  if (!cukupMin(m, harga)) return { salah: "Total " + rupiah(harga + biayaMetode(m, harga)) + " di bawah batas minimum " + m.nama + " (" + rupiah(m.min) + ")." + (metodeUntuk(daftar, harga).length ? " Pilih metode lain, ya." : untuk === "perpanjang" ? " Kabari kami lewat WhatsApp 0895-1238-5393, ya." : " Hapus atau ganti kode promonya, ya."), status: 400 };
   return { m };
 }
 /* total yang harus dibayar; pesanan lama (sebelum ada kolom total) memakai biaya QRIS lama */

@@ -2311,7 +2311,7 @@ await uji("W1: perpanjangan di bawah minimum tidak menyuruh mengganti kode promo
     const r = await L.panggil("/api/perpanjang", POSJ(badanP));
     sama(r.status, 400, "ditolak");
     const j = await r.json();
-    harus(!/promo/i.test(j.pesan) && /Tanya kami/.test(j.pesan), "pesan: " + j.pesan);
+    harus(!/promo/i.test(j.pesan) && /WhatsApp 0895-1238-5393/.test(j.pesan), "pesan: " + j.pesan);
   }
 });
 
