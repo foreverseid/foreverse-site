@@ -130,6 +130,17 @@ img{-webkit-user-drag:none;pointer-events:none}
    Beda dari Kotak Musik Diservis (teal tua, walnut, kuningan) dan Cangkir yang Retak (arang, emas, gading). */
 body{background:linear-gradient(180deg,#DDE5D6,#C9D3C0);transition:background 1.5s}
 body.terang{background:linear-gradient(180deg,#FFF4D6,#E7EBC9)}
+/* dinding berpola garis halus + pancaran jendela; pot berdiri di tatakan dan papan kayu, tidak melayang */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(70% 42% at 12% -4%,rgba(255,250,232,.55),transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 2px,transparent 2px 26px);transition:opacity 1.5s}
+body.terang::before{background:radial-gradient(80% 50% at 12% -4%,rgba(255,236,170,.75),transparent 72%),repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 2px,transparent 2px 26px)}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:9vh;pointer-events:none;background:linear-gradient(180deg,rgba(60,70,50,.1),transparent 30%),linear-gradient(180deg,#B9C4AE,#AAB69E);box-shadow:0 -1px 0 rgba(255,255,255,.4)}
+body.terang::after{background:linear-gradient(180deg,rgba(90,80,40,.08),transparent 30%),linear-gradient(180deg,#E4DDB8,#D6CFA6)}
+.tanaman::before,.pot2::before{content:"";position:absolute;left:50%;bottom:calc(var(--u)*-1.6);width:calc(var(--u)*40);height:calc(var(--u)*3.2);margin-left:calc(var(--u)*-20);border-radius:50%;background:linear-gradient(180deg,#B4552F,#8F3F22);z-index:2}
+.tanaman::after,.pot2::after{content:"";position:absolute;left:50%;bottom:calc(var(--u)*-5.4);width:calc(var(--u)*70);height:calc(var(--u)*4.2);margin-left:calc(var(--u)*-35);border-radius:calc(var(--u)*.8);background:linear-gradient(180deg,#D9B98C 0 22%,#B88B5A 22%,#9C7247);box-shadow:0 calc(var(--u)*2.4) calc(var(--u)*3) rgba(50,40,20,.22);z-index:1}
+.pot2::before{width:calc(var(--u)*46);margin-left:calc(var(--u)*-23)}
+.tanaman,.pot2{margin-bottom:calc(var(--u)*5.4)}
+/* penutup HP tegak: panel balasan + kartu kenangan lebih tinggi dari layar; adegannya bisa digulir, mulai dari atas */
+@media (max-aspect-ratio:1/1){ #s4:has(.akhir.tampil){overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;justify-content:flex-start;padding:8px 0 16px} #s4:has(.akhir.tampil) .tanaman{flex:none;transform:scale(.7);margin:calc(var(--u)*-11) 0 calc(var(--u)*-6)} #s4:has(.akhir.tampil) .judul{display:none} }
 .judul{color:var(--tinta)}.judul small{color:var(--tera2)}
 .label-k{color:var(--daun2)}
 .ket-n{font:700 calc(var(--u)*4.8) var(--tangan);color:var(--tera2);text-align:center}
@@ -160,7 +171,7 @@ body.terang{background:linear-gradient(180deg,#FFF4D6,#E7EBC9)}
 /* jendela & tirai */
 .jendela{position:relative;width:calc(var(--u)*74);height:calc(var(--u)*50);flex:none;border-radius:4px;background:linear-gradient(#BFE3F5,#FFF4D6);box-shadow:inset 0 0 0 calc(var(--u)*2.4) #F5F1E8,0 8px 18px rgba(0,0,0,.18);overflow:hidden}
 .jendela::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:calc(var(--u)*1.6);margin-left:calc(var(--u)*-.8);background:#F5F1E8}
-.krai{position:absolute;left:calc(var(--u)*2.4);right:calc(var(--u)*2.4);top:0;height:var(--h,100%);background:repeating-linear-gradient(180deg,#E9E1CF 0 14px,#D3C9B3 14px 16px);transition:height .1s;z-index:2}
+.kerai{position:absolute;left:calc(var(--u)*2.4);right:calc(var(--u)*2.4);top:0;height:var(--h,100%);background:repeating-linear-gradient(180deg,#E9E1CF 0 14px,#D3C9B3 14px 16px);transition:height .1s;z-index:2}
 .jendela-w{position:relative;flex:none}
 .tali{position:absolute;right:calc(var(--u)*-6);top:calc(var(--u)*2);width:2px;height:calc(var(--u)*30 + var(--tarik,0px));background:#8A7A5A;z-index:3}
 .tali b{position:absolute;left:50%;bottom:calc(var(--u)*-5);width:calc(var(--u)*6);height:calc(var(--u)*7);margin-left:calc(var(--u)*-3);border-radius:40% 40% 50% 50%;background:var(--tera);touch-action:none;cursor:grab}
@@ -217,7 +228,7 @@ body.terang{background:linear-gradient(180deg,#FFF4D6,#E7EBC9)}
   <ol class="janji-l" id="janjiL"></ol>
 </section>
 <section class="sc" id="s2">
-  <div class="kol"><p class="judul" id="judulJendela"></p><div class="jendela-w"><div class="jendela" id="jendela" style="--h:100%"><div class="krai"></div></div><div class="tali" id="tali"><b class="ajak" id="tarikan"></b></div></div><div class="kuncup-r" id="kuncupR"></div></div>
+  <div class="kol"><p class="judul" id="judulJendela"></p><div class="jendela-w"><div class="jendela" id="jendela" style="--h:100%"><div class="kerai"></div></div><div class="tali" id="tali"><b class="ajak" id="tarikan"></b></div></div><div class="kuncup-r" id="kuncupR"></div></div>
   <div class="foto-j" id="fotoJ"></div>
 </section>
 <section class="sc" id="s3">
@@ -402,7 +413,7 @@ function pasangBalasan(wadah, teks, kelasUtama, kelasWa){
    Tanaman yang Layu (Apology). Tanaman di pojok jendela layu karena
    pengirim lalai: tanamannya diketuk, gembor dibawa ke pot dan ditahan
    sampai tanahnya basah, tiga daun kering dipetik (tiap daun satu
-   isian `janji`), tali krai ditarik ke bawah sampai cahaya masuk dan
+   isian `janji`), tali kerai ditarik ke bawah sampai cahaya masuk dan
    empat kuncup mekar (foto), patok label ditarik dari tanah (surat),
    lalu dia memilih: sudah dimaafkan atau butuh waktu.
    ═══════════════════════════════════════════════════════════════ */
@@ -470,7 +481,7 @@ URUT=[0,1,2,3,4].filter(function(n){ return !(n===2&&!FOTO.length); });
   MASUK[1]=function(){ judul('#judulSiram','Pertama, disiram','biar segar lagi'); label('siram'); petunjuk('<b>Bawa gembornya ke atas pot</b> dan tahan di sana.'); };
 })();
 
-/* ═ 3 · tarik tali krai, cahaya masuk, kuncup mekar jadi foto ═ */
+/* ═ 3 · tarik tali kerai, cahaya masuk, kuncup mekar jadi foto ═ */
 (function(){
   if(!FOTO.length) return;
   var jd=$('#jendela'), tr=$('#tarikan'), kr=$('#kuncupR'), fj=$('#fotoJ'), h=100, h0=100, terang=false, n=0;
@@ -484,7 +495,7 @@ URUT=[0,1,2,3,4].filter(function(n){ return !(n===2&&!FOTO.length); });
       fj.innerHTML=''; var im=el('img',f.bentuk==='R'?'R':'T'); pasFoto(im,f); fj.appendChild(im); fj.appendChild(el('p',null,f.caption||'')); label(n+' / '+FOTO.length+' mekar');
       var s=$$('.kuncup:not(.mekar)',kr)[0]; if(s) s.classList.add('ajak');
       if(n>=FOTO.length){ petunjuk('Semuanya mekar lagi.'); setTimeout(function(){ lanjut(berikut,'Ada label di potnya'); },2800); } else petunjuk('<b>'+(FOTO.length-n)+' kuncup lagi.</b>'); }); noMenu(b); });
-  MASUK[2]=function(){ judul('#judulJendela','Kamarnya terlalu gelap','tanaman butuh cahaya'); label('krai'); petunjuk('<b>Tarik talinya ke bawah ↓</b> untuk membuka krai.'); };
+  MASUK[2]=function(){ judul('#judulJendela','Kamarnya terlalu gelap','tanaman butuh cahaya'); label('kerai'); petunjuk('<b>Tarik talinya ke bawah ↓</b> untuk membuka kerai.'); };
 })();
 
 /* ═ 4 · patok label ditarik dari tanah, isinya surat ═ */
